@@ -1,11 +1,11 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Code of Conduct
 
 ## Expected Behavior
-Contributors and maintainers participating in Audify discussions, issues, and pull requests are expected to:
+Contributors and maintainers participating in Newtty Tunes discussions, issues, and pull requests are expected to:
 - Communicate constructively and professionally.
 - Treat fellow contributors, maintainers, and users with respect.
 - Focus on technical merits and what is best for the project.

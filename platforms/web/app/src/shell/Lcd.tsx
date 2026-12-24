@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { Maximize2 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';

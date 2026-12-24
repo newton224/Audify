@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import {
   infiniteQueryOptions,
   queryOptions,
@@ -9,7 +9,7 @@ import {
   type InfiniteData,
 } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import type { DetectedExtension } from '@audify/shared/bridge';
+import type { DetectedExtension } from '@newtty/shared/bridge';
 import { extensionQueryKey, useExtension } from '@/extension/useExtension';
 import { useYtAuth, ytAuthSnapshot } from '@/extension/useYtAuth';
 import { queryClient } from '@/lib/queryClient';

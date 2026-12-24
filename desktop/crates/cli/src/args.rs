@@ -20,9 +20,9 @@ use crate::item;
 /// shapes are kept apart and joined in `into_command`.
 #[derive(Parser)]
 #[command(
-    name = "audify",
+    name = "newtty",
     about = "A native, familiar music streaming client",
-    override_usage = "audify [FILE_OR_LINK]...\n       audify [--json] <COMMAND>",
+    override_usage = "newtty [FILE_OR_LINK]...\n       newtty [--json] <COMMAND>",
     disable_help_subcommand = true,
     disable_version_flag = true,
     arg = Arg::new("version")
@@ -140,10 +140,10 @@ enum Sub {
     Providers,
     /// Print the current provider, or switch to one that has an account.
     Provider {
-        /// A provider as `audify providers` lists it, such as `spotify`.
+        /// A provider as `newtty providers` lists it, such as `spotify`.
         slug: Option<String>,
     },
-    /// Print the Audify Session Audify is in, or start, join or leave one.
+    /// Print the Newtty Tunes Session Newtty Tunes is in, or start, join or leave one.
     Session {
         #[command(subcommand)]
         action: Option<SessionSub>,
@@ -152,14 +152,14 @@ enum Sub {
     Completions { shell: Shell },
 }
 
-/// What `audify session` does with a Audify Session.
+/// What `newtty session` does with a Newtty Tunes Session.
 #[derive(Subcommand)]
 enum SessionSub {
     /// Start a session on the current provider and print its code.
     Start,
     /// Join the session a friend's six-digit code names, or open the dialog to type it in.
     Join { code: Option<String> },
-    /// Leave the session, which ends it for everyone when Audify hosts it.
+    /// Leave the session, which ends it for everyone when Newtty Tunes hosts it.
     Leave,
 }
 
@@ -223,8 +223,8 @@ enum RepeatArg {
 }
 
 /// Reads the command line, `args` including the program name, with `version` for `--version`.
-/// A mistake in a subcommand is refused. Any other, such as a flag a launcher added that Audify
-/// does not know, leaves the flags out and keeps the rest as things to open, so Audify still
+/// A mistake in a subcommand is refused. Any other, such as a flag a launcher added that Newtty Tunes
+/// does not know, leaves the flags out and keeps the rest as things to open, so Newtty Tunes still
 /// starts.
 pub fn parse(args: Vec<OsString>, version: &'static str) -> Result<CommandType, Refusal> {
     let mut command = Args::command().version(version);
@@ -262,7 +262,7 @@ pub fn completions(shell: Shell) {
     // the version only has to be there for `-v` to build, a script never shows it
     let mut command = Args::command().version(env!("CARGO_PKG_VERSION"));
     let mut script = Vec::new();
-    clap_complete::generate(shell, &mut command, "audify", &mut script);
+    clap_complete::generate(shell, &mut command, "newtty", &mut script);
     io::stdout().write_all(&script).ok();
 }
 

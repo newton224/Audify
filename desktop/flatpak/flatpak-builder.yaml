@@ -1,4 +1,4 @@
-id: io.github.nolight132.audify
+id: io.github.nolight132.newtty
 branch: stable
 
 runtime: org.gnome.Platform
@@ -7,7 +7,7 @@ sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
 
-command: audify
+command: newtty
 finish-args:
   - --socket=wayland # Permission needed to show the window
   - --socket=fallback-x11 # Permission needed to show the window on legacy windowing systems
@@ -35,15 +35,15 @@ finish-args:
   - --talk-name=org.kde.StatusNotifierWatcher
 
   # MPRIS media controls
-  - --own-name=org.mpris.MediaPlayer2.audify
+  - --own-name=org.mpris.MediaPlayer2.newtty
 
 modules:
-  - name: audify
+  - name: newtty
     buildsystem: simple
     build-options:
       append-path: /usr/lib/sdk/rust-stable/bin
       env:
-        CARGO_HOME: /run/build/audify/cargo
+        CARGO_HOME: /run/build/newtty/cargo
         CARGO_NET_OFFLINE: 'true'
     sources:
       # Use source from GitHub:
@@ -72,24 +72,24 @@ modules:
       - test -f cargo/config && mv cargo/config cargo/config.toml || true
 
       # Build directly - Cargo will automatically use $CARGO_HOME/config
-      - cargo build --offline --locked --release --package audify
+      - cargo build --offline --locked --release --package newtty
 
       # Collect info as suggested by: https://v2.tauri.app/distribute/flatpak/
       # Install binary to /app/bin
-      - install -Dm755 "target/release/audify" /app/bin/audify
+      - install -Dm755 "target/release/newtty" /app/bin/newtty
 
       # Install desktop icons
-      - for icon in assets/linux/icons/hicolor/*/apps/audify.png; do install -Dm644 "$icon" "/app/share/icons/hicolor/$(basename "$(dirname "$(dirname "$icon")")")/apps/io.github.nolight132.audify.png"; done
-      - install -Dm644 assets/linux/audify.svg /app/share/icons/hicolor/scalable/apps/io.github.nolight132.audify.svg
+      - for icon in assets/linux/icons/hicolor/*/apps/newtty.png; do install -Dm644 "$icon" "/app/share/icons/hicolor/$(basename "$(dirname "$(dirname "$icon")")")/apps/io.github.nolight132.newtty.png"; done
+      - install -Dm644 assets/linux/newtty.svg /app/share/icons/hicolor/scalable/apps/io.github.nolight132.newtty.svg
 
       # Install Desktop File and AppData Metainfo
       - install -d /app/share/applications /app/share/metainfo
-      - sed 's/^Icon=audify$/Icon=io.github.nolight132.audify/' assets/linux/audify.desktop > /app/share/applications/io.github.nolight132.audify.desktop
-      - sed -e "s/@VERSION@/$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)/" -e "s/@DATE@/$(date -I)/" flatpak/io.github.nolight132.audify.metainfo.xml > /app/share/metainfo/io.github.nolight132.audify.metainfo.xml
+      - sed 's/^Icon=newtty$/Icon=io.github.nolight132.newtty/' assets/linux/newtty.desktop > /app/share/applications/io.github.nolight132.newtty.desktop
+      - sed -e "s/@VERSION@/$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)/" -e "s/@DATE@/$(date -I)/" flatpak/io.github.nolight132.newtty.metainfo.xml > /app/share/metainfo/io.github.nolight132.newtty.metainfo.xml
 
       # Install licenses
-      - install -Dm644 COPYING /app/share/licenses/io.github.nolight132.audify/LICENSE
-      - install -Dm644 THIRD-PARTY.md /app/share/licenses/io.github.nolight132.audify/THIRD-PARTY.md
-      - install -Dm644 assets/fonts/LICENSE.txt /app/share/licenses/io.github.nolight132.audify/LICENSE.Inter
-      - install -Dm644 assets/icons/LICENSE /app/share/licenses/io.github.nolight132.audify/icons/LICENSE
-      - for licence in assets/icons/*/LICENSE; do install -Dm644 "$licence" "/app/share/licenses/io.github.nolight132.audify/icons/LICENSE.$(basename "$(dirname "$licence")")"; done
+      - install -Dm644 COPYING /app/share/licenses/io.github.nolight132.newtty/LICENSE
+      - install -Dm644 THIRD-PARTY.md /app/share/licenses/io.github.nolight132.newtty/THIRD-PARTY.md
+      - install -Dm644 assets/fonts/LICENSE.txt /app/share/licenses/io.github.nolight132.newtty/LICENSE.Inter
+      - install -Dm644 assets/icons/LICENSE /app/share/licenses/io.github.nolight132.newtty/icons/LICENSE
+      - for licence in assets/icons/*/LICENSE; do install -Dm644 "$licence" "/app/share/licenses/io.github.nolight132.newtty/icons/LICENSE.$(basename "$(dirname "$licence")")"; done

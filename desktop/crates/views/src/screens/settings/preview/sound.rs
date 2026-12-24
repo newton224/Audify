@@ -1,5 +1,5 @@
-//! The path the sound takes out of Audify, drawn as a row of small steps from the source to the
-//! device. Only what Audify really does and can report has a step: the track's source and rate,
+//! The path the sound takes out of Newtty Tunes, drawn as a row of small steps from the source to the
+//! device. Only what Newtty Tunes really does and can report has a step: the track's source and rate,
 //! loudness normalization, the equalizer, resampling, and the device it plays on.
 
 use std::cell::RefCell;
@@ -43,7 +43,7 @@ struct Step {
 
 impl SoundPreview {
     pub(in crate::screens::settings) fn new(cx: &mut Context<SettingsView>) -> Self {
-        let signal = state::Audify::global(cx).signal.clone();
+        let signal = state::Newtty Tunes::global(cx).signal.clone();
         cx.observe(&signal, |this, signal, cx| {
             let path = signal.read(cx).path().cloned();
             let preview = &this.previews.sound;
@@ -69,8 +69,8 @@ impl SoundPreview {
     }
 }
 
-/// The Sound page's preview: the source, then each thing Audify does to the sound on its way,
-/// then the device, with a mark when what leaves Audify is the decoded track bit for bit.
+/// The Sound page's preview: the source, then each thing Newtty Tunes does to the sound on its way,
+/// then the device, with a mark when what leaves Newtty Tunes is the decoded track bit for bit.
 pub(in crate::screens::settings) fn preview(
     state: &SoundPreview,
     view: &SettingsView,
@@ -78,7 +78,7 @@ pub(in crate::screens::settings) fn preview(
     cx: &mut Context<SettingsView>,
 ) -> Option<AnyElement> {
     if state.following.borrow().is_none() {
-        let signal = state::Audify::global(cx).signal.clone();
+        let signal = state::Newtty Tunes::global(cx).signal.clone();
         let following = signal.update(cx, |signal, cx| signal.follow(cx));
         state.path.replace(signal.read(cx).path().cloned());
         state.following.replace(Some(following));

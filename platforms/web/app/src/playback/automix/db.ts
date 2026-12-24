@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // Adapted from AutoMix's src/lib/library/db.ts (https://github.com/heydavidf/automix),
 // Copyright (C) 2026 David Finnegan. AGPL-3.0-only: see ./LICENSE and ./NOTICE.md.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
@@ -13,7 +13,7 @@ interface AutomixDB extends DBSchema {
 let dbPromise: Promise<IDBPDatabase<AutomixDB>> | null = null;
 
 function getDb(): Promise<IDBPDatabase<AutomixDB>> {
-  dbPromise ??= openDB<AutomixDB>('audify-automix', 1, {
+  dbPromise ??= openDB<AutomixDB>('newtty-automix', 1, {
     upgrade(db) {
       db.createObjectStore('tracks');
     },

@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import type { DiscordPresenceOptions } from '@audify/shared/bridge';
+// Project: NEWTTY
+import type { DiscordPresenceOptions } from '@newtty/shared/bridge';
 import { APPLE_ORIGINS, useAppleAccess } from '@/data/apple/artistArt';
 import { useAppleSettings } from '@/data/apple/motionArt';
 import { useHostAccess } from '@/extension/useHostAccess';
@@ -211,7 +211,7 @@ export function DiscordSettings() {
               <span>Name</span>
               <input
                 className={settingsUi.input}
-                placeholder="Audify"
+                placeholder="Newtty Tunes"
                 value={options.activityName}
                 onChange={(e) => set({ activityName: e.currentTarget.value })}
               />
@@ -238,13 +238,13 @@ export function DiscordSettings() {
                 />
               </label>
             )}
-            <Toggle label="Audify button" checked={options.button2Visible} onChange={(v) => set({ button2Visible: v })} />
+            <Toggle label="Newtty Tunes button" checked={options.button2Visible} onChange={(v) => set({ button2Visible: v })} />
             {options.button2Visible && (
               <label className={settingsUi.controlRow}>
-                <span>Audify button text</span>
+                <span>Newtty Tunes button text</span>
                 <input
                   className={settingsUi.input}
-                  placeholder="Visit Audify"
+                  placeholder="Visit Newtty Tunes"
                   value={options.button2Text}
                   onChange={(e) => set({ button2Text: e.currentTarget.value })}
                 />

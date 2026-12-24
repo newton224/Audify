@@ -6,7 +6,7 @@
  *
  * Orchard's original source is licensed under the GNU Affero General Public
  * License, version 3 or later. Per AGPLv3 section 13, this file is combined
- * here into Audify -- a work licensed under the GNU General Public
+ * here into Newtty Tunes -- a work licensed under the GNU General Public
  * License, version 3 or later -- and remains itself governed by the AGPLv3
  * as part of that combination.
  *
@@ -77,7 +77,7 @@ void AppendDoubles(std::string& out, const std::vector<double>& values) {
   out += ']';
 }
 
-void AppendEnergyCurve(std::string& out, const std::vector<audify::smart::EnergyPoint>& points) {
+void AppendEnergyCurve(std::string& out, const std::vector<newtty::smart::EnergyPoint>& points) {
   out += '[';
   for (size_t index = 0; index < points.size(); ++index) {
     if (index > 0) out += ',';
@@ -90,7 +90,7 @@ void AppendEnergyCurve(std::string& out, const std::vector<audify::smart::Energy
   out += ']';
 }
 
-void AppendCuePoints(std::string& out, const std::vector<audify::smart::MixCuePoint>& points) {
+void AppendCuePoints(std::string& out, const std::vector<newtty::smart::MixCuePoint>& points) {
   out += '[';
   for (size_t index = 0; index < points.size(); ++index) {
     if (index > 0) out += ',';
@@ -118,7 +118,7 @@ void AppendField(std::string& out, const char* name, double value, bool first = 
 extern "C" {
 
 JNIEXPORT jstring JNICALL
-Java_com_music_audify_playback_smart_TrackFeatures_nativeAnalyze(
+Java_com_newtty_tunes_playback_smart_TrackFeatures_nativeAnalyze(
     JNIEnv* env,
     jclass /* clazz */,
     jfloatArray samples,
@@ -130,8 +130,8 @@ Java_com_music_audify_playback_smart_TrackFeatures_nativeAnalyze(
     env->GetFloatArrayRegion(samples, 0, count, input.data());
   }
 
-  const audify::smart::AnalysisResult result =
-      audify::smart::AnalyzeAudio(input, sample_rate, duration);
+  const newtty::smart::AnalysisResult result =
+      newtty::smart::AnalyzeAudio(input, sample_rate, duration);
 
   std::string json;
   // A whole-track energy curve dominates the output; reserving up front keeps
@@ -176,7 +176,7 @@ Java_com_music_audify_playback_smart_TrackFeatures_nativeAnalyze(
 }
 
 JNIEXPORT jdouble JNICALL
-Java_com_music_audify_playback_smart_TrackFeatures_nativeSampleRate(
+Java_com_newtty_tunes_playback_smart_TrackFeatures_nativeSampleRate(
     JNIEnv* /* env */,
     jclass /* clazz */) {
   // The rate the analyzer's window and hop constants assume.
@@ -187,7 +187,7 @@ Java_com_music_audify_playback_smart_TrackFeatures_nativeSampleRate(
 // because the caller decodes at whatever rate the container carries and only
 // then knows what conversion is needed.
 JNIEXPORT jfloatArray JNICALL
-Java_com_music_audify_playback_smart_TrackFeatures_nativeResample(
+Java_com_newtty_tunes_playback_smart_TrackFeatures_nativeResample(
     JNIEnv* env,
     jclass /* clazz */,
     jfloatArray samples,
@@ -200,7 +200,7 @@ Java_com_music_audify_playback_smart_TrackFeatures_nativeResample(
   }
 
   const std::vector<float> resampled =
-      audify::smart::Resample(input, input_rate, output_rate);
+      newtty::smart::Resample(input, input_rate, output_rate);
 
   const jsize produced = static_cast<jsize>(resampled.size());
   jfloatArray result = env->NewFloatArray(produced);

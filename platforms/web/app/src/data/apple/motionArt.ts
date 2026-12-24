@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { useQuery } from '@tanstack/react-query';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
@@ -26,7 +26,7 @@ export const useAppleSettings = create<{
       setArtistArt: (artistArt) => set({ artistArt }),
       setMotion: (motion) => set({ motion }),
     }),
-    { name: 'audify:apple', version: 1 },
+    { name: 'newtty:apple', version: 1 },
   ),
 );
 

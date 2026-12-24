@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import type { Track } from '@/data/music/types';
 
 /**

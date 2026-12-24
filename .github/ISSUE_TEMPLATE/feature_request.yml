@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 name: Feature suggestion
-description: Suggest a useful improvement for Audify
+description: Suggest a useful improvement for Newtty Tunes
 title: "[Feature]: "
 labels:
   - enhancement
@@ -39,7 +39,7 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: What should Audify do?
+      label: What should Newtty Tunes do?
       description: Describe the feature or behaviour you would like.
     validations:
       required: true

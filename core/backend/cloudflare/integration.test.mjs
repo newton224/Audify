@@ -19,7 +19,7 @@ async function request(path, options = {}) {
 async function json(response) { return response.json(); }
 function socket(code, token) {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/ws/parties/${code}`, ['audify.v1', `audify.token.${token}`]);
+    const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/ws/parties/${code}`, ['newtty.v1', `newtty.token.${token}`]);
     const timeout = setTimeout(() => reject(new Error('WebSocket welcome timed out')), 5000);
     ws.addEventListener('message', event => {
       const frame = JSON.parse(event.data);
@@ -79,7 +79,7 @@ after(async () => { hostSocket?.close(); guestSocket?.close(); otherSocket?.clos
 
 test('health, time, preview and authenticated snapshot REST contract', async () => {
   const overview = await json(await request('/'));
-  assert.equal(overview.service, 'audify-listen-together'); assert.ok(overview.parties >= 1); assert.ok(overview.members >= 1);
+  assert.equal(overview.service, 'newtty-listen-together'); assert.ok(overview.parties >= 1); assert.ok(overview.members >= 1);
   assert.equal((await request('/healthz')).status, 200);
   assert.equal(typeof (await json(await request('/api/time'))).serverMs, 'number');
   const preview = await json(await request(`/api/parties/${host.code}/preview`));
@@ -154,7 +154,7 @@ test('native WebSocket bearer-header authentication matches the Android client',
 test('browser token subprotocol handshake and simultaneous participants', async () => {
   const [h, g] = await Promise.all([socket(host.code, host.token), socket(guest.code, guest.token)]);
   hostSocket = h.ws; guestSocket = g.ws;
-  assert.equal(hostSocket.protocol, 'audify.v1'); assert.equal(guestSocket.protocol, 'audify.v1');
+  assert.equal(hostSocket.protocol, 'newtty.v1'); assert.equal(guestSocket.protocol, 'newtty.v1');
   assert.equal(h.welcome.type, 'welcome'); assert.equal(g.welcome.type, 'welcome');
   assert.equal(g.welcome.party.members.length, 3);
 });
@@ -233,7 +233,7 @@ test('Windows desktop host and Android member share YouTube playback, controls a
   assert.equal(pcConnection.welcome.you.isHost, true);
   assert.equal(androidConnection.welcome.you.isHost, false);
 
-  const firstTrack = { videoId: 'yt-cross-device-1', title: 'Shared from Windows', artist: 'AUDIFY', durationMs: 180000 };
+  const firstTrack = { videoId: 'yt-cross-device-1', title: 'Shared from Windows', artist: 'NEWTTY', durationMs: 180000 };
   const androidTrack = waitFor(androidConnection.ws, f => f.type === 'state' && f.playback.track?.videoId === firstTrack.videoId);
   send(pcConnection.ws, { type: 'control', action: 'setTrack', eventId: crypto.randomUUID(), track: firstTrack, isPlaying: true });
   assert.equal((await androidTrack).playback.isPlaying, true);
@@ -270,7 +270,7 @@ test('Android host and Windows desktop member share YouTube playback and queue c
   assert.equal(androidConnection.welcome.you.isHost, true);
   assert.equal(pcConnection.welcome.you.isHost, false);
 
-  const track = { videoId: 'yt-android-hosted', title: 'Shared from Android', artist: 'AUDIFY', durationMs: 210000 };
+  const track = { videoId: 'yt-android-hosted', title: 'Shared from Android', artist: 'NEWTTY', durationMs: 210000 };
   const desktopPlayback = waitFor(pcConnection.ws, f => f.type === 'state' && f.playback.track?.videoId === track.videoId);
   send(androidConnection.ws, { type: 'control', action: 'setTrack', eventId: crypto.randomUUID(), track, isPlaying: true });
   assert.equal((await desktopPlayback).playback.track.videoId, track.videoId);
@@ -355,7 +355,7 @@ test('presence, public stats, SVG badge and invite landing are compatible', asyn
   assert.equal(inviteResponse.headers.get('content-type'), 'text/html; charset=utf-8');
   assert.match(invite, /Listen Together • 2 in party/);
   assert.match(invite, /Join the Music Party/);
-  assert.match(invite, /audify:\/\/party/);
+  assert.match(invite, /newtty:\/\/party/);
   assert.match(invite, /intent:\/\/party/);
   assert.match(invite, /setTimeout\(launch,100\)/);
   const missing = await request('/invite/ZZZZZZ');
@@ -387,7 +387,7 @@ test('presence validation and all supported platform counters match the Go contr
 });
 
 test('Android, web and Windows desktop share the authenticated Cloudflare party protocol', async () => {
-  const android = await readFile(new URL('../../app/src/main/java/com/music/audify/data/listentogether/ListenTogether.kt', import.meta.url), 'utf8');
+  const android = await readFile(new URL('../../app/src/main/java/com/newtty/tunes/data/listentogether/ListenTogether.kt', import.meta.url), 'utf8');
   const web = await readFile(new URL('../../../platforms/web/app/src/party/listenTogether.ts', import.meta.url), 'utf8');
   const tv = await readFile(new URL('../../../platforms/tv/build.gradle.kts', import.meta.url), 'utf8');
   const desktop = await readFile(new URL('../../../desktop/crates/state/src/listening/link.rs', import.meta.url), 'utf8');

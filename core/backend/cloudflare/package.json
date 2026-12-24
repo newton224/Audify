@@ -1,5 +1,5 @@
 {
-  "name": "audify-listen-together-worker",
+  "name": "newtty-listen-together-worker",
   "private": true,
   "type": "module",
   "scripts": {

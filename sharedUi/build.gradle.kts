@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 /*
@@ -21,7 +21,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.music.audify.sharedui"
+        namespace = "com.newtty.tunes.sharedui"
         compileSdk = 37
         minSdk = 26
         androidResources {
@@ -97,6 +97,6 @@ kotlin {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "com.music.audify.sharedui.resources"
+    packageOfResClass = "com.newtty.tunes.sharedui.resources"
     generateResClass = always
 }

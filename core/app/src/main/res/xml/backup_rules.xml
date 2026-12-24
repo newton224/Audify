@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 <!--
    Auto-backup rules for Android 11 and older; data_extraction_rules.xml
@@ -13,23 +13,23 @@ Project: AUDIFY
    because they hold the same credentials in cleartext.
 -->
 <full-backup-content>
-    <exclude domain="sharedpref" path="audify_auth.xml" />
-    <exclude domain="sharedpref" path="audify_auth_plain.xml" />
-    <exclude domain="sharedpref" path="audify_sources.xml" />
-    <exclude domain="sharedpref" path="audify_sources_plain.xml" />
+    <exclude domain="sharedpref" path="newtty_auth.xml" />
+    <exclude domain="sharedpref" path="newtty_auth_plain.xml" />
+    <exclude domain="sharedpref" path="newtty_sources.xml" />
+    <exclude domain="sharedpref" path="newtty_sources_plain.xml" />
     <exclude domain="sharedpref" path="bitchord_auth.xml" />
     <exclude domain="sharedpref" path="bitchord_auth_plain.xml" />
     <exclude domain="sharedpref" path="bitchord_sources.xml" />
     <exclude domain="sharedpref" path="bitchord_sources_plain.xml" />
     <!-- Playback queues are local session state; do not resurrect them after reinstall. -->
-    <exclude domain="sharedpref" path="audify_last_played.xml" />
-    <exclude domain="sharedpref" path="audify_bounded_context.xml" />
-    <exclude domain="sharedpref" path="audify_party_queue_stash.xml" />
-    <exclude domain="sharedpref" path="audify_wallpaper.xml" />
+    <exclude domain="sharedpref" path="newtty_last_played.xml" />
+    <exclude domain="sharedpref" path="newtty_bounded_context.xml" />
+    <exclude domain="sharedpref" path="newtty_party_queue_stash.xml" />
+    <exclude domain="sharedpref" path="newtty_wallpaper.xml" />
     <!-- Onboarding is intentionally shown again after uninstall/reinstall. -->
-    <exclude domain="sharedpref" path="audify_onboarding.xml" />
+    <exclude domain="sharedpref" path="newtty_onboarding.xml" />
     <!-- TV first-run setup must be shown again after uninstall/reinstall. -->
-    <exclude domain="sharedpref" path="audify_tv_onboarding.xml" />
+    <exclude domain="sharedpref" path="newtty_tv_onboarding.xml" />
     <!-- Custom wallpapers are local media; persisted document grants and copied images are device-local. -->
     <exclude domain="file" path="theme-backgrounds/" />
 </full-backup-content>

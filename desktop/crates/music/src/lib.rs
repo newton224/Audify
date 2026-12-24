@@ -516,7 +516,7 @@ pub enum Encoding {
     Opus {
         kbps: u32,
     },
-    /// A codec Audify has no name for.
+    /// A codec Newtty Tunes has no name for.
     Other,
 }
 
@@ -526,7 +526,7 @@ pub enum Encoding {
 pub struct TrackSignal {
     /// How the provider encodes it, when it says.
     pub encoding: Option<Encoding>,
-    /// The rate and channel count it decodes to, before Audify resamples it to the device's.
+    /// The rate and channel count it decodes to, before Newtty Tunes resamples it to the device's.
     pub rate: u32,
     pub channels: u16,
     pub normalisation: Normalisation,
@@ -813,7 +813,7 @@ pub struct Capabilities {
     /// Tracks carry a play count worth a column of its own.
     pub playcounts: bool,
     /// The provider keeps sidebar pins of its own, listed by `pin_targets` and changed
-    /// through `set_pinned`. Off, a pin lives in Audify's settings alone.
+    /// through `set_pinned`. Off, a pin lives in Newtty Tunes's settings alone.
     pub pins: bool,
     /// The server converts tracks on request, as [`Transcode`] asks.
     pub transcode: bool,

@@ -5,15 +5,15 @@ use crate::args;
 use crate::commands::{Format, Kind, Local, Repeat, Request};
 use crate::wire::{self, Failure, Reply, Value};
 
-/// The running Audify refused the command, or the exchange broke.
+/// The running Newtty Tunes refused the command, or the exchange broke.
 const FAILED: u8 = 1;
-/// No Audify runs to send the command to. clap already takes 2 for usage errors.
+/// No Newtty Tunes runs to send the command to. clap already takes 2 for usage errors.
 const NOT_RUNNING: u8 = 3;
-/// The headers of `audify providers` and `audify search`.
+/// The headers of `newtty providers` and `newtty search`.
 const PROVIDERS: [&str; 2] = ["provider", "status"];
 const HITS: [&str; 5] = ["type", "title", "by", "length", "link"];
 
-/// Carries out a command that needs no running Audify.
+/// Carries out a command that needs no running Newtty Tunes.
 pub fn local(local: Local) -> ExitCode {
     match local {
         Local::Completions(shell) => args::completions(shell),
@@ -40,27 +40,27 @@ pub fn run<S: Read + Write>(stream: &mut S, request: &Request, format: Format) -
             ExitCode::SUCCESS
         }
         Ok(Reply::Failed(failure)) => {
-            eprintln!("audify: {}", describe(&failure));
+            eprintln!("newtty: {}", describe(&failure));
             ExitCode::from(FAILED)
         }
         Err(wire::Error::Closed) => {
-            eprintln!("audify: the running Audify did not answer; it may be older, restart it");
+            eprintln!("newtty: the running Newtty Tunes did not answer; it may be older, restart it");
             ExitCode::from(FAILED)
         }
         Err(error) => {
-            eprintln!("audify: {error}");
+            eprintln!("newtty: {error}");
             ExitCode::from(FAILED)
         }
     }
 }
 
-/// Sends a request answered by a stream, `audify watch`, and prints each reply as one line of
+/// Sends a request answered by a stream, `newtty watch`, and prints each reply as one line of
 /// JSON as it arrives, whatever the format, since a line per change is what a script reads.
-/// It ends when Audify closes the stream, by quitting, or at the first line written after
+/// It ends when Newtty Tunes closes the stream, by quitting, or at the first line written after
 /// nothing reads them any more, as when they go into `head`.
 fn follow<S: Read + Write>(stream: &mut S, request: &Request) -> ExitCode {
     if let Err(error) = wire::send(stream, request) {
-        eprintln!("audify: {error}");
+        eprintln!("newtty: {error}");
         return ExitCode::from(FAILED);
     }
     let mut reader = BufReader::new(stream);
@@ -75,21 +75,21 @@ fn follow<S: Read + Write>(stream: &mut S, request: &Request) -> ExitCode {
             }
             Ok(Reply::Done) => {}
             Ok(Reply::Failed(failure)) => {
-                eprintln!("audify: {}", describe(&failure));
+                eprintln!("newtty: {}", describe(&failure));
                 return ExitCode::from(FAILED);
             }
             Err(wire::Error::Closed) => return ExitCode::SUCCESS,
             Err(error) => {
-                eprintln!("audify: {error}");
+                eprintln!("newtty: {error}");
                 return ExitCode::from(FAILED);
             }
         }
     }
 }
 
-/// Says that no Audify runs, for a command that has nowhere to go.
+/// Says that no Newtty Tunes runs, for a command that has nowhere to go.
 pub fn not_running() -> ExitCode {
-    eprintln!("audify: Audify is not running");
+    eprintln!("newtty: Newtty Tunes is not running");
     ExitCode::from(NOT_RUNNING)
 }
 
@@ -207,9 +207,9 @@ fn clock(seconds: u64) -> String {
 
 fn describe(failure: &Failure) -> String {
     match failure {
-        Failure::Version(v) => format!("the running Audify speaks protocol {v}; restart it"),
+        Failure::Version(v) => format!("the running Newtty Tunes speaks protocol {v}; restart it"),
         Failure::Malformed => {
-            "the running Audify could not read the command; if it is older, restart it".to_owned()
+            "the running Newtty Tunes could not read the command; if it is older, restart it".to_owned()
         }
         Failure::Unsupported => "this command is not supported yet".to_owned(),
         Failure::SignedOut => "no provider is signed in".to_owned(),
@@ -220,7 +220,7 @@ fn describe(failure: &Failure) -> String {
         Failure::Unreadable(path) => format!("cannot read '{path}'"),
         Failure::Unfetched(link) => format!("cannot fetch '{link}'"),
         Failure::UnknownProvider(slug) => {
-            format!("no provider is called '{slug}'; see `audify providers`")
+            format!("no provider is called '{slug}'; see `newtty providers`")
         }
         Failure::NoAccount(name) => format!("{name} has no account to switch to; sign in first"),
         Failure::SignInFailed(name) => format!("{name} did not sign in"),

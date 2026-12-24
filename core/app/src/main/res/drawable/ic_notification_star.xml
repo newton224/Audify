@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 <!--
-  Favorite, unset, on the media notification. The same star AudifyIcons.Star
+  Favorite, unset, on the media notification. The same star NewttyTunesIcons.Star
   draws in the player; Media3's own ICON_STAR is Material's sharp-tipped one.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

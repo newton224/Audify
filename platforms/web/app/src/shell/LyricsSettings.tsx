@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -101,7 +101,7 @@ export function LyricsSettings({ onClose }: { onClose: () => void }) {
 
           <h3 className={section}>Extension access</h3>
           {granted === null ? (
-            <p className={note}>KuGou, Musixmatch, Genius and PaxSenix need the Audify extension.</p>
+            <p className={note}>KuGou, Musixmatch, Genius and PaxSenix need the Newtty Tunes extension.</p>
           ) : missing.length ? (
             <div className="flex items-center gap-3">
               <p className={note}>

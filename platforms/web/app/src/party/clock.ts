@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 /**
  * This device's offset from the party server's clock: ServerClock.kt.
  *

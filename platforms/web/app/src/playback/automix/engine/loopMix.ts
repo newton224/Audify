@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 /*
- * Audify: the loop mix, a DJ transition on AutoMix's grids and stretch
+ * Newtty Tunes: the loop mix, a DJ transition on AutoMix's grids and stretch
  * decks. AGPL-3.0-only with the rest of playback/automix (see ../NOTICE.md).
  *
  * The outgoing song hands over from its <audio> element to a stretch deck at

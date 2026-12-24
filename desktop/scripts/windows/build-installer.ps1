@@ -1,6 +1,6 @@
 param(
     [string]$Version = "1.9.1",
-    [string]$Executable = "target/release/audify.exe",
+    [string]$Executable = "target/release/newtty.exe",
     [string]$Output = "dist",
     [ValidateSet("x86", "x64compatible", "arm64")]
     [string]$Architecture = "x64compatible",
@@ -10,9 +10,9 @@ param(
 $ErrorActionPreference = "Stop"
 if ([string]::IsNullOrWhiteSpace($SetupName)) {
     $SetupName = switch ($Architecture) {
-        "x86" { "Audify-Setup-x86" }
-        "arm64" { "Audify-Setup-arm64" }
-        default { "Audify-Setup" }
+        "x86" { "Newtty Tunes-Setup-x86" }
+        "arm64" { "Newtty Tunes-Setup-arm64" }
+        default { "Newtty Tunes-Setup" }
     }
 }
 $root = Resolve-Path (Join-Path $PSScriptRoot "../..")
@@ -28,13 +28,13 @@ if (-not $iscc) {
     throw "Inno Setup 6 is not installed"
 }
 
-$env:AUDIFY_VERSION = $Version.TrimStart("v")
-$env:AUDIFY_EXE = $source.Path
-$env:AUDIFY_DIST = (Resolve-Path $outputPath).Path
-$env:AUDIFY_ARCH = $Architecture
-$env:AUDIFY_SETUP = $SetupName
+$env:NEWTTY_VERSION = $Version.TrimStart("v")
+$env:NEWTTY_EXE = $source.Path
+$env:NEWTTY_DIST = (Resolve-Path $outputPath).Path
+$env:NEWTTY_ARCH = $Architecture
+$env:NEWTTY_SETUP = $SetupName
 
-& $iscc (Join-Path $PSScriptRoot "audify.iss")
+& $iscc (Join-Path $PSScriptRoot "newtty.iss")
 if ($LASTEXITCODE -ne 0) {
     throw "Inno Setup failed with exit code $LASTEXITCODE"
 }

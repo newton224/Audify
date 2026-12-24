@@ -1,16 +1,16 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 
-# Plan 092 — Audify Differentiated Listening Experience Roadmap
+# Plan 092 — Newtty Tunes Differentiated Listening Experience Roadmap
 
 **Status: roadmap proposal — reconcile linked plans and current source before implementation.**  
-**Purpose:** Coordinate five product investments that improve the overall listening experience and give Audify a clear identity. This is an umbrella roadmap; it does not duplicate or replace the detailed implementation plans linked below.
+**Purpose:** Coordinate five product investments that improve the overall listening experience and give Newtty Tunes a clear identity. This is an umbrella roadmap; it does not duplicate or replace the detailed implementation plans linked below.
 
 ## Product direction
 
-Audify should feel like a music companion that helps listeners discover music, connect with other listeners, move between devices, and understand their own taste. The goal is not to copy Spotify or YouTube Music screen-for-screen. Build on Audify's existing multi-platform client, playback, discovery, statistics, and social foundations.
+Newtty Tunes should feel like a music companion that helps listeners discover music, connect with other listeners, move between devices, and understand their own taste. The goal is not to copy Spotify or YouTube Music screen-for-screen. Build on Newtty Tunes's existing multi-platform client, playback, discovery, statistics, and social foundations.
 
 ## Priority and implementation difficulty
 
@@ -18,7 +18,7 @@ Audify should feel like a music companion that helps listeners discover music, c
 |---|---|---|---|
 | Personal music identity | Useful listening insights and shareable, privacy-safe taste summaries | [06 — Statistics](06-selected-17-statistics-dashboard.md), [083 — Shareable Music Cards](083-shareable-music-cards.md), [082 — Listening Challenges](082-listening-challenges.md) | Low–medium for a first share-card slice; medium–high for full historical insights |
 | Intelligent discovery | Recommendations that adapt to available listening signals and explain why an item appears | [07 — Explainable Listening Recommendations](07-explainable-listening-recommendations.md), [079 — Smart Music Radio](079-smart-music-radio.md) | Medium |
-| Social music ecosystem | First-party profiles, username search, follows, and later shared activity | [091 — AUDIFY Identity and Lightweight Social Layer](091-audify-identity-and-social-layer.md), [075 — Collaborative Playlists](075-collaborative-playlists.md) | High; backend, identity, privacy and durable storage |
+| Social music ecosystem | First-party profiles, username search, follows, and later shared activity | [091 — NEWTTY Identity and Lightweight Social Layer](091-newtty-identity-and-social-layer.md), [075 — Collaborative Playlists](075-collaborative-playlists.md) | High; backend, identity, privacy and durable storage |
 | Deeper music exploration | Better paths from a song or artist into related artists, genres, releases and radio | [07 — Explainable Listening Recommendations](07-explainable-listening-recommendations.md), [079 — Smart Music Radio](079-smart-music-radio.md), [05 — Advanced Search Filters](05-selected-13-advanced-search-filters.md) | Medium; depends on provider capabilities |
 | Cross-device continuity | Continue and control playback across phone, desktop, TV and watch | New architecture proposal in this roadmap; reconcile with MediaSession, existing playback and device integrations first | Very high; synchronization service and conflict handling |
 
@@ -32,7 +32,7 @@ Why this is the easiest useful starting point:
 - It can build on existing track, album, playlist and artwork metadata.
 - It can use local card rendering and the platform share sheet.
 - It does not require a new account system or always-on backend.
-- It creates a visible, shareable Audify artifact without pretending that a complete taste model already exists.
+- It creates a visible, shareable Newtty Tunes artifact without pretending that a complete taste model already exists.
 
 Before implementation, audit current deep links, artwork permissions/attribution, sharing APIs and existing recap/statistics data. Keep private listening history opt-in; never expose library names or personal activity by default. Plan 06 remains the owner of trustworthy statistics and insights. Do not implement a second statistics pipeline inside Plan 083.
 
@@ -70,7 +70,7 @@ Before implementation, audit current deep links, artwork permissions/attribution
 2. Ship verified identity, profile, username search and follow relationships before any social feed.
 3. Define privacy controls before exposing listening activity.
 4. Only after identity and durable storage are verified, proceed to Plan 075 Shared Playlists.
-5. Treat provider accounts as optional integrations, never as proof of Audify identity.
+5. Treat provider accounts as optional integrations, never as proof of Newtty Tunes identity.
 
 **Success measures:** successful account/profile creation, search success, follow/unfollow reliability, abuse-report handling, and authorization tests. Do not begin a social activity feed or collaborative playlist backend ahead of Plan 091's gates.
 
@@ -88,7 +88,7 @@ Before implementation, audit current deep links, artwork permissions/attribution
 
 ### E. Cross-device continuity
 
-**User value:** Start playback on one Audify client and continue or control it from another.
+**User value:** Start playback on one Newtty Tunes client and continue or control it from another.
 
 This is the most technically demanding workstream and must not be presented as a simple UI feature.
 

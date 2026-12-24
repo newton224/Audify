@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { useQuery } from '@tanstack/react-query';
 import { config } from '@/config';
 import { useExtension } from './useExtension';

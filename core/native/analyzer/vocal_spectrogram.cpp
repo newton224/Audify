@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 /*
  * Ported from Orchard (https://github.com/SFG5453/Orchard), whose native STFT
  * front end this file is adapted from almost unchanged.
@@ -9,7 +9,7 @@
  *
  * Orchard's original source is licensed under the GNU Affero General Public
  * License, version 3 or later. Per AGPLv3 section 13, this file is combined
- * here into Audify -- a work licensed under the GNU General Public
+ * here into Newtty Tunes -- a work licensed under the GNU General Public
  * License, version 3 or later -- and remains itself governed by the AGPLv3
  * as part of that combination.
  *
@@ -28,7 +28,7 @@
 #include <complex>
 #include <vector>
 
-namespace audify::smart {
+namespace newtty::smart {
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
@@ -136,4 +136,4 @@ VocalSpectrogram ComputeVocalSpectrogram(
   return result;
 }
 
-}  // namespace audify::smart
+}  // namespace newtty::smart

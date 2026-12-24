@@ -4,7 +4,7 @@ use gpui::{App, Context, Entity, EventEmitter, Task};
 
 use crate::library::Shelf;
 use crate::session::Session;
-use crate::{AppSettings, Audify, Io};
+use crate::{AppSettings, Newtty Tunes, Io};
 
 /// How long to wait before each check of whether the network is back. The last one repeats
 /// for as long as the network stays gone.
@@ -52,15 +52,15 @@ impl Network {
     }
 
     pub fn global(cx: &App) -> Entity<Self> {
-        Audify::global(cx).network.clone()
+        Newtty Tunes::global(cx).network.clone()
     }
 
     /// Whether the network is gone, or offline mode is on. Every screen that needs one asks this
     /// rather than waiting for its own load to fail.
     pub fn lost(cx: &App) -> bool {
-        match cx.try_global::<Audify>() {
-            Some(audify) => {
-                let network = audify.network.read(cx);
+        match cx.try_global::<Newtty Tunes>() {
+            Some(newtty) => {
+                let network = newtty.network.read(cx);
                 network.lost || network.offline
             }
             None => false,
@@ -70,8 +70,8 @@ impl Network {
     /// Whether the listener turned offline mode on, which a screen tells apart from a lost
     /// connection by offering to go online rather than to try again.
     pub fn offline(cx: &App) -> bool {
-        cx.try_global::<Audify>()
-            .is_some_and(|audify| audify.network.read(cx).offline)
+        cx.try_global::<Newtty Tunes>()
+            .is_some_and(|newtty| newtty.network.read(cx).offline)
     }
 
     /// Whether offline mode keeps the lists of `shelf` to what was downloaded. Local files need
@@ -115,8 +115,8 @@ impl Network {
             return;
         }
         let Some(network) = cx
-            .try_global::<Audify>()
-            .map(|audify| audify.network.clone())
+            .try_global::<Newtty Tunes>()
+            .map(|newtty| newtty.network.clone())
         else {
             return;
         };
@@ -135,8 +135,8 @@ impl Network {
     /// Notes that something reached the network, which is the quickest way back online.
     pub fn reached(cx: &mut App) {
         let Some(network) = cx
-            .try_global::<Audify>()
-            .map(|audify| audify.network.clone())
+            .try_global::<Newtty Tunes>()
+            .map(|newtty| newtty.network.clone())
         else {
             return;
         };
@@ -160,7 +160,7 @@ impl Network {
 
     /// Opens a connection to the active provider's host until one succeeds, waiting longer
     /// between tries as they keep failing. Nothing is asked of the host but the connection, and
-    /// it is one the app talks to anyway, so no other service ever learns Audify is running. A
+    /// it is one the app talks to anyway, so no other service ever learns Newtty Tunes is running. A
     /// provider that needs no network hands back no host, and then nothing is tried at all.
     fn watch(&mut self, cx: &mut Context<Self>) {
         let io = self.io.clone();

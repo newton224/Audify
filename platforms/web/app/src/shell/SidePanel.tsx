@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { lazy, Suspense } from 'react';
 import { useUi } from '@/state/ui';
 import { UpNext } from './UpNext';

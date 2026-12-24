@@ -9,7 +9,7 @@
     dependency is used only for the user-initiated watch-install flow.
 
     Bouncy Castle's bcpkix artifact also contains its optional EST client
-    helpers, which Lint flags. Audify uses only its X.509 certificate builder
+    helpers, which Lint flags. Newtty Tunes uses only its X.509 certificate builder
     to create the ADB client identity; it does not use the EST helpers.
 
     Do not broaden these path-scoped ignores or suppress this issue globally.
@@ -21,7 +21,7 @@
         <ignore path="**/libadb-android-3.1.1/**/classes.jar" />
     </issue>
     <!--
-        targetSdk 37 changes LAN access to a runtime-permission flow. Audify's
+        targetSdk 37 changes LAN access to a runtime-permission flow. Newtty Tunes's
         SMB, WebDAV, wireless-ADB and Cast entry points need that migration and
         device testing before the target can be raised. Keep this warning
         scoped to the module build file; do not suppress OldTargetApi globally.

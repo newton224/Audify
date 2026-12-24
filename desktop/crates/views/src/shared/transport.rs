@@ -4,7 +4,7 @@ use gpui::accesskit::Toggled;
 use gpui::prelude::*;
 use gpui::{App, Entity, SharedString, div};
 use i18n::t;
-use state::{Audify, Elsewhere, Playback, Repeat};
+use state::{Newtty Tunes, Elsewhere, Playback, Repeat};
 use ui::{ActiveTheme as _, Button};
 
 use crate::shared::ambient;
@@ -14,7 +14,7 @@ const STEP: f32 = 0.004;
 
 /// The other device playback is on, which the player shows instead of this app's own.
 pub(crate) fn steered(cx: &App) -> Option<Elsewhere> {
-    Audify::global(cx).devices.read(cx).steered()
+    Newtty Tunes::global(cx).devices.read(cx).steered()
 }
 
 /// How far through `total` `elapsed` is, from 0 to 1.
@@ -42,7 +42,7 @@ pub(crate) fn percent(fraction: f32) -> SharedString {
 /// which is the one shown, so callers only lend the track to read its state.
 pub(crate) fn like(track: Option<&music::Track>, playback: &Entity<Playback>, cx: &App) -> Button {
     let theme = *cx.theme();
-    let library = Audify::global(cx).library.clone();
+    let library = Newtty Tunes::global(cx).library.clone();
     let playback = playback.clone();
     let id = track.and_then(|track| track.id.as_deref());
     let saved = id.is_some_and(|id| library.read(cx).saved(id));

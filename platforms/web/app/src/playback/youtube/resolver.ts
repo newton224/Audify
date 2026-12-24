@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import type { ApiResponse, Innertube, YT } from 'youtubei.js/web';
 import { trackLog } from '../trackLog';
 import { botguard } from './botguard';
@@ -116,8 +116,8 @@ export function excludeClient(videoId: string, client: PlayerClientName, why: st
   entries.set(client, Date.now() + EXCLUDE_MS);
 }
 
-/** Debug override (Debug page): localStorage "audify:debug:clients" = "YTMUSIC,WEB". */
-export const DEBUG_CLIENTS_KEY = 'audify:debug:clients';
+/** Debug override (Debug page): localStorage "newtty:debug:clients" = "YTMUSIC,WEB". */
+export const DEBUG_CLIENTS_KEY = 'newtty:debug:clients';
 
 function clientOrder(): readonly PlayerClientName[] {
   const forced = localStorage.getItem(DEBUG_CLIENTS_KEY)

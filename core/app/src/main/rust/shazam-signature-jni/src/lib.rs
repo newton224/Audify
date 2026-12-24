@@ -13,7 +13,7 @@ use jni::JNIEnv;
 use fingerprinting::algorithm::SignatureGenerator;
 
 #[no_mangle]
-pub extern "system" fn Java_com_music_audify_recognition_native_ShazamSignature_create<'local>(
+pub extern "system" fn Java_com_newtty_tunes_recognition_native_ShazamSignature_create<'local>(
     env: JNIEnv<'local>,
     _class: JClass<'local>,
     input: JShortArray<'local>,

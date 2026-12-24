@@ -1,4 +1,4 @@
-//! The Members panel of the right sidebar: who is in the Audify Session or Spotify Jam the
+//! The Members panel of the right sidebar: who is in the Newtty Tunes Session or Spotify Jam the
 //! listener is in, with the session's code and the way out of it. `state::Listening` and
 //! `state::Devices` answer everything, and this only draws it.
 
@@ -7,7 +7,7 @@ use gpui::prelude::*;
 use gpui::{Context, Entity, Render, SharedString, Window, div};
 use i18n::t;
 use music::connect::JamMember;
-use state::{Audify, Devices, Listening};
+use state::{Newtty Tunes, Devices, Listening};
 use ui::{ActiveTheme as _, Button, Text, eyebrow, snapped, vacant};
 
 use crate::chrome::{jam, session};
@@ -15,7 +15,7 @@ use crate::chrome::{jam, session};
 /// How many faces the summary shows before it counts the rest.
 const FACES: usize = 6;
 
-/// What the panel lists: a Audify Session first, since the two never play together, or else a
+/// What the panel lists: a Newtty Tunes Session first, since the two never play together, or else a
 /// Jam on a provider with a device network the listener keeps on.
 enum Gathering {
     Session {
@@ -36,8 +36,8 @@ pub(crate) struct Members {
 
 impl Members {
     pub fn new(cx: &mut Context<Self>) -> Self {
-        let listening = Audify::global(cx).listening.clone();
-        let devices = Audify::global(cx).devices.clone();
+        let listening = Newtty Tunes::global(cx).listening.clone();
+        let devices = Newtty Tunes::global(cx).devices.clone();
         cx.observe(&listening, |_, _, cx| cx.notify()).detach();
         cx.observe(&devices, |_, _, cx| cx.notify()).detach();
         Self { listening, devices }
@@ -284,13 +284,13 @@ impl Render for Members {
     }
 }
 
-/// The people in the Audify Session or Jam the listener is in, the host first, or none.
+/// The people in the Newtty Tunes Session or Jam the listener is in, the host first, or none.
 pub(crate) fn gathered(cx: &gpui::App) -> Vec<JamMember> {
-    let audify = Audify::global(cx);
-    if let Some(room) = audify.listening.read(cx).room() {
+    let newtty = Newtty Tunes::global(cx);
+    if let Some(room) = newtty.listening.read(cx).room() {
         return session::people(room);
     }
-    let devices = audify.devices.read(cx);
+    let devices = newtty.devices.read(cx);
     devices
         .jam()
         .filter(|_| devices.available())

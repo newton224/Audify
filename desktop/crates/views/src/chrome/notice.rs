@@ -9,14 +9,14 @@ use gpui::{
 };
 use i18n::t;
 use music::SoundServer;
-use state::{AppSettings, Audify, Requirement, Requirements, UpdateState, Updates};
+use state::{AppSettings, Newtty Tunes, Requirement, Requirements, UpdateState, Updates};
 use ui::{ActiveTheme as _, Button, Text, corners};
 
 const ICON: Pixels = px(16.);
 /// The title's line height as a multiple of its size, which the icon centres on.
 const LEADING: f32 = 1.4;
 const REACH: Pixels = px(400.);
-/// Where the README says what to install alongside Audify.
+/// Where the README says what to install alongside Newtty Tunes.
 const INSTALL: &str = "https://github.com/sachit1751-art/Audify#linux";
 
 type Handler = Box<dyn Fn(&ClickEvent, &mut Window, &mut App) + 'static>;
@@ -44,10 +44,10 @@ struct Card {
 
 impl AppNotice {
     pub fn new(cx: &mut Context<Self>) -> Self {
-        let audify = Audify::global(cx);
-        let updates = audify.updates.clone();
-        let requirements = audify.requirements.clone();
-        let settings = audify.settings.clone();
+        let newtty = Newtty Tunes::global(cx);
+        let updates = newtty.updates.clone();
+        let requirements = newtty.requirements.clone();
+        let settings = newtty.settings.clone();
         cx.observe(&updates, |_, _, cx| cx.notify()).detach();
         cx.observe(&requirements, |_, _, cx| cx.notify()).detach();
         Self {

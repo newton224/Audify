@@ -53,4 +53,4 @@ Passed locally:
 - Compare normal and reduced-motion settings on a phone, including Home, Library, player, queue and loading states.
 - Verify TalkBack labels and minimum touch targets after press scaling.
 
-Do not mark this plan fully complete until those device checks are recorded. The requested `AUDIFY_DESIGN_SYSTEM.md` does not exist in this checkout; `docs/DESIGN.md` is the current design reference. Project documentation scope rules were respected, and this implementation record plus `plans/README.md` carry the new motion contract.
+Do not mark this plan fully complete until those device checks are recorded. The requested `NEWTTY_DESIGN_SYSTEM.md` does not exist in this checkout; `docs/DESIGN.md` is the current design reference. Project documentation scope rules were respected, and this implementation record plus `plans/README.md` carry the new motion contract.

@@ -8,7 +8,7 @@ use input::{
 };
 use router::{Destination, NavigationEvent, Screen, back, forward, navigate};
 use state::{
-    ArtistDetail, Audify, Detail, GenreDetails, Genres, HistoryState, Home, Io, Library,
+    ArtistDetail, Newtty Tunes, Detail, GenreDetails, Genres, HistoryState, Home, Io, Library,
     LibraryState, Network, Playback, Profile, Queue, Reconnected, SYSTEM_FONT, Scan, Search,
     Session, SessionEvent, SessionState, Shelf, SideTab, SongDetail,
 };
@@ -161,7 +161,7 @@ impl Root {
 
         cx.subscribe(&session, |_, session, event, cx| {
             if matches!(event, SessionEvent::SignedIn) && !session.read(cx).authenticated() {
-                let settings = Audify::global(cx).settings.clone();
+                let settings = Newtty Tunes::global(cx).settings.clone();
                 let startup = settings.read(cx).startup().to_owned();
                 if Screen::from_id(&startup).is_some_and(Screen::needs_account) {
                     settings.update(cx, |settings, cx| {
@@ -209,7 +209,7 @@ impl Root {
         let io = Io::global(cx);
         let home_state = cx.new(|cx| Home::new(library.clone(), session.clone(), io.clone(), cx));
         let home = cx.new(|cx| HomeView::new(home_state, playback.clone(), cx));
-        let history = Audify::global(cx).history.clone();
+        let history = Newtty Tunes::global(cx).history.clone();
         let history = cx.new(|cx| HistoryView::new(history, playback.clone(), window, cx));
         let podcasts = cx.new(|cx| PodcastsView::new(session.clone(), playback.clone(), cx));
 
@@ -229,7 +229,7 @@ impl Root {
         });
 
         let settings = cx.new(|cx| SettingsView::new(session.clone(), playback.clone(), cx));
-        let equalizer = Audify::global(cx).equalizer.clone();
+        let equalizer = Newtty Tunes::global(cx).equalizer.clone();
         let equalizer = cx.new(|cx| EqualizerView::new(equalizer, window, cx));
         let settings_header =
             cx.new(|cx| SettingsHeader::new(settings.clone(), equalizer.clone(), cx));
@@ -272,14 +272,14 @@ impl Root {
             if !window.is_window_active() {
                 return;
             }
-            // Pick up plays made on other devices while Audify was in the background, off the
+            // Pick up plays made on other devices while Newtty Tunes was in the background, off the
             // window coming back to the foreground rather than a poll.
-            Audify::global(cx)
+            Newtty Tunes::global(cx)
                 .history
                 .clone()
                 .update(cx, |history, cx| history.refresh(cx));
             ui::refresh_primary_paste(cx);
-            let settings = Audify::global(cx).settings.clone();
+            let settings = Newtty Tunes::global(cx).settings.clone();
             let (stillness, pace) = {
                 let settings = settings.read(cx);
                 (settings.stillness(), settings.pace())
@@ -297,7 +297,7 @@ impl Root {
 
         window
             .observe_window_appearance(|_, cx| {
-                let settings = Audify::global(cx).settings.clone();
+                let settings = Newtty Tunes::global(cx).settings.clone();
                 let reported = ThemeKind::reported(cx);
                 let changed = ThemeKind::assumed() != Some(reported);
                 if changed {
@@ -331,7 +331,7 @@ impl Root {
             },
             view: RootView::Workspace,
             signing_in: false,
-            show_onboarding: !Audify::global(cx).settings.read(cx).onboarding_complete(),
+            show_onboarding: !Newtty Tunes::global(cx).settings.read(cx).onboarding_complete(),
             toolbar: None,
             pending: None,
             navigation_transition: None,
@@ -374,9 +374,9 @@ impl Root {
             #[cfg(target_os = "macos")]
             framed: None,
             #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-            decorations: Audify::global(cx).settings.read(cx).window_decorations(),
+            decorations: Newtty Tunes::global(cx).settings.read(cx).window_decorations(),
         };
-        let onboarding_settings = Audify::global(cx).settings.clone();
+        let onboarding_settings = Newtty Tunes::global(cx).settings.clone();
         cx.observe(&onboarding_settings, |this, settings, cx| {
             let show = !settings.read(cx).onboarding_complete();
             if this.show_onboarding != show {
@@ -397,7 +397,7 @@ impl Root {
         let detail = cx.new(|cx| {
             ArtistDetail::new(
                 self.session.clone(),
-                Audify::global(cx).library.clone(),
+                Newtty Tunes::global(cx).library.clone(),
                 self.io.clone(),
                 cx,
             )
@@ -430,7 +430,7 @@ impl Root {
         let detail = cx.new(|cx| {
             Detail::new(
                 self.session.clone(),
-                Audify::global(cx).library.clone(),
+                Newtty Tunes::global(cx).library.clone(),
                 self.io.clone(),
                 cx,
             )
@@ -458,7 +458,7 @@ impl Root {
         let detail = cx.new(|cx| {
             Detail::new(
                 self.session.clone(),
-                Audify::global(cx).library.clone(),
+                Newtty Tunes::global(cx).library.clone(),
                 self.io.clone(),
                 cx,
             )
@@ -517,7 +517,7 @@ impl Root {
     fn announce_fullscreen(&self, fullscreen: bool, cx: &mut Context<Self>) {
         self.adaptive
             .update(cx, |adaptive, cx| adaptive.set_fullscreen(fullscreen, cx));
-        let wake = Audify::global(cx).wake.clone();
+        let wake = Newtty Tunes::global(cx).wake.clone();
         wake.update(cx, |wake, cx| wake.set_fullscreen(fullscreen, cx));
     }
 
@@ -530,7 +530,7 @@ impl Root {
         };
         match opening {
             true => {
-                if Audify::global(cx).settings.read(cx).os_fullscreen() && !window.is_fullscreen() {
+                if Newtty Tunes::global(cx).settings.read(cx).os_fullscreen() && !window.is_fullscreen() {
                     window.toggle_fullscreen();
                     self.os_entered = true;
                 }
@@ -633,7 +633,7 @@ impl Root {
     /// How to tell whether `destination` is still loading, or `None` for a page with nothing
     /// to reload.
     fn loading(&self, destination: &Destination, cx: &App) -> Option<Busy> {
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         let shelf = |shelf: Shelf| -> Busy {
             Box::new(move |cx| matches!(library.read(cx).state(shelf), LibraryState::Loading))
         };
@@ -643,12 +643,12 @@ impl Root {
                 Box::new(move |cx| home.read(cx).is_loading(cx))
             }
             Destination::History => {
-                let history = Audify::global(cx).history.clone();
+                let history = Newtty Tunes::global(cx).history.clone();
                 Box::new(move |cx| matches!(history.read(cx).state(), HistoryState::Loading))
             }
             Destination::Library(_) => shelf(Shelf::Streaming),
             Destination::Local(_) => {
-                let session = Audify::global(cx).session.clone();
+                let session = Newtty Tunes::global(cx).session.clone();
                 let local = shelf(Shelf::Local);
                 Box::new(move |cx| session.read(cx).scanning() || local(cx))
             }
@@ -686,11 +686,11 @@ impl Root {
 
     /// Drops what `destination` shows and asks its provider for it again, past the caches.
     fn reload_page(&mut self, destination: Destination, cx: &mut Context<Self>) {
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         match destination {
             Destination::Home => self.screens.home.update(cx, |home, cx| home.refresh(cx)),
             Destination::History => {
-                let history = Audify::global(cx).history.clone();
+                let history = Newtty Tunes::global(cx).history.clone();
                 history.update(cx, |history, cx| history.reload(cx));
             }
             Destination::Library(_) => {
@@ -794,7 +794,7 @@ impl Root {
 
     /// The font the window is set in, built again only once a different font is chosen.
     fn font(&mut self, cx: &App) -> Font {
-        let chosen = Audify::global(cx).settings.read(cx).font();
+        let chosen = Newtty Tunes::global(cx).settings.read(cx).font();
         match &self.font {
             Some((name, font)) if name == chosen => font.clone(),
             _ => {
@@ -1027,7 +1027,7 @@ fn scripts(custom: bool) -> &'static FontFallbacks {
 /// Tells the wake lock whether the window has focus, which the display lock needs.
 fn update_focus_for_wake(window: &Window, cx: &mut App) {
     let focused = window.is_window_active();
-    let wake = Audify::global(cx).wake.clone();
+    let wake = Newtty Tunes::global(cx).wake.clone();
     wake.update(cx, |wake, cx| wake.set_focused(focused, cx));
 }
 
@@ -1085,7 +1085,7 @@ impl Render for Root {
         {
             let rounding = match window.is_fullscreen() {
                 true => ui::Rounding::Square,
-                false => Audify::global(cx).settings.read(cx).window_rounding(),
+                false => Newtty Tunes::global(cx).settings.read(cx).window_rounding(),
             };
             if self.rounded != Some(rounding) {
                 self.rounded = Some(rounding);
@@ -1107,7 +1107,7 @@ impl Render for Root {
                 }
             }
             false => {
-                let settings = Audify::global(cx).settings.read(cx);
+                let settings = Newtty Tunes::global(cx).settings.read(cx);
                 let framed = (
                     settings.window_rounding(),
                     crate::chrome::traffic_lights(
@@ -1127,7 +1127,7 @@ impl Render for Root {
 
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         {
-            let decorations = Audify::global(cx).settings.read(cx).window_decorations();
+            let decorations = Newtty Tunes::global(cx).settings.read(cx).window_decorations();
             if self.decorations != decorations {
                 self.decorations = decorations;
                 window.request_decorations(decorations);
@@ -1140,7 +1140,7 @@ impl Render for Root {
         // `PlayerBar` for the top and bottom edges. Rounding the root too keeps its own
         // background quad correct and costs nothing.
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        let radius = crate::chrome::window_radius(Audify::global(cx).settings.read(cx), cx, window);
+        let radius = crate::chrome::window_radius(Newtty Tunes::global(cx).settings.read(cx), cx, window);
         #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
         let radius: Option<gpui::Pixels> = None;
 
@@ -1292,7 +1292,7 @@ impl Render for Root {
                             .p_8()
                             .rounded_xl()
                             .bg(theme.overlay)
-                            .child(div().text_size(theme.text(ui::Text::Display)).font_weight(gpui::FontWeight::BOLD).child("Welcome to Audify"))
+                            .child(div().text_size(theme.text(ui::Text::Display)).font_weight(gpui::FontWeight::BOLD).child("Welcome to Newtty Tunes"))
                             .child(div().text_size(theme.text(ui::Text::Body)).text_color(theme.muted_foreground).text_center().child("Your music, together in one desktop player. Explore your library, connect a music service, or add folders with local music from Settings."))
                             .child(div().flex().flex_row().gap_2().child(
                                 Button::new("onboarding-get-started")
@@ -1300,7 +1300,7 @@ impl Render for Root {
                                     .primary()
                                     .on_click(cx.listener(|this, _, _, cx| {
                                         this.show_onboarding = false;
-                                        let settings = Audify::global(cx).settings.clone();
+                                        let settings = Newtty Tunes::global(cx).settings.clone();
                                         settings.update(cx, |settings, cx| settings.set_onboarding_complete(true, cx));
                                         cx.notify();
                                     })),
@@ -1310,7 +1310,7 @@ impl Render for Root {
                                     .ghost()
                                     .on_click(cx.listener(|this, _, _, cx| {
                                         this.show_onboarding = false;
-                                        let settings = Audify::global(cx).settings.clone();
+                                        let settings = Newtty Tunes::global(cx).settings.clone();
                                         settings.update(cx, |settings, cx| settings.set_onboarding_complete(true, cx));
                                         cx.notify();
                                     })),

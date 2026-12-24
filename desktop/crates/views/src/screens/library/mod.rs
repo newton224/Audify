@@ -20,7 +20,7 @@ use i18n::t;
 use music::{Shape, Track};
 use router::{Destination, LibraryTab, navigate};
 use state::{
-    Addition, AppSettings, Audify, DownloadsChanged, Library, LibraryPart, LibraryState, Network,
+    Addition, AppSettings, Newtty Tunes, DownloadsChanged, Library, LibraryPart, LibraryState, Network,
     Origin, Playback, Scan, Shelf,
 };
 use ui::{
@@ -219,7 +219,7 @@ impl LibraryView {
         cx: &mut Context<Self>,
     ) -> Self {
         let width = cells::content_width(window, Pixels::ZERO, cx);
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
         let stored = |section: Section, cx: &App| {
             let settings = settings.read(cx);
             (
@@ -314,7 +314,7 @@ impl LibraryView {
         .detach();
         // The Downloaded filter follows downloads as they land, and not each redraw of their
         // progress, which would drop the open menu and the selection every time.
-        let downloads = Audify::global(cx).downloads.clone();
+        let downloads = Newtty Tunes::global(cx).downloads.clone();
         cx.subscribe(&downloads, |this, _, _: &DownloadsChanged, cx| {
             let kept = Network::downloads_only(this.shelf, cx);
             for table in this.tables() {
@@ -498,7 +498,7 @@ impl LibraryView {
     /// first import, which is the longest one there is.
     fn unconfigured(&self, cx: &App) -> bool {
         self.shelf.local()
-            && Audify::global(cx).session.read(cx).local_paths().is_empty()
+            && Newtty Tunes::global(cx).session.read(cx).local_paths().is_empty()
             && Scan::global(cx).read(cx).progress().is_none()
     }
 
@@ -757,7 +757,7 @@ impl LibraryView {
 
     fn drop_artists(&mut self, cx: &mut Context<Self>) {
         // Nothing to unfollow where following is not a thing the provider has.
-        if !Audify::global(cx)
+        if !Newtty Tunes::global(cx)
             .session
             .read(cx)
             .capabilities_of(self.shelf)

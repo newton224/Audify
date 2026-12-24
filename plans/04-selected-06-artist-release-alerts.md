@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Plan 04 — Selected feature 06: Artist release alerts
 
@@ -32,7 +32,7 @@ Release alerts are useful discovery, but false matches, duplicate notifications,
 |------|-----------------|
 | artist data/repository layer | Followed-artist identity and release query abstraction; inspect current models first |
 | new `data/discovery/ArtistReleaseChecker.kt` | Matching, freshness, and deduplication logic |
-| `AudifyApplication.kt` / worker package | Background scheduling |
+| `NewttyTunesApplication.kt` / worker package | Background scheduling |
 | Android notification channel/receiver files | Permission-aware release notifications |
 | artist screen and settings UI | Follow/unfollow and alert preferences |
 | `core/app/src/main/res/values/sachit_strings.xml` | English-only copy |

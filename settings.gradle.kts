@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 pluginManagement {
     repositories {
         google()
@@ -17,7 +17,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Audify"
+rootProject.name = "Newtty Tunes"
 include(":shared")
 include(":sharedUi")
 include(":app")

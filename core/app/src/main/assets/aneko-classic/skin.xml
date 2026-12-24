@@ -39,7 +39,7 @@
         <item drawable="awake" duration="750" />
     </motion>
 
-    <!-- Audify companion interactions, composed from the original classic skin frames. -->
+    <!-- Newtty Tunes companion interactions, composed from the original classic skin frames. -->
     <motion nextState="stop" state="pet">
         <repeat-item repeatCount="3">
             <item drawable="kaki1" duration="180" />

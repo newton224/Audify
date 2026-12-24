@@ -174,7 +174,7 @@ impl Held {
 fn legacy_path() -> PathBuf {
     dirs::cache_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("audify")
+        .join("newtty")
         .join("lyrics.json")
 }
 

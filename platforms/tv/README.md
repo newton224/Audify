@@ -1,10 +1,10 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
-# Audify TV
+# Newtty Tunes TV
 
-Android TV / Google TV build of Audify: a remote-first Compose-for-TV interface
+Android TV / Google TV build of Newtty Tunes: a remote-first Compose-for-TV interface
 (home, library, search, settings, a full-screen now-playing view with synced
 lyrics, display refresh-rate switching, spatial audio, and QR-code sign-in).
 

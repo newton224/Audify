@@ -20,11 +20,11 @@ const WAIT: Duration = Duration::from_secs(300);
 const LASTFM_BATCH: usize = 50;
 
 const PAGE: &str = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n\
-    <html><body>Audify is connected. You can close this window.</body></html>";
+    <html><body>Newtty Tunes is connected. You can close this window.</body></html>";
 
 /// Libre.fm issues no API accounts, so the key and secret its protocol still asks for are ours
 /// and constant.
-const ANONYMOUS: &str = "audify";
+const ANONYMOUS: &str = "newtty";
 
 /// The last.fm 2.0 API. Libre.fm runs GNU FM, which answers the same methods at its own urls, so
 /// the two services are one type with different addresses.

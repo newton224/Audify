@@ -10,10 +10,10 @@ use music::{MediaKind, Track};
 use tokio::sync::mpsc;
 
 use super::{BUS_NAME, Command, DISPLAY_NAME};
-use crate::{Audify, PlaybackState, Repeat, Shelf};
+use crate::{Newtty Tunes, PlaybackState, Repeat, Shelf};
 
-/// The desktop entry a native install ships, `audify.desktop`.
-const DESKTOP_ENTRY: &str = "audify";
+/// The desktop entry a native install ships, `newtty.desktop`.
+const DESKTOP_ENTRY: &str = "newtty";
 
 /// A change to publish on the MPRIS player, applied in the order it was sent.
 enum Update {
@@ -103,7 +103,7 @@ impl Controls {
     }
 }
 
-/// Registers `org.mpris.MediaPlayer2.audify` and routes every request the player accepts
+/// Registers `org.mpris.MediaPlayer2.newtty` and routes every request the player accepts
 /// into `commands`.
 async fn build(commands: mpsc::UnboundedSender<Command>) -> mpris_server::zbus::Result<Player> {
     let desktop_entry = std::env::var("FLATPAK_ID").unwrap_or_else(|_| DESKTOP_ENTRY.to_owned());
@@ -218,7 +218,7 @@ fn metadata(track: &Track, cover: Option<&str>, cx: &App) -> Metadata {
         .build();
     metadata.set_art_url(cover);
     if let Some(id) = &track.id {
-        let url = Audify::global(cx)
+        let url = Newtty Tunes::global(cx)
             .session
             .read(cx)
             .client_of(Shelf::of(id))
@@ -233,7 +233,7 @@ fn metadata(track: &Track, cover: Option<&str>, cx: &App) -> Metadata {
 fn track_id(track: &Track) -> TrackId {
     let mut hasher = DefaultHasher::new();
     track.id.as_ref().unwrap_or(&track.name).hash(&mut hasher);
-    TrackId::try_from(format!("/app/audify/track/t{:016x}", hasher.finish()))
+    TrackId::try_from(format!("/app/newtty/track/t{:016x}", hasher.finish()))
         .unwrap_or(TrackId::NO_TRACK)
 }
 

@@ -15,7 +15,7 @@ use crate::chrome::SidebarRight;
 use crate::chrome::downloads::DownloadsButton;
 use input::Refresh;
 use router::Navigation;
-use state::{AppSettings, Audify};
+use state::{AppSettings, Newtty Tunes};
 
 const SYSTEM_ZOOMS: bool = cfg!(target_os = "windows");
 
@@ -88,7 +88,7 @@ impl EventEmitter<TitleBarEvent> for TitleBar {}
 impl TitleBar {
     pub fn new(cx: &mut Context<Self>) -> Self {
         let navigation = router::trail(cx);
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
 
         cx.observe(&navigation, |this, _, cx| {
             this.busy = None;

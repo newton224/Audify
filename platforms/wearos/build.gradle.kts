@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import java.util.Properties
 
 plugins {
@@ -8,7 +8,7 @@ plugins {
 }
 
 /*
- * Audify for Wear OS: a remote for the phone app, not a second player.
+ * Newtty Tunes for Wear OS: a remote for the phone app, not a second player.
  *
  * It holds no library, streams nothing and runs no Palette or blur of its own —
  * the phone sends it what is playing, the cover as a 240px JPEG, and the mesh
@@ -17,8 +17,8 @@ plugins {
  *
  * It has to share the phone app's application id *and* signing key, because the
  * Wearable Data Layer only delivers between apps that match on both. So:
- *   dev  -> com.dev.audify   pairs only with the phone's dev build
- *   prod -> com.music.audify pairs only with the phone's prod build
+ *   dev  -> com.dev.newtty   pairs only with the phone's dev build
+ *   prod -> com.newtty.tunes pairs only with the phone's prod build
  * and each build type is signed exactly the way the phone's is (debug key for
  * debug, the release keystore for release), so a watch build pairs with the
  * phone build of the same variant.
@@ -29,24 +29,24 @@ val signing = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
-val betaSuffix = rootProject.extra["audifyBetaSuffix"] as String
+val betaSuffix = rootProject.extra["newttyBetaSuffix"] as String
 
 android {
     lint {
         // Android Lint's ExperimentalDetector crashes on the current Kotlin FIR model.
         disable += setOf("UnsafeOptInUsageError", "UnsafeOptInUsageWarning")
     }
-    namespace = "com.music.audify.wear"
+    namespace = "com.newtty.tunes.wear"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.music.audify"
+        applicationId = "com.newtty.tunes"
         // Wear OS 3, the oldest a Galaxy Watch 4 ever shipped with.
         minSdk = 30
         targetSdk = 36
         // The phone's version — see the root build.gradle.kts.
-        versionCode = rootProject.extra["audifyVersionCode"] as Int
-        versionName = rootProject.extra["audifyVersionName"] as String
+        versionCode = rootProject.extra["newttyVersionCode"] as Int
+        versionName = rootProject.extra["newttyVersionName"] as String
     }
 
     // Keep the same universal + ABI-specific release outputs as phone and TV.
@@ -68,13 +68,13 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.dev.audify"
-            resValue("string", "app_name", "Audify Dev")
+            applicationId = "com.dev.newtty"
+            resValue("string", "app_name", "Newtty Tunes Dev")
             signingConfig = signingConfigs.getByName("debug")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "Audify")
+            resValue("string", "app_name", "Newtty Tunes")
         }
     }
 
@@ -157,10 +157,10 @@ kotlin {
     }
 }
 
-// Named after the phone APKs (Audify-v1.8.apk) but with their own prefix, so
-// the phone's updater — which only takes assets starting "Audify-" — can never
+// Named after the phone APKs (Newtty Tunes-v1.8.apk) but with their own prefix, so
+// the phone's updater — which only takes assets starting "Newtty Tunes-" — can never
 // pick a watch APK by mistake.
-base.archivesName.set("AudifyWear")
+base.archivesName.set("NewttyTunesWear")
 
 dependencies {
     implementation("androidx.wear.compose:compose-material3:1.7.1")

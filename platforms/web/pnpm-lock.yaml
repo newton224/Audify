@@ -1,6 +1,6 @@
 ---
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 lockfileVersion: '9.0'
 
 importers:
@@ -159,7 +159,7 @@ snapshots:
 
 ---
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 lockfileVersion: '9.0'
 
 settings:
@@ -172,7 +172,7 @@ importers:
 
   app:
     dependencies:
-      '@audify/shared':
+      '@newtty/shared':
         specifier: workspace:*
         version: link:../shared
       '@tanstack/react-query':
@@ -263,7 +263,7 @@ importers:
 
   extension:
     dependencies:
-      '@audify/shared':
+      '@newtty/shared':
         specifier: workspace:*
         version: link:../shared
     devDependencies:

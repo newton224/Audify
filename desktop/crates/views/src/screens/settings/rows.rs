@@ -190,7 +190,7 @@ pub(super) fn drill(
     whole(id, title, value, "icons/chevron-right.svg", cx)
 }
 
-/// A row that opens something outside Audify, a page in the browser or a file, marked so.
+/// A row that opens something outside Newtty Tunes, a page in the browser or a file, marked so.
 pub(super) fn outward(
     id: impl Into<ElementId>,
     title: SharedString,

@@ -39,7 +39,7 @@ async fn connected(provider: &dyn MusicProvider) -> Result<ProviderSession> {
     let session = provider
         .restore()
         .await?
-        .with_context(|| format!("{} has no stored Audify session", provider.name()))?;
+        .with_context(|| format!("{} has no stored Newtty Tunes session", provider.name()))?;
     if !session.authenticated {
         bail!(
             "{} restored a guest session, not an account",

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 # Pulls main and rebuilds. The GitHub deploy key is pinned to this script
 # (forced command), so a leaked key can do nothing but redeploy main.
 set -euo pipefail

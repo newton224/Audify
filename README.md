@@ -1,10 +1,10 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 
 <p align="center">
-  <img src="audify_banner.svg" alt="Audify — discover, listen and make music yours" width="100%">
+  <img src="newtty_banner.svg" alt="Newtty Tunes — discover, listen and make music yours" width="100%">
 </p>
 
 <h1 align="center">Your music. 
@@ -19,7 +19,7 @@ Your way.</h1>
   <a href="https://github.com/sachit1751-art/Audify/issues"><img src="https://img.shields.io/github/issues/sachit1751-art/Audify?label=open%20issues" alt="Open GitHub issues"></a>
   <a href="https://github.com/sachit1751-art/Audify/blob/main/LICENSE"><img src="https://img.shields.io/github/license/sachit1751-art/Audify" alt="GPL-3.0 license"></a>
   <a href="https://github.com/sachit1751-art/Audify/releases"><img src="https://img.shields.io/badge/downloads-29.9k-green" alt="GitHub downloads"></a>
-  <a href="https://discord.gg/PUQ7BFryK"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Join the Audify Discord community"></a>
+  <a href="https://discord.gg/PUQ7BFryK"><img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Join the Newtty Tunes Discord community"></a>
 </p>
 
 <p align="center">
@@ -37,11 +37,11 @@ Your way.</h1>
 ## See it
 
 <p align="center">
-  <img src="docs/audify-launch-loop.gif" alt="Full 45-second Audify launch video, looping" width="300">
+  <img src="docs/newtty-launch-loop.gif" alt="Full 45-second Newtty Tunes launch video, looping" width="300">
   <br>
   <sub>Full 45-second launch video, playing on loop directly in this README.</sub>
   <br>
-  <sub><a href="docs/audify-launch.mp4">Watch the original MP4 with sound</a></sub>
+  <sub><a href="docs/newtty-launch.mp4">Watch the original MP4 with sound</a></sub>
 </p>
 
 <p align="center">
@@ -52,33 +52,33 @@ Your way.</h1>
   <a href="#community">Community</a>
 </p>
 
-> **Independent project:** Audify is a third-party client. It is not affiliated with, endorsed by, or sponsored by Google or YouTube.
+> **Independent project:** Newtty Tunes is a third-party client. It is not affiliated with, endorsed by, or sponsored by Google or YouTube.
 
 ## Screenshots
 
-See Audify as it actually looks. These are captures from the app, not concept mockups.
+See Newtty Tunes as it actually looks. These are captures from the app, not concept mockups.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/phone/screenshots/audify-lyrics-expanded.png" alt="Audify expanded synchronized lyrics screen" width="100%">
+      <img src="docs/audit-artifacts/phone/screenshots/newtty-lyrics-expanded.png" alt="Newtty Tunes expanded synchronized lyrics screen" width="100%">
       <strong>Now playing</strong><br>
       <sub>Follow along with synchronized lyrics.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/phone/screenshots/audify-lyrics-seek.png" alt="Audify lyric-based playback seeking screen" width="100%">
+      <img src="docs/audit-artifacts/phone/screenshots/newtty-lyrics-seek.png" alt="Newtty Tunes lyric-based playback seeking screen" width="100%">
       <strong>Lyrics navigation</strong><br>
       <sub>Move through a track using its timed lyrics.</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/phone/screenshots/audify-tab-explore.png" alt="Audify Explore screen showing music discovery" width="100%">
+      <img src="docs/audit-artifacts/phone/screenshots/newtty-tab-explore.png" alt="Newtty Tunes Explore screen showing music discovery" width="100%">
       <strong>Explore</strong><br>
       <sub>Discover music and browse recommendations.</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/phone/screenshots/audify-tab-library.png" alt="Audify Library screen showing saved music" width="100%">
+      <img src="docs/audit-artifacts/phone/screenshots/newtty-tab-library.png" alt="Newtty Tunes Library screen showing saved music" width="100%">
       <strong>Your library</strong><br>
       <sub>Keep saved music and playlists organised.</sub>
     </td>
@@ -92,27 +92,27 @@ The desktop app has its own native interface. These screenshots show the experie
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/desktop/screenshots/home%20screen%20desktop.png" alt="Audify desktop home screen" width="100%">
+      <img src="docs/audit-artifacts/desktop/screenshots/home%20screen%20desktop.png" alt="Newtty Tunes desktop home screen" width="100%">
       <strong>Home</strong>
     </td>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/desktop/screenshots/desktop%20explore.png" alt="Audify desktop Explore screen" width="100%">
+      <img src="docs/audit-artifacts/desktop/screenshots/desktop%20explore.png" alt="Newtty Tunes desktop Explore screen" width="100%">
       <strong>Explore</strong>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/desktop/screenshots/artist%20preview%20desktop.png" alt="Audify desktop artist page" width="100%">
+      <img src="docs/audit-artifacts/desktop/screenshots/artist%20preview%20desktop.png" alt="Newtty Tunes desktop artist page" width="100%">
       <strong>Artist page</strong>
     </td>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/desktop/screenshots/avaliable%20provider%20desktop.png" alt="Audify desktop available providers" width="100%">
+      <img src="docs/audit-artifacts/desktop/screenshots/avaliable%20provider%20desktop.png" alt="Newtty Tunes desktop available providers" width="100%">
       <strong>Available providers</strong>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/audit-artifacts/desktop/screenshots/dsktop%20fullscreen%20palyer.png" alt="Audify desktop full-screen player" width="100%">
+      <img src="docs/audit-artifacts/desktop/screenshots/dsktop%20fullscreen%20palyer.png" alt="Newtty Tunes desktop full-screen player" width="100%">
       <strong>Full-screen player</strong>
     </td>
   </tr>
@@ -182,7 +182,7 @@ The desktop app has its own native interface. These screenshots show the experie
 <details>
 <summary><strong>Optional lossless / FLAC audio</strong></summary>
 
-Audify supports self-hosted audio addons. You can deploy the community-maintained **Audify Lossless** addon to your own hosting account and connect its endpoint to Audify. It searches multiple third-party providers for available higher-quality versions of tracks.
+Newtty Tunes supports self-hosted audio addons. You can deploy the community-maintained **Newtty Tunes Lossless** addon to your own hosting account and connect its endpoint to Newtty Tunes. It searches multiple third-party providers for available higher-quality versions of tracks.
 
 <p align="center">
   <a href="https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2Fsachit1751-art%2FAudify-Lossless-Extension"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy Audify Lossless to Cloudflare Workers"></a>
@@ -194,9 +194,9 @@ Audify supports self-hosted audio addons. You can deploy the community-maintaine
 
 1. **Deploy the addon:** choose one button above and follow the setup in the [Audify Lossless Extension guide](https://github.com/sachit1751-art/Audify-Lossless-Extension#one-click-deployment). The required `QOBUZ_ID_SECRET` must be configured as a private hosting secret before the service will work. Cloudflare requires adding the secret after the initial deployment and redeploying; Vercel prompts for it during setup.
 2. **Copy your endpoint:** use the base Worker or Vercel URL only. Do not append `/search`, `/stream`, or `/manifest.json`.
-3. **Add it in Audify:** open **Settings → Sources → Add an Addon**, name it `Audify Lossless`, paste the endpoint, save, and enable the addon.
+3. **Add it in Newtty Tunes:** open **Settings → Sources → Add an Addon**, name it `Newtty Tunes Lossless`, paste the endpoint, save, and enable the addon.
 4. **Allow lossless quality:** if the addon exposes a quality selector on the Sources screen, choose **Lossless**. In **Settings → Audio Quality**, set the Wi-Fi and/or cellular quality ceiling to **Lossless** for the connections where you want it available.
-5. **Play and verify:** search from the **Add-ons** search source to browse the addon's catalogue, or play a matching track normally and let Audify check enabled sources for a better version. Check the player's reported format/quality; a configured addon or a selected Lossless preference does not by itself prove that a particular track is being delivered as FLAC.
+5. **Play and verify:** search from the **Add-ons** search source to browse the addon's catalogue, or play a matching track normally and let Newtty Tunes check enabled sources for a better version. Check the player's reported format/quality; a configured addon or a selected Lossless preference does not by itself prove that a particular track is being delivered as FLAC.
 
 **Availability and accuracy:** lossless versions are not available for every track. Results depend on upstream provider availability, matching the correct recording, your network, and the selected quality ceiling. Treat FLAC/Hi-Res as confirmed only when Audify's playback information reports the stream format; do not infer bit depth or sample rate from the addon's name or a catalogue label. The addon is self-hosted, uses independent third-party services, and is not affiliated with Echo Music or those providers. Use only content and services you are authorised to access. See the [extension repository](https://github.com/sachit1751-art/Audify-Lossless-Extension) for provider details, troubleshooting, and licensing.
 
@@ -213,7 +213,7 @@ Audify supports self-hosted audio addons. You can deploy the community-maintaine
 
 ## Community
 
-- **Discord:** [Join the Audify community](https://discord.gg/PUQ7BFryK) for community chat and updates.
+- **Discord:** [Join the Newtty Tunes community](https://discord.gg/PUQ7BFryK) for community chat and updates.
 - **Questions and ideas:** [GitHub Discussions](https://github.com/sachit1751-art/Audify/discussions)
 - **Report a bug:** [Open a bug report](https://github.com/sachit1751-art/Audify/issues/new?template=bug_report.yml)
 - **Suggest a feature:** [Submit a feature suggestion](https://github.com/sachit1751-art/Audify/issues/new?template=feature_request.yml)
@@ -230,7 +230,7 @@ The Android app also supports direct anonymous bug reports and feature suggestio
 <details>
 <summary><strong>Requirements and development setup</strong></summary>
 
-Audify uses the Gradle wrapper; a separate Gradle installation is not required. Android Studio is optional, but the Android SDK is required.
+Newtty Tunes uses the Gradle wrapper; a separate Gradle installation is not required. Android Studio is optional, but the Android SDK is required.
 
 For a repeatable setup on Windows, macOS or Linux, follow the [Development Environment Setup Guide](docs/DEVELOPMENT_ENVIRONMENT.md). On Windows, `scripts/first-run.ps1 -AcceptLicenses` bootstraps the SDK, runs the unit/JVM test gates, and builds phone, TV and Wear OS debug APKs in one flow.
 
@@ -282,7 +282,7 @@ The desktop client lives in `desktop/` and uses the Rust toolchain pinned in `de
 
 ```bash
 cd desktop
-cargo build --release --locked --package audify
+cargo build --release --locked --package newtty
 ```
 
 This builds the native desktop executable for the host platform. For required system libraries, Windows installer creation, packaging and platform-specific instructions, follow the [desktop build guide](desktop/README.md).
@@ -298,11 +298,11 @@ Copy `keystore.properties.example` to `keystore.properties` and add your own sig
 
 ## About and legal
 
-Audify is free and open-source software distributed under the [GNU General Public License v3.0](LICENSE). Product names and trademarks belong to their respective owners.
+Newtty Tunes is free and open-source software distributed under the [GNU General Public License v3.0](LICENSE). Product names and trademarks belong to their respective owners.
 
-Audify does not host or upload music. It accesses local media and third-party services through their available interfaces. External services may change, restrict access or vary by region; features that depend on them may consequently change or stop working. You are responsible for following applicable laws and service terms.
+Newtty Tunes does not host or upload music. It accesses local media and third-party services through their available interfaces. External services may change, restrict access or vary by region; features that depend on them may consequently change or stop working. You are responsible for following applicable laws and service terms.
 
-Audify is an independent third-party client and is not associated with or endorsed by Google LLC, YouTube, YouTube Music, Deezer, Telegram or their parent companies.
+Newtty Tunes is an independent third-party client and is not associated with or endorsed by Google LLC, YouTube, YouTube Music, Deezer, Telegram or their parent companies.
 
 ## Star History
 

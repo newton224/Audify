@@ -14,7 +14,7 @@ use super::{Group, SettingsView, Slot, group_heading};
 /// How large the app icon stands, in covers.
 const MARK_TILE: f32 = 0.5;
 /// The app icon as this platform shows it, registered by the binary's asset source.
-const APP_ICON: &str = "brand/audify.svg";
+const APP_ICON: &str = "brand/newtty.svg";
 const LICENSE_URL: &str = "https://www.gnu.org/licenses/gpl-3.0.html";
 const SOURCE_URL: &str = "https://github.com/sachit1751-art/Audify";
 
@@ -196,7 +196,7 @@ impl SettingsView {
             .child(t!("settings-notice"))
     }
 
-    /// The people behind Audify, each opening their GitHub profile.
+    /// The people behind Newtty Tunes, each opening their GitHub profile.
     pub(super) fn team(&self, cx: &Context<Self>) -> impl IntoElement {
         let theme = *cx.theme();
 
@@ -248,10 +248,10 @@ impl SettingsView {
     }
 }
 
-/// Notepad on Windows refuses a file that Audify still writes to, so the button opens a copy.
+/// Notepad on Windows refuses a file that Newtty Tunes still writes to, so the button opens a copy.
 /// `File::open` shares write access, and `fs::copy` documents no share mode.
 fn snapshot(log: &Path) -> io::Result<PathBuf> {
-    let copy = log.with_file_name("audify.copy.log");
+    let copy = log.with_file_name("newtty.copy.log");
     io::copy(&mut File::open(log)?, &mut File::create(&copy)?)?;
     Ok(copy)
 }

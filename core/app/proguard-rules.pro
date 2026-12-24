@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 # R8 is on for release for speed, not size — see the note on isMinifyEnabled in
 # build.gradle.kts. These rules keep it away from everything that finds classes
 # by name at runtime, where a missing class shows up as a crash on a device
@@ -47,7 +47,7 @@
 -keep class io.ktor.** { *; }
 # Our own @Serializable models, whole: kotlinx.serialization's bundled rules
 # cover the generated serializers, and keeping the classes too costs little.
--keep @kotlinx.serialization.Serializable class com.music.audify.** { *; }
+-keep @kotlinx.serialization.Serializable class com.newtty.tunes.** { *; }
 
 # ---- WebView bridges ------------------------------------------------------------
 # PoToken minting and the Spotify token page call back into these from JavaScript.
@@ -67,7 +67,7 @@
 -dontwarn jdk.dynalink.**
 -dontwarn org.ietf.jgss.**
 
-# ---- "Audify for Wear OS": the ADB client that installs the watch app ----
+# ---- "Newtty Tunes for Wear OS": the ADB client that installs the watch app ----
 # libadb-android drives the pairing and transport through Conscrypt and SPAKE2,
 # both of which reach their native halves by name.
 -keep class io.github.muntashirakon.adb.** { *; }
@@ -80,4 +80,6 @@
 # Compose's generated NowPlayingScreen method fails ART verification in the
 # minified production APK on Android 16. Keep this composable host intact
 # until the optimizer regression is isolated with a reduced reproducer.
--keep class com.music.audify.ui.player.NowPlayingScreenKt { *; }
+-keep class com.newtty.tunes.ui.player.NowPlayingScreenKt { *; }
+
+-keep class com.music.audify.recognition.native.** { *; }

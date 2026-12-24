@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # YouTube playback in the browser: what was measured
 

@@ -1,17 +1,17 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 
 # Plan 077 — Android Auto
 
 **Status: Media3 media-library integration implemented in v1.9.0; end-to-end vehicle validation remains.**
 
-The phone app declares the automotive application descriptor and exports its Media3 `MediaLibraryService` through `PlaybackService`. The browse tree exposes Quick Picks, Recents, Playlists, Liked, Downloads, Local Music, and Albums. Instrumentation coverage is in `core/app/src/androidTest/java/com/music/audify/AndroidAutoMediaLibraryTest.kt`. Desktop Head Unit and a real compatible vehicle validation are still required before claiming full automotive certification.
+The phone app declares the automotive application descriptor and exports its Media3 `MediaLibraryService` through `PlaybackService`. The browse tree exposes Quick Picks, Recents, Playlists, Liked, Downloads, Local Music, and Albums. Instrumentation coverage is in `core/app/src/androidTest/java/com/newtty/tunes/AndroidAutoMediaLibraryTest.kt`. Desktop Head Unit and a real compatible vehicle validation are still required before claiming full automotive certification.
 
 ## Outcome
 
-Users can safely browse and control Audify while driving through Android Auto: recent items, favourites, playlists, albums, playback controls, and supported voice actions. The phone UI must not be mirrored onto the car display.
+Users can safely browse and control Newtty Tunes while driving through Android Auto: recent items, favourites, playlists, albums, playback controls, and supported voice actions. The phone UI must not be mirrored onto the car display.
 
 ## Implementation
 

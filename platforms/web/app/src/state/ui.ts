@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { create } from 'zustand';
 
 export type SidePanel = 'up-next' | 'lyrics' | null;
@@ -20,7 +20,7 @@ interface UiState {
   dismissInstallBanner: () => void;
 }
 
-const BANNER_KEY = 'audify:install-banner-dismissed';
+const BANNER_KEY = 'newtty:install-banner-dismissed';
 
 export const useUi = create<UiState>()((set) => ({
   sidePanel: null,

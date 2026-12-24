@@ -18,7 +18,7 @@ const SPECTRUM_TICK: Duration = Duration::from_millis(16);
 /// How many spectrum ticks pass between two reads of the output meter: every one, so the meter
 /// moves as smoothly as the spectrum.
 const METER_EVERY: u32 = 1;
-/// How many bits of a sample the 32-bit floats Audify works in carry.
+/// How many bits of a sample the 32-bit floats Newtty Tunes works in carry.
 pub const FLOAT_BITS: u8 = 24;
 
 /// The spectrum heard ahead of the equalizer, the signal path and the output meter, read while a
@@ -53,7 +53,7 @@ pub struct SignalPath {
     pub level: f32,
     /// The gain the volume applies, 1 at full volume.
     pub volume: f32,
-    /// The stream Audify plays into, which every track is resampled to, with what the sound
+    /// The stream Newtty Tunes plays into, which every track is resampled to, with what the sound
     /// server says of the sink it plays on. `None` while none is open.
     pub stream: Option<DeviceInfo>,
 }
@@ -66,10 +66,10 @@ pub struct Equalizing {
     pub passes_through: bool,
 }
 
-/// Something Audify does that changes the samples it decoded.
+/// Something Newtty Tunes does that changes the samples it decoded.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Change {
-    /// The track carries more bits than the floats Audify works in, so they are rounded.
+    /// The track carries more bits than the floats Newtty Tunes works in, so they are rounded.
     Rounded {
         from: u8,
     },
@@ -77,7 +77,7 @@ pub enum Change {
     Normalised(f32),
     /// librespot's normaliser, whose gain follows the music.
     Limited,
-    /// Audify's resampler, for a track at another rate than the stream.
+    /// Newtty Tunes's resampler, for a track at another rate than the stream.
     Resampled {
         from: u32,
         to: u32,
@@ -90,7 +90,7 @@ pub enum Change {
         to: u16,
     },
     /// The device takes fewer bits than the track carries, or integers for a track that has
-    /// no bit depth of its own. `from` is the bits Audify carries, `None` for such a track.
+    /// no bit depth of its own. `from` is the bits Newtty Tunes carries, `None` for such a track.
     Requantized {
         from: Option<u8>,
         to: u8,
@@ -98,8 +98,8 @@ pub enum Change {
 }
 
 impl SignalPath {
-    /// Everything that keeps what leaves Audify from being the decoded track bit for bit, in
-    /// the order it happens. Empty means bit-perfect from Audify.
+    /// Everything that keeps what leaves Newtty Tunes from being the decoded track bit for bit, in
+    /// the order it happens. Empty means bit-perfect from Newtty Tunes.
     pub fn changes(&self) -> Vec<Change> {
         let mut changes = Vec::new();
         let bits = self
@@ -145,7 +145,7 @@ impl SignalPath {
         changes
     }
 
-    /// The track's rate and the stream's, when Audify resamples one to the other.
+    /// The track's rate and the stream's, when Newtty Tunes resamples one to the other.
     pub fn resampled(&self) -> Option<(u32, u32)> {
         let (from, to) = (self.track.as_ref()?.rate, self.stream.as_ref()?.format.rate);
         (from != to).then_some((from, to))

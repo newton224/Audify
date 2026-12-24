@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -10,7 +10,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.music.audify.shared"
+        namespace = "com.newtty.tunes.shared"
         compileSdk = 37
         minSdk = 26
         withHostTest { }

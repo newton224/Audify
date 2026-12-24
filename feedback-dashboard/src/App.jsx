@@ -116,7 +116,7 @@ export default function App() {
     <main className="page">
       <header className="site-header">
         <a className="brand" href="https://github.com/sachit1751-art/Audify" target="_blank" rel="noreferrer" aria-label="Audify project on GitHub">
-          <span className="brand-mark" aria-hidden="true">A</span><span className="brand-name">audify<span>.</span></span>
+          <span className="brand-mark" aria-hidden="true">A</span><span className="brand-name">newtty<span>.</span></span>
         </a>
         <div className="header-right">
           <span className={'live-state' + (error ? ' is-error' : '')}><i aria-hidden="true" />{error ? 'Connection issue' : 'Live statistics'}</span>
@@ -127,8 +127,8 @@ export default function App() {
         </div>
       </header>
       <section className="intro">
-        <div><p className="eyebrow">AUDIFY · COMMUNITY DATA</p><h1>Real feedback.<br/><span>At a glance.</span></h1></div>
-        <p className="intro-copy">A live snapshot of ratings shared by Audify listeners.</p>
+        <div><p className="eyebrow">NEWTTY · COMMUNITY DATA</p><h1>Real feedback.<br/><span>At a glance.</span></h1></div>
+        <p className="intro-copy">A live snapshot of ratings shared by Newtty Tunes listeners.</p>
       </section>
       <section className="overview" aria-label="Rating overview">
         <article className="stat-card stat-featured"><span className="metric-label">Average rating</span><div className="stat-number">{average}<span className="stat-unit">/ 5</span></div><div className="rating-stars" aria-label={data?.averageRating == null ? 'No ratings yet' : average + ' out of 5 stars'}>{[1,2,3,4,5].map(star => <span key={star} aria-hidden="true" className={data?.averageRating >= star ? 'star-lit' : ''}>★</span>)}</div><span className="metric-detail">{data?.totalResponses ? number(data.totalResponses) + ' ratings received' : 'No ratings submitted yet'}</span></article>
@@ -160,7 +160,7 @@ export default function App() {
       </section>
       <footer className="site-footer">
         <div className="privacy-note"><span className="privacy-icon" aria-hidden="true">i</span><p><strong>Privacy by design.</strong> This page displays aggregate statistics only. Individual ratings, installation identifiers and submission records are never shown. Country is derived from a device-provided region code, not GPS.</p></div>
-        <div className="footer-meta"><span>Audify community stats</span><span>{error ? error : 'Last successful update: ' + lastUpdated}</span></div>
+        <div className="footer-meta"><span>Newtty Tunes community stats</span><span>{error ? error : 'Last successful update: ' + lastUpdated}</span></div>
       </footer>
     </main>
   </div>;

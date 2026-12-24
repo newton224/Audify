@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Plan 14 â€” Podcast library and episode discovery
 
@@ -16,7 +16,7 @@ Project: AUDIFY
 
 Add a cross-platform podcast library supporting user-added RSS/Atom feeds and YouTube Music podcast shows. A listener can discover provider shows, add a feed by URL, browse episodes, play RSS episodes, and resume them later. Podcast state must remain distinct from music identity, music-library actions, and music queue semantics.
 
-This is not a request to turn every provider result labelled `podcast` into a playable Audify track. Podcast feeds have their own identity, refresh lifecycle, episode identity, direct enclosure URLs, and progress semantics.
+This is not a request to turn every provider result labelled `podcast` into a playable Newtty Tunes track. Podcast feeds have their own identity, refresh lifecycle, episode identity, direct enclosure URLs, and progress semantics.
 
 ## Recommended product decision
 
@@ -44,7 +44,7 @@ This expanded scope supersedes the original phone-only approval. Implement in ve
 ### Playback and queue constraints
 
 - `Song` in `shared/.../data/model/Models.kt` is a music-track model whose identity and source resolution are built around `videoId` and music catalogue/source semantics.
-- `Song.toMediaItem` in `app/.../playback/PlayerConnection.kt` normally creates an `audify://watch` URI or a source URI. It sets `MEDIA_TYPE_MUSIC` and carries song-specific extras. `MediaItem.toSong` reconstructs a `Song` from those extras.
+- `Song.toMediaItem` in `app/.../playback/PlayerConnection.kt` normally creates an `newtty://watch` URI or a source URI. It sets `MEDIA_TYPE_MUSIC` and carries song-specific extras. `MediaItem.toSong` reconstructs a `Song` from those extras.
 - `PlaybackService`, queue operations, source substitution, Automix, scrobbling, downloads, and several UI menus call `MediaItem.toSong`. A podcast episode must not be represented by a fabricated YouTube video ID or allowed to enter YouTube/source matching accidentally.
 - `LastPlayed` serializes a bounded `List<Song>` snapshot in SharedPreferences. It currently cannot preserve a podcast feed ID, episode GUID, enclosure URL, or episode-specific state.
 - `QueueCoordinator` and `QueueTimeline` preserve music queue tiers and queue-entry identity. Podcast playback must not change those invariants or let music-only Automix/source-upgrade logic act on episodes.
@@ -138,11 +138,11 @@ Do not store feed credentials or arbitrary authorization headers in v1. If authe
 Do not skip the gates or combine all steps into one large change.
 
 1. **Lock product scope and playback design.** Record approval for the phone-only RSS/Atom MVP above. Build a no-UI playback spike for typed episode identity, direct enclosure playback, MediaItem round-trip, and music-only feature exclusions. Stop if the spike requires a broad player rewrite.
-2. **Implement pure feed parsing.** Add `core/app/src/main/java/com/music/audify/data/podcasts/PodcastFeedParser.kt` and focused parser models. Parse RSS 2.0 and Atom with secure XML settings, strict size/count bounds, safe dates/durations, GUID/ID fallback, artwork selection, and enclosure validation. Keep parser logic independently testable.
-3. **Implement the podcast store.** Add `PodcastStore.kt` and `PodcastRepository.kt` under `core/app/src/main/java/com/music/audify/data/podcasts/`. Use the atomic versioned file format, bounded state, serialized writes, safe corruption handling, canonical feed URL deduplication, and feed refresh validators. Initialize from `AudifyApplication` only after verifying startup ordering.
+2. **Implement pure feed parsing.** Add `core/app/src/main/java/com/newtty/tunes/data/podcasts/PodcastFeedParser.kt` and focused parser models. Parse RSS 2.0 and Atom with secure XML settings, strict size/count bounds, safe dates/durations, GUID/ID fallback, artwork selection, and enclosure validation. Keep parser logic independently testable.
+3. **Implement the podcast store.** Add `PodcastStore.kt` and `PodcastRepository.kt` under `core/app/src/main/java/com/newtty/tunes/data/podcasts/`. Use the atomic versioned file format, bounded state, serialized writes, safe corruption handling, canonical feed URL deduplication, and feed refresh validators. Initialize from `NewttyTunesApplication` only after verifying startup ordering.
 4. **Implement manual feed management.** Add add/remove/refresh operations, URL validation, duplicate detection, cancellation, and observable repository state. Do not add background workers or credential handling.
 5. **Implement typed playback integration.** Complete the spike design in the canonical playback model/conversion path. Update `PlayerConnection.kt`, `PlaybackService.kt`, and `LastPlayed.kt` only as required. Preserve the podcast content type, feed/episode identity, enclosure URL, and progress through queue snapshots and restoration. Keep music code paths unchanged for ordinary `Song` items.
-6. **Add the phone Library entry and show/episode screens.** Extend `LibraryPhoneParts.kt`, `MainActivity.kt`, and `AppNavigator.kt`; add dedicated podcast screen components under `core/app/src/main/java/com/music/audify/ui/screens/`. Keep show/episode state separate from `MainViewModel`'s music `LibraryPage` and `DetailPage` unless a narrow integration is demonstrably cleaner. Provide URL-add, show list, show detail, episode list, refresh status, and actionable empty/error states.
+6. **Add the phone Library entry and show/episode screens.** Extend `LibraryPhoneParts.kt`, `MainActivity.kt`, and `AppNavigator.kt`; add dedicated podcast screen components under `core/app/src/main/java/com/newtty/tunes/ui/screens/`. Keep show/episode state separate from `MainViewModel`'s music `LibraryPage` and `DetailPage` unless a narrow integration is demonstrably cleaner. Provide URL-add, show list, show detail, episode list, refresh status, and actionable empty/error states.
 7. **Add player and progress behavior.** Render podcast show/episode identity on the player and system media surfaces. Save and restore position and played state using bounded checkpoints. Mark an episode played only at a documented completion threshold; seeking to the end must not falsely mark it played until playback completion is confirmed.
 8. **Harden and validate.** Add parser, store, URL policy, refresh, playback round-trip, restoration, and regression tests. Test real-world public feeds only after the parser and URL safety tests pass. Verify interrupted playback, duplicate GUIDs, feed edits, 304 responses, oversized/malformed feeds, redirects, offline refresh, and unsupported enclosure formats.
 9. **Device QA and handoff.** Verify on a physical Android phone: add/remove feed, refresh, queue, background playback, notification metadata, seek/resume after process death, offline error states, TalkBack, large font, and dark/light themes. Record any unverified provider/feed limitations. Update this plan's status only after acceptance criteria pass.
@@ -151,25 +151,25 @@ Do not skip the gates or combine all steps into one large change.
 
 ### New files
 
-- `core/app/src/main/java/com/music/audify/data/podcasts/PodcastModels.kt`
-- `core/app/src/main/java/com/music/audify/data/podcasts/PodcastFeedParser.kt`
-- `core/app/src/main/java/com/music/audify/data/podcasts/PodcastUrlPolicy.kt`
-- `core/app/src/main/java/com/music/audify/data/podcasts/PodcastStore.kt`
-- `core/app/src/main/java/com/music/audify/data/podcasts/PodcastRepository.kt`
-- Dedicated phone podcast screen/component files under `core/app/src/main/java/com/music/audify/ui/screens/`.
-- Focused tests under `core/app/src/test/java/com/music/audify/podcasts/` and playback regression tests under the existing playback test package.
+- `core/app/src/main/java/com/newtty/tunes/data/podcasts/PodcastModels.kt`
+- `core/app/src/main/java/com/newtty/tunes/data/podcasts/PodcastFeedParser.kt`
+- `core/app/src/main/java/com/newtty/tunes/data/podcasts/PodcastUrlPolicy.kt`
+- `core/app/src/main/java/com/newtty/tunes/data/podcasts/PodcastStore.kt`
+- `core/app/src/main/java/com/newtty/tunes/data/podcasts/PodcastRepository.kt`
+- Dedicated phone podcast screen/component files under `core/app/src/main/java/com/newtty/tunes/ui/screens/`.
+- Focused tests under `core/app/src/test/java/com/newtty/tunes/podcasts/` and playback regression tests under the existing playback test package.
 
 ### Existing files likely to change
 
-- `core/app/src/main/java/com/music/audify/AudifyApplication.kt` â€” repository initialization, only if required.
-- `core/app/src/main/java/com/music/audify/MainActivity.kt` â€” Library entry and route/screen composition.
-- `core/app/src/main/java/com/music/audify/ui/screens/LibraryPhoneParts.kt` â€” podcast Library link/shelf.
-- `core/app/src/main/java/com/music/audify/ui/navigation/AppNavigator.kt` â€” dedicated show/episode routes.
+- `core/app/src/main/java/com/newtty/tunes/NewttyTunesApplication.kt` â€” repository initialization, only if required.
+- `core/app/src/main/java/com/newtty/tunes/MainActivity.kt` â€” Library entry and route/screen composition.
+- `core/app/src/main/java/com/newtty/tunes/ui/screens/LibraryPhoneParts.kt` â€” podcast Library link/shelf.
+- `core/app/src/main/java/com/newtty/tunes/ui/navigation/AppNavigator.kt` â€” dedicated show/episode routes.
 - `core/app/src/main/res/values/sachit_strings.xml` â€” English UI strings only.
-- `core/app/src/main/java/com/music/audify/playback/PlayerConnection.kt` â€” typed MediaItem conversion and round-trip.
-- `core/app/src/main/java/com/music/audify/playback/PlaybackService.kt` â€” direct enclosure playback branch and music-feature exclusions.
-- `core/app/src/main/java/com/music/audify/playback/LastPlayed.kt` â€” backwards-compatible queue snapshot fields if podcast items share the session queue.
-- `core/app/src/test/java/com/music/audify/` â€” parser/store/playback tests.
+- `core/app/src/main/java/com/newtty/tunes/playback/PlayerConnection.kt` â€” typed MediaItem conversion and round-trip.
+- `core/app/src/main/java/com/newtty/tunes/playback/PlaybackService.kt` â€” direct enclosure playback branch and music-feature exclusions.
+- `core/app/src/main/java/com/newtty/tunes/playback/LastPlayed.kt` â€” backwards-compatible queue snapshot fields if podcast items share the session queue.
+- `core/app/src/test/java/com/newtty/tunes/` â€” parser/store/playback tests.
 
 This list is a starting scope, not authorization to edit every file. Reconfirm each call site during implementation and keep the diff narrow.
 

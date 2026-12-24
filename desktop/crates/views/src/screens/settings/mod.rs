@@ -12,7 +12,7 @@ use i18n::{Language, t};
 use music::SignInPrompt;
 use router::{Destination, SettingsPage, SettingsTab, navigate};
 use state::{
-    AppSettings, Audify, Drm, Equalizer, Io, Outputs, Playback, Scan, Scrobbling, Session,
+    AppSettings, Newtty Tunes, Drm, Equalizer, Io, Outputs, Playback, Scan, Scrobbling, Session,
     SessionState, Sleep,
 };
 use ui::{
@@ -263,9 +263,9 @@ pub struct SettingsView {
     scrobbling: Entity<Scrobbling>,
     scrobble_first: Entity<Input>,
     scrobble_second: Entity<Input>,
-    /// The field for the custom name Audify goes by in Spotify's device list.
+    /// The field for the custom name Newtty Tunes goes by in Spotify's device list.
     connect_name: Entity<Input>,
-    /// The address of the listener's own Audify Sessions server.
+    /// The address of the listener's own Newtty Tunes Sessions server.
     sessions_server: Entity<Input>,
     /// The service whose link dialog is open, by slug.
     scrobble_prompt: Option<&'static str>,
@@ -300,11 +300,11 @@ impl SettingsView {
         playback: Entity<Playback>,
         cx: &mut Context<Self>,
     ) -> Self {
-        let settings = Audify::global(cx).settings.clone();
-        let scrobbling = Audify::global(cx).scrobbling.clone();
-        let drm = Audify::global(cx).drm.clone();
-        let equalizer = Audify::global(cx).equalizer.clone();
-        let outputs = Audify::global(cx).outputs.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
+        let scrobbling = Newtty Tunes::global(cx).scrobbling.clone();
+        let drm = Newtty Tunes::global(cx).drm.clone();
+        let equalizer = Newtty Tunes::global(cx).equalizer.clone();
+        let outputs = Newtty Tunes::global(cx).outputs.clone();
         cx.observe(&drm, |this, _, cx| this.remeasure(cx)).detach();
         cx.observe(&equalizer, |this, _, cx| this.remeasure(cx))
             .detach();
@@ -391,7 +391,7 @@ impl SettingsView {
         sessions_server.update(cx, |input, cx| input.set_text(typed, cx));
         // the Save button stands held while the server it saves is checked, and the field wears a
         // red border from a save that was turned down until one goes through
-        let listening = Audify::global(cx).listening.clone();
+        let listening = Newtty Tunes::global(cx).listening.clone();
         cx.observe(&listening, |this: &mut Self, listening, cx| {
             let rejected = listening.read(cx).rejected();
             this.sessions_server

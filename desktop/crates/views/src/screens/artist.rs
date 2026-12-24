@@ -13,7 +13,7 @@ use crate::chrome::Chrome;
 use crate::shared::cells;
 use i18n::t;
 use music::{SavedArtist, Track};
-use state::{AppSettings, ArtistDetail, Audify, Origin, Playback};
+use state::{AppSettings, ArtistDetail, Newtty Tunes, Origin, Playback};
 use ui::ActiveTheme as _;
 use ui::Listing as _;
 use ui::{
@@ -162,12 +162,12 @@ impl ArtistView {
         let id = cx.entity_id();
         let scrollbar = cx.new(|_| Scrollbar::new(ScrollHandle::new()).watching(id));
         let playlist_scrollbar = cx.new(|_| Scrollbar::inset().watching(id));
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
         let saved = settings.read(cx).table(SECTION);
         let sorting = settings.read(cx).sorting(SECTION);
         let mode = settings.read(cx).view_or(SECTION, Mode::List);
         let columns = crate::shared::tracks::artist_columns(
-            Audify::global(cx)
+            Newtty Tunes::global(cx)
                 .session
                 .read(cx)
                 .capabilities()
@@ -196,7 +196,7 @@ impl ArtistView {
                     Some(Origin::artist(detail.id()?).named(name))
                 }
             })
-            .with_liked(Audify::global(cx).library.clone());
+            .with_liked(Newtty Tunes::global(cx).library.clone());
             let source = source.table(cx.weak_entity());
             let mut delegate = TableDelegate::new(source, width, cx);
             delegate.set_layout(saved, cx);
@@ -241,7 +241,7 @@ impl ArtistView {
         let chrome = Chrome::entity(cx);
         cx.observe(&chrome, |_, _, cx| cx.notify()).detach();
 
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         cx.observe(&library, |this, _, cx| {
             this.table.update(cx, |table, cx| table.refresh(cx));
             cx.notify();
@@ -511,7 +511,7 @@ impl ArtistView {
     fn favorite_button(&self, cx: &App) -> Option<Button> {
         let theme = *cx.theme();
         // A provider with no followed artists has nothing for this to toggle.
-        if !Audify::global(cx)
+        if !Newtty Tunes::global(cx)
             .session
             .read(cx)
             .capabilities()
@@ -519,7 +519,7 @@ impl ArtistView {
         {
             return None;
         }
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         let target = self.saved_artist(cx)?;
         let saved = library.read(cx).saved_artist(&target.id);
 

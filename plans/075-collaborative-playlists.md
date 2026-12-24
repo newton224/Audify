@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 Baseline: 2ac1c21eff38f718ab5127b6e99a42e4656d68ca (2026-11-06)
 -->
 
@@ -8,12 +8,12 @@ Baseline: 2ac1c21eff38f718ab5127b6e99a42e4656d68ca (2026-11-06)
 
 **Status: planned — repository audit completed; implementation not started.**
 
-**Product direction:** AUDIFY is a balanced music + social platform. Collaborative Playlists are the first persistent social layer: people build and maintain a playlist together without leaving the existing music-library and playback experience.
+**Product direction:** NEWTTY is a balanced music + social platform. Collaborative Playlists are the first persistent social layer: people build and maintain a playlist together without leaving the existing music-library and playback experience.
 
 **Feature name in UI:** Shared Playlists  
 **Tagline:** Your music. Our playlist.
 
-**Scope boundary:** This plan creates AUDIFY-owned collaborative playlist objects. It does not turn YouTube Music playlists, Spotify playlists, device-local playlists, or Listen Together parties into the same storage object. Existing provider and local playlists must keep their current behavior.
+**Scope boundary:** This plan creates NEWTTY-owned collaborative playlist objects. It does not turn YouTube Music playlists, Spotify playlists, device-local playlists, or Listen Together parties into the same storage object. Existing provider and local playlists must keep their current behavior.
 
 ## 1. Repository audit and current baseline
 
@@ -23,23 +23,23 @@ Audit performed against GitHub main at 2ac1c21eff38f718ab5127b6e99a42e4656d68ca 
 
 | Existing source | Current behavior | Consequence for this feature |
 |---|---|---|
-| core/app/src/main/java/com/music/audify/data/spotify/LocalPlaylistStore.kt | Device-local playlists are persisted in SharedPreferences JSON. The store exposes create, add, remove, reorder, rename, delete, import/export and a StateFlow. Mutations serialize through a Mutex and commit before publishing. | Reuse its user-facing concepts only. Do not use this store as the canonical shared database. Device-local URIs and SharedPreferences cannot provide cross-user persistence. |
-| core/app/src/main/java/com/music/audify/ui/PlaylistCreation.kt | Creation tries the signed-in YouTube Music remote API and falls back to a local playlist on remote failure; guests save locally. Song additions are chunked in batches of 50 and report failed IDs. | Existing creation fallback is provider-specific. A failed shared-playlist request must not silently become a private local playlist, because that would falsely imply collaboration succeeded. |
-| core/app/src/main/java/com/music/audify/ui/components/PlaylistPickerSheet.kt | Picker receives UserPlaylist values, supports multi-select, creates a playlist in the current account/local destination, and shows provider/local privacy choices. | Add an explicit Shared Playlists destination/section without conflating its permissions with YouTube privacy. Preserve current multi-select behavior for personal playlists. |
-| shared/src/commonMain/kotlin/com/music/audify/data/model/Models.kt | UserPlaylist contains a raw playlist ID, title, subtitle and thumbnail; browseId adds the YouTube VL prefix for remote IDs and preserves local browse IDs. PlaylistPrivacy represents YouTube PRIVATE/UNLISTED/PUBLIC values. | Do not overload UserPlaylist or PlaylistPrivacy to represent collaboration. Introduce a distinct shared-playlist domain model and AUDIFY access policy. |
-| core/app/src/test/java/com/music/audify/PlaylistOwnershipTest.kt | Tests distinguish owned YouTube playlists from saved/foreign playlists using Innertube response evidence. | Keep provider ownership detection separate from AUDIFY collaborative membership/ownership. |
+| core/app/src/main/java/com/newtty/tunes/data/spotify/LocalPlaylistStore.kt | Device-local playlists are persisted in SharedPreferences JSON. The store exposes create, add, remove, reorder, rename, delete, import/export and a StateFlow. Mutations serialize through a Mutex and commit before publishing. | Reuse its user-facing concepts only. Do not use this store as the canonical shared database. Device-local URIs and SharedPreferences cannot provide cross-user persistence. |
+| core/app/src/main/java/com/newtty/tunes/ui/PlaylistCreation.kt | Creation tries the signed-in YouTube Music remote API and falls back to a local playlist on remote failure; guests save locally. Song additions are chunked in batches of 50 and report failed IDs. | Existing creation fallback is provider-specific. A failed shared-playlist request must not silently become a private local playlist, because that would falsely imply collaboration succeeded. |
+| core/app/src/main/java/com/newtty/tunes/ui/components/PlaylistPickerSheet.kt | Picker receives UserPlaylist values, supports multi-select, creates a playlist in the current account/local destination, and shows provider/local privacy choices. | Add an explicit Shared Playlists destination/section without conflating its permissions with YouTube privacy. Preserve current multi-select behavior for personal playlists. |
+| shared/src/commonMain/kotlin/com/newtty/tunes/data/model/Models.kt | UserPlaylist contains a raw playlist ID, title, subtitle and thumbnail; browseId adds the YouTube VL prefix for remote IDs and preserves local browse IDs. PlaylistPrivacy represents YouTube PRIVATE/UNLISTED/PUBLIC values. | Do not overload UserPlaylist or PlaylistPrivacy to represent collaboration. Introduce a distinct shared-playlist domain model and NEWTTY access policy. |
+| core/app/src/test/java/com/newtty/tunes/PlaylistOwnershipTest.kt | Tests distinguish owned YouTube playlists from saved/foreign playlists using Innertube response evidence. | Keep provider ownership detection separate from NEWTTY collaborative membership/ownership. |
 
 ### Identity and account audit
 
-- core/app/src/main/java/com/music/audify/auth/AccountSessions.kt models Google login sessions, YouTube profiles, cookies, profile IDs and account metadata.
-- core/app/src/main/java/com/music/audify/auth/AuthStore.kt stores provider credentials encrypted at rest and selects an active Google account/profile.
-- These are provider sessions, not a first-party AUDIFY account identity service or a backend-issued user access token.
-- core/app/src/main/java/com/music/audify/data/listentogether/ListenTogether.kt documents that the client requires a signed-in account, but also explicitly notes that the party server cannot verify the submitted identity claim.
+- core/app/src/main/java/com/newtty/tunes/auth/AccountSessions.kt models Google login sessions, YouTube profiles, cookies, profile IDs and account metadata.
+- core/app/src/main/java/com/newtty/tunes/auth/AuthStore.kt stores provider credentials encrypted at rest and selects an active Google account/profile.
+- These are provider sessions, not a first-party NEWTTY account identity service or a backend-issued user access token.
+- core/app/src/main/java/com/newtty/tunes/data/listentogether/ListenTogether.kt documents that the client requires a signed-in account, but also explicitly notes that the party server cannot verify the submitted identity claim.
 - backend/protocol/protocol.go accepts userId, deviceId, displayName and avatarUrl in JoinRequest. Validation checks shape and size, not that userId belongs to the caller.
 - backend/main.go mints a party membership token after create/join. That token authenticates a device's membership in one live party; it is not a durable user identity credential.
 - Do not use a Google cookie, YouTube dataSyncId, Discord bearer token, display name, avatar URL, device ID, or existing party token as the authorization identity for shared playlists.
 
-**Identity blocker:** Before implementation, choose and ship a verifiable AUDIFY user identity contract. Prefer a first-party account/token issuer or a separately verified OIDC identity. The backend must validate issuer, audience, signature, expiry and subject, and map the verified subject to an immutable internal user ID. Do not trust a client-supplied userId field. If no supported identity provider is approved, stop after the domain/API design; do not ship invitation or membership endpoints.
+**Identity blocker:** Before implementation, choose and ship a verifiable NEWTTY user identity contract. Prefer a first-party account/token issuer or a separately verified OIDC identity. The backend must validate issuer, audience, signature, expiry and subject, and map the verified subject to an immutable internal user ID. Do not trust a client-supplied userId field. If no supported identity provider is approved, stop after the domain/API design; do not ship invitation or membership endpoints.
 
 ### Backend and persistence audit
 
@@ -54,10 +54,10 @@ Audit performed against GitHub main at 2ac1c21eff38f718ab5127b6e99a42e4656d68ca 
 
 ### Library, playback and product-design audit
 
-- sharedUi/src/jvmSharedMain/kotlin/com/music/audify/ui/screens/LibraryScreen.kt already owns the Library composition and renders the provider Playlists shelf, device items, replay and library links. This is the correct discovery/entry surface; a new bottom-navigation destination is not justified.
-- core/app/src/main/java/com/music/audify/ui/components/PlaylistPickerSheet.kt is the existing add-to-playlist interaction. It is the natural integration point for a distinct Shared Playlist destination after the backend contract exists.
-- core/app/src/main/java/com/music/audify/playback/PlayerConnection.kt and PlaybackService.kt own the Media3 playback boundary and service behavior. Shared playlists must resolve to the existing playable Song/media path; do not introduce another player or mutate the playback engine to implement playlist collaboration.
-- core/app/src/main/java/com/music/audify/data/listentogether/ListenTogether.kt and core/app/src/main/java/com/music/audify/playback/PartySync.kt implement synchronized party playback. This is a separate transient room feature and must remain separate from persistent playlist collaboration.
+- sharedUi/src/jvmSharedMain/kotlin/com/newtty/tunes/ui/screens/LibraryScreen.kt already owns the Library composition and renders the provider Playlists shelf, device items, replay and library links. This is the correct discovery/entry surface; a new bottom-navigation destination is not justified.
+- core/app/src/main/java/com/newtty/tunes/ui/components/PlaylistPickerSheet.kt is the existing add-to-playlist interaction. It is the natural integration point for a distinct Shared Playlist destination after the backend contract exists.
+- core/app/src/main/java/com/newtty/tunes/playback/PlayerConnection.kt and PlaybackService.kt own the Media3 playback boundary and service behavior. Shared playlists must resolve to the existing playable Song/media path; do not introduce another player or mutate the playback engine to implement playlist collaboration.
+- core/app/src/main/java/com/newtty/tunes/data/listentogether/ListenTogether.kt and core/app/src/main/java/com/newtty/tunes/playback/PartySync.kt implement synchronized party playback. This is a separate transient room feature and must remain separate from persistent playlist collaboration.
 - docs/PRODUCT.md establishes current product/module ownership and hard project rules. docs/DESIGN.md establishes dark-first, artwork-led, compact hierarchy, progressive disclosure, existing Compose/Material 3 components, motion tokens, accessibility and adaptive-form-factor requirements.
 - Existing design guidance requires explicit empty/loading/error/unavailable/permission states, stable keys for repeated media occurrences, destructive-action confirmation, system font scaling, TalkBack semantics and reduced-motion support.
 
@@ -80,7 +80,7 @@ There is enough existing UI and playback infrastructure to integrate this featur
 
 ## 2. Product definition
 
-A Shared Playlist is an AUDIFY-owned, server-persisted ordered collection of track references with an owner and invited members. All authorized members can view it. Members can contribute tracks and manage their own contributions. The owner controls membership, playlist metadata and destructive actions.
+A Shared Playlist is an NEWTTY-owned, server-persisted ordered collection of track references with an owner and invited members. All authorized members can view it. Members can contribute tracks and manage their own contributions. The owner controls membership, playlist metadata and destructive actions.
 
 This is not:
 - a YouTube Music playlist shared through YouTube privacy settings;
@@ -91,14 +91,14 @@ This is not:
 
 ### MVP user stories
 
-1. As a signed-in AUDIFY user, I can create a Shared Playlist from Library or the add-to-playlist flow.
-2. As the owner, I can invite another verified AUDIFY user or create a revocable, expiring invite link.
+1. As a signed-in NEWTTY user, I can create a Shared Playlist from Library or the add-to-playlist flow.
+2. As the owner, I can invite another verified NEWTTY user or create a revocable, expiring invite link.
 3. As an invitee, I can preview the playlist and accept or decline an invitation while signed in.
 4. As a member, I can add eligible tracks, see who added each entry, and remove entries I contributed.
 5. As the owner, I can rename the playlist, update its description/cover, remove any entry, revoke invitations, remove members and delete the playlist.
 6. As a member, I can leave without deleting the playlist for everyone.
-7. As a listener, I can play or shuffle the playlist through the existing AUDIFY playback pipeline.
-8. As a user without a valid AUDIFY identity or network connection, I receive an explicit sign-in/offline state; the app never pretends a local fallback is shared.
+7. As a listener, I can play or shuffle the playlist through the existing NEWTTY playback pipeline.
+8. As a user without a valid NEWTTY identity or network connection, I receive an explicit sign-in/offline state; the app never pretends a local fallback is shared.
 
 ### Explicitly deferred
 
@@ -116,7 +116,7 @@ This is not:
 ### Entry points
 
 1. Library: add a distinct Shared Playlists section or shelf, with a clear empty state and Create Shared Playlist action. Keep personal/provider playlists in their current shelves.
-2. Playlist picker: add a separate Shared Playlists destination or subsection. Label the destination clearly; never mix AUDIFY membership permissions with YouTube PRIVATE/UNLISTED/PUBLIC privacy.
+2. Playlist picker: add a separate Shared Playlists destination or subsection. Label the destination clearly; never mix NEWTTY membership permissions with YouTube PRIVATE/UNLISTED/PUBLIC privacy.
 3. Search results and track overflow: offer Add to playlist, then let the user select a personal or shared destination.
 4. Home: add a Shared with You shelf only after the feature has meaningful data and the user can dismiss or hide it. Do not add placeholder recommendations.
 
@@ -162,7 +162,7 @@ Creation is not successful until the backend confirms persistence. A network fai
 
 ### Screen D — Invite collaborators
 
-- Search/select verified AUDIFY users only if a supported user directory exists.
+- Search/select verified NEWTTY users only if a supported user directory exists.
 - Generate an invite link with a cryptographically random token; display the URL only after server creation succeeds.
 - Show expiry and revoke controls.
 - Preview recipient-visible playlist name, artwork, owner and member count before acceptance.
@@ -196,7 +196,7 @@ Recommended logical entities:
 
 ### SharedPlaylist
 - id: opaque immutable UUID/ULID;
-- ownerUserId: verified internal AUDIFY user ID;
+- ownerUserId: verified internal NEWTTY user ID;
 - title and optional description;
 - cover reference (existing artwork/track reference, not arbitrary untrusted file URL);
 - createdAt, updatedAt;
@@ -412,15 +412,15 @@ This is a candidate inventory, not blanket authorization to modify every file. R
 
 ### Existing integration points
 
-- sharedUi/src/jvmSharedMain/kotlin/com/music/audify/ui/screens/LibraryScreen.kt — Library entry point and shelf layout.
-- core/app/src/main/java/com/music/audify/ui/components/PlaylistPickerSheet.kt — add-to-playlist destination.
-- core/app/src/main/java/com/music/audify/ui/PlaylistCreation.kt — provider/local creation policy; do not reuse its fallback semantics for shared creation.
-- core/app/src/main/java/com/music/audify/data/spotify/LocalPlaylistStore.kt — preserve as device-local storage; do not repurpose.
-- shared/src/commonMain/kotlin/com/music/audify/data/model/Models.kt — existing Song/UserPlaylist/PlaylistPrivacy; add separate domain types only if their semantics are truly cross-platform.
-- core/app/src/main/java/com/music/audify/playback/PlayerConnection.kt — existing media identity conversion boundary.
-- core/app/src/main/java/com/music/audify/playback/PlaybackService.kt — existing playback ownership; shared playlist should feed existing queue only.
-- core/app/src/main/java/com/music/audify/data/listentogether/ListenTogether.kt and core/app/src/main/java/com/music/audify/playback/PartySync.kt — inspect for separation; do not couple persistent playlists to party membership.
-- core/app/src/main/java/com/music/audify/auth/ — identity integration only after a supported issuer is selected; provider credentials are not first-party identity.
+- sharedUi/src/jvmSharedMain/kotlin/com/newtty/tunes/ui/screens/LibraryScreen.kt — Library entry point and shelf layout.
+- core/app/src/main/java/com/newtty/tunes/ui/components/PlaylistPickerSheet.kt — add-to-playlist destination.
+- core/app/src/main/java/com/newtty/tunes/ui/PlaylistCreation.kt — provider/local creation policy; do not reuse its fallback semantics for shared creation.
+- core/app/src/main/java/com/newtty/tunes/data/spotify/LocalPlaylistStore.kt — preserve as device-local storage; do not repurpose.
+- shared/src/commonMain/kotlin/com/newtty/tunes/data/model/Models.kt — existing Song/UserPlaylist/PlaylistPrivacy; add separate domain types only if their semantics are truly cross-platform.
+- core/app/src/main/java/com/newtty/tunes/playback/PlayerConnection.kt — existing media identity conversion boundary.
+- core/app/src/main/java/com/newtty/tunes/playback/PlaybackService.kt — existing playback ownership; shared playlist should feed existing queue only.
+- core/app/src/main/java/com/newtty/tunes/data/listentogether/ListenTogether.kt and core/app/src/main/java/com/newtty/tunes/playback/PartySync.kt — inspect for separation; do not couple persistent playlists to party membership.
+- core/app/src/main/java/com/newtty/tunes/auth/ — identity integration only after a supported issuer is selected; provider credentials are not first-party identity.
 - backend/main.go — route registration and HTTP middleware.
 - backend/config/config.go — durable database and identity configuration, after approved deployment design.
 - backend/protocol/ — only if a shared API DTO genuinely belongs here; avoid changing the party wire protocol.
@@ -440,7 +440,7 @@ This is a candidate inventory, not blanket authorization to modify every file. R
 
 The feature is not done until all are true:
 
-- [ ] Two distinct verified AUDIFY users can access the same persistent playlist.
+- [ ] Two distinct verified NEWTTY users can access the same persistent playlist.
 - [ ] A client cannot impersonate another user by changing userId/displayName/avatar fields.
 - [ ] Playlist and membership survive backend process restart and deployment replacement.
 - [ ] Non-members cannot read private playlist contents or mutate anything.
@@ -482,9 +482,9 @@ The feature is not done until all are true:
 ## 13. Rejected alternatives
 
 - **Reuse Listen Together PartyStore:** rejected because it is in-memory, expires transient rooms, is playback-oriented and has no verified durable user identity.
-- **Use Google/YouTube cookies as AUDIFY identity:** rejected because they are provider credentials, account/profile selection can change, and the backend has no safe validation contract for them.
+- **Use Google/YouTube cookies as NEWTTY identity:** rejected because they are provider credentials, account/profile selection can change, and the backend has no safe validation contract for them.
 - **Store shared playlists in LocalPlaylistStore:** rejected because SharedPreferences is device-local and cannot coordinate users or survive reinstall/device loss.
-- **Represent shared playlists as UserPlaylist:** rejected because UserPlaylist encodes provider/local playlist IDs and browse semantics, not AUDIFY ownership, membership or permissions.
+- **Represent shared playlists as UserPlaylist:** rejected because UserPlaylist encodes provider/local playlist IDs and browse semantics, not NEWTTY ownership, membership or permissions.
 - **Use YouTube PlaylistPrivacy as collaboration roles:** rejected because PRIVATE/UNLISTED/PUBLIC is provider visibility, not member authorization.
 - **Build a new playback engine or party protocol:** rejected because existing Media3 and Listen Together have separate ownership and should remain the playback foundation.
 - **Start with public discovery, chat or synchronized queue:** rejected because each expands moderation, privacy, abuse and synchronization scope before the core collaboration contract is proven.
@@ -505,7 +505,7 @@ The feature is not done until all are true:
 This audit was performed from public GitHub source at the stated baseline. The local workspace tunnel was unavailable, so the auditor could not inspect uncommitted local changes, run Gradle/Go tests, inspect deployed database infrastructure, verify production environment variables, or test two real accounts. The repository's public source does not prove that no external identity/database service exists outside the repository; deployment configuration must be inspected before selecting the final architecture.
 
 Before Phase 0 can close, answer:
-1. Which verified identity issuer will represent an AUDIFY user across devices?
+1. Which verified identity issuer will represent an NEWTTY user across devices?
 2. Which durable database and hosting/backup arrangement is approved?
 3. Which catalogue providers can supply stable, portable track IDs for the first release?
 4. Should all members be allowed to reorder entries, or should reordering be owner-only in MVP?

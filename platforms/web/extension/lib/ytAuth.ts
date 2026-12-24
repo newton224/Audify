@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import type { YtAccount, YtAuthState, YtChannel } from '@audify/shared/bridge';
+// Project: NEWTTY
+import type { YtAccount, YtAuthState, YtChannel } from '@newtty/shared/bridge';
 import { installExtensionFetchRule } from './rules';
 
 /**
@@ -299,7 +299,7 @@ async function readAccounts(): Promise<{ list: StoredAccount[]; webIndex: string
   }
   if (!list.length) {
     problem = results[Number(webIndex ?? 0)]?.why ?? results[0]?.why ?? 'no signed-in Google account found';
-    console.warn(`Audify: no YouTube account found: ${problem}`);
+    console.warn(`Newtty Tunes: no YouTube account found: ${problem}`);
   }
   return { list, webIndex };
 }

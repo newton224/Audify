@@ -3,7 +3,7 @@ use gpui::prelude::*;
 use gpui::{App, Context, Div, Entity, FocusHandle, Global, Render, SharedString, Window, div};
 use i18n::t;
 use music::{Track, TrackTags};
-use state::{Audify, Io, TagState, Tags};
+use state::{Newtty Tunes, Io, TagState, Tags};
 use ui::{ActiveTheme as _, Button, Dismiss, FORM_CONTEXT, Input, Modal, Submit, TabBar, Text};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -171,9 +171,9 @@ impl Global for Installed {}
 impl TagEditor {
     pub fn entity(cx: &mut App) -> Entity<Self> {
         if cx.try_global::<Installed>().is_none() {
-            let audify = Audify::global(cx);
-            let session = audify.session.clone();
-            let library = audify.library.clone();
+            let newtty = Newtty Tunes::global(cx);
+            let session = newtty.session.clone();
+            let library = newtty.library.clone();
             let editor = cx.new(|cx| {
                 let io = Io::global(cx);
                 let tags = cx.new(|cx| Tags::new(session, library, io, cx));

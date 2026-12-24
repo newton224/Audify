@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Automix
 
@@ -15,7 +15,7 @@ that folder's `NOTICE.md`.
    from YouTube (the direct Opus URL), decoded at 44.1 kHz and analyzed in a
    worker with essentia.js: tempo, a beat grid for the opening and one for
    the end, downbeat, key (Camelot), energy curve, intro and outro. About
-   12–18 s per track; cached in IndexedDB (`audify-automix`).
+   12–18 s per track; cached in IndexedDB (`newtty-automix`).
 2. **Choosing.** The queue decides what comes next; only the playing and the
    next song are analysed. Until both are, nothing is planned or drawn on
    the seek bar, and a song whose mix wasn't ready plays to its end and

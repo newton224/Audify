@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // Renders the extension's toolbar and store icons from the site's app icon
-// (web/app/public/favicon.svg), so both carry the same Audify logo. WXT
+// (web/app/public/favicon.svg), so both carry the same Newtty Tunes logo. WXT
 // picks up public/icon/<size>.png on its own. The PNGs are committed; run this
 // again only when the logo changes:
 //

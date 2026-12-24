@@ -8,7 +8,7 @@ use ui::{
 };
 
 actions!(
-    audify,
+    newtty,
     [
         Quit,
         SignOut,

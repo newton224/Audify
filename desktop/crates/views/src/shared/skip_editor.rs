@@ -4,7 +4,7 @@ use gpui::{
 };
 use i18n::t;
 use music::Track;
-use state::{AppSettings, Audify, SkipSegment};
+use state::{AppSettings, Newtty Tunes, SkipSegment};
 use ui::{
     ActiveTheme as _, Button, Dismiss, FORM_CONTEXT, Input, Modal, Scrubber, ScrubberState, Submit,
     Text,
@@ -37,7 +37,7 @@ impl Global for Installed {}
 impl SkipEditor {
     pub fn entity(cx: &mut App) -> Entity<Self> {
         if cx.try_global::<Installed>().is_none() {
-            let settings = Audify::global(cx).settings.clone();
+            let settings = Newtty Tunes::global(cx).settings.clone();
             let editor = cx.new(|cx| Self {
                 track: None,
                 settings,

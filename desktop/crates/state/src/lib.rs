@@ -130,7 +130,7 @@ impl Io {
             .worker_threads(WORKERS)
             .max_blocking_threads(BLOCKING)
             .thread_keep_alive(LINGER)
-            .thread_name("audify-io")
+            .thread_name("newtty-io")
             .enable_all()
             .build()?;
 
@@ -216,7 +216,7 @@ pub(crate) fn settled<T>(result: Result<T>, cx: &mut gpui::App) -> std::result::
     }
 }
 
-pub struct Audify {
+pub struct Newtty Tunes {
     pub session: Entity<Session>,
     pub control: Entity<Control>,
     pub cover: Entity<Cover>,
@@ -247,9 +247,9 @@ pub struct Audify {
     pub wake: Entity<Wake>,
 }
 
-impl Global for Audify {}
+impl Global for Newtty Tunes {}
 
-impl Audify {
+impl Newtty Tunes {
     pub fn global(cx: &App) -> &Self {
         cx.global()
     }
@@ -404,7 +404,7 @@ pub fn init(
         cx,
     );
 
-    cx.set_global(Audify {
+    cx.set_global(Newtty Tunes {
         session,
         control,
         cover,

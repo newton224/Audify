@@ -1,4 +1,4 @@
-//! Which of cpal's Linux hosts Audify plays through, and what each one's device list holds. cpal
+//! Which of cpal's Linux hosts Newtty Tunes plays through, and what each one's device list holds. cpal
 //! picks PulseAudio when its socket answers, which PipeWire serves through `pipewire-pulse`, and
 //! ALSA otherwise. A sound server lists its outputs by the names the desktop shows, while ALSA
 //! lists every PCM its configuration defines.
@@ -24,7 +24,7 @@ static SERVER_HOST: Mutex<Option<Arc<cpal::Host>>> = Mutex::new(None);
 /// The connection the server's sinks are read over, shared and made again once lost like the host.
 static SERVER_CLIENT: Mutex<Option<pulseaudio::Client>> = Mutex::new(None);
 
-/// The host Audify plays through. A PulseAudio host is made once and shared, and made again once
+/// The host Newtty Tunes plays through. A PulseAudio host is made once and shared, and made again once
 /// its connection to the server is lost, while an ALSA host is made afresh, so a server that
 /// starts later is still found.
 pub(super) fn host() -> Arc<cpal::Host> {
@@ -125,7 +125,7 @@ fn client() -> Option<pulseaudio::Client> {
     if !is_server(&host()) {
         return None;
     }
-    let client = pulseaudio::Client::from_env(c"Audify")
+    let client = pulseaudio::Client::from_env(c"Newtty Tunes")
         .inspect_err(|error| log::debug!("output: cannot reach the sound server: {error}"))
         .ok()?;
     *shared = Some(client.clone());
@@ -137,7 +137,7 @@ fn sink_id(name: &CStr) -> String {
     cpal::DeviceId::new(cpal::HostId::PulseAudio, name.to_string_lossy()).to_string()
 }
 
-/// What the server says of `sink`, in Audify's terms.
+/// What the server says of `sink`, in Newtty Tunes's terms.
 fn of(sink: &SinkInfo) -> Sink {
     let ports: Vec<Port> = sink
         .ports

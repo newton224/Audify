@@ -472,7 +472,7 @@ fn normalized(text: &str) -> String {
 }
 
 /// Whether a track is a Dolby Atmos copy with no stereo version behind it. Only a Widevine
-/// stream carries one, which Audify does not play.
+/// stream carries one, which Newtty Tunes does not play.
 fn atmos_only(value: &Value) -> bool {
     value
         .get("audioModes")

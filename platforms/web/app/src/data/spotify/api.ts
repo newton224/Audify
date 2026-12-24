@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import type { SpotifyPlaylist, SpotifyTrack } from '@audify/shared/bridge';
+// Project: NEWTTY
+import type { SpotifyPlaylist, SpotifyTrack } from '@newtty/shared/bridge';
 import { best, type MatchCandidate } from '@/data/match/trackMatcher';
 import { searchSongs } from '@/data/music/api';
 import type { Track } from '@/data/music/types';
@@ -16,7 +16,7 @@ export const LIKED_ID = 'liked';
 
 function bridge() {
   const b = getBridge();
-  if (!b) throw new Error('The Audify extension is not installed');
+  if (!b) throw new Error('The Newtty Tunes extension is not installed');
   return b;
 }
 

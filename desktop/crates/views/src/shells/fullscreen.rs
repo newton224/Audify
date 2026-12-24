@@ -13,7 +13,7 @@ use gpui::{Window, canvas, deferred, div, phi, point, px, relative};
 use i18n::t;
 use input::{ToggleFullscreen, ToggleWindowFullscreen, WORKSPACE_CONTEXT};
 use router::{Destination, navigate};
-use state::{AppSettings, Audify, Cover, FullscreenControlsAutohide, Playback, Queue, SideTab};
+use state::{AppSettings, Newtty Tunes, Cover, FullscreenControlsAutohide, Playback, Queue, SideTab};
 use ui::{
     ActiveTheme as _, Artwork, Button, Entrance, ExplicitBadge, Fading as _, GLASS_BLUR,
     GLASS_FILL, InlineLink, InlineLinks, Motion, Motioned as _, Popup, Rising as _, Room,
@@ -137,11 +137,11 @@ pub struct FullscreenView {
 impl FullscreenView {
     pub fn new(playback: Entity<Playback>, queue: Entity<Queue>, cx: &mut Context<Self>) -> Self {
         cx.observe(&playback, |_, _, cx| cx.notify()).detach();
-        let cover = Audify::global(cx).cover.clone();
+        let cover = Newtty Tunes::global(cx).cover.clone();
         cx.observe(&cover, |_, _, cx| cx.notify()).detach();
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         cx.observe(&library, |_, _, cx| cx.notify()).detach();
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
         cx.observe(&settings, |_, _, cx| cx.notify()).detach();
         let panel = settings.read(cx).fullscreen_tab();
         let shown = panel.unwrap_or(SideTab::Lyrics);
@@ -307,7 +307,7 @@ impl FullscreenView {
             || self.volume_held
             || self.pending.is_some()
             || self.context_menu.is_some()
-            || Audify::global(cx).devices.read(cx).invite().is_some()
+            || Newtty Tunes::global(cx).devices.read(cx).invite().is_some()
     }
 
     /// Clears hover state when the fullscreen view opens or closes. Its elements report their

@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 
 # Plan 078 — Cross-service Music Migration
@@ -9,13 +9,13 @@ Project: AUDIFY
 
 ## Outcome
 
-A user can bring a playlist from a supported music service into Audify using a user-authorized export or documented provider flow. Track order is preserved, matches are reviewed, and unmatched songs are clearly reported.
+A user can bring a playlist from a supported music service into Newtty Tunes using a user-authorized export or documented provider flow. Track order is preserved, matches are reviewed, and unmatched songs are clearly reported.
 
 ## Implementation
 
 1. Extend Plan 03's format-neutral import model; do not create a second parser, matcher, or playlist-creation path.
 2. Start with user-provided exports and documented APIs. Never request passwords, scrape private sessions, or bypass provider restrictions.
-3. Normalize source title, artist, album, duration, and legitimate provider IDs; match against Audify's available catalogue.
+3. Normalize source title, artist, album, duration, and legitimate provider IDs; match against Newtty Tunes's available catalogue.
 4. Show matched, ambiguous, duplicate, and unavailable tracks with reasons; let users review before creating the playlist.
 5. Preserve order and duplicate occurrences. Make create-new the safe default; add merge only if existing playlist semantics support it.
 

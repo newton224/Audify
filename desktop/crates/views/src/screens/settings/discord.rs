@@ -1,7 +1,7 @@
 use gpui::prelude::*;
 use gpui::{AnyElement, App, Context};
 use i18n::t;
-use state::{Audify, DiscordName};
+use state::{Newtty Tunes, DiscordName};
 use ui::{Button, MenuItem, Picker, Switch, TabBar};
 
 use super::{Group, SettingsView, Slot};
@@ -17,7 +17,7 @@ impl SettingsView {
         if settings.discord_presence() {
             // the choice only means something while Spotify is signed in and listed as a device
             let connect =
-                settings.spotify_connect() && Audify::global(cx).devices.read(cx).supported();
+                settings.spotify_connect() && Newtty Tunes::global(cx).devices.read(cx).supported();
             groups.push(
                 Group::new("settings-group-status", "icons/radio.svg")
                     .rows([
@@ -161,7 +161,7 @@ impl SettingsView {
     /// The buttons under the status, each a segment that turns on and off by itself.
     pub(super) fn discord_buttons_row(&self, cx: &mut Context<Self>) -> AnyElement {
         let settings = self.settings.read(cx);
-        let audify = settings.discord_audify_button();
+        let newtty = settings.discord_newtty_button();
         let provider = settings.discord_provider_button();
 
         let buttons = TabBar::new("discord-buttons")
@@ -179,14 +179,14 @@ impl SettingsView {
                         });
                         cx.notify();
                     })),
-                Button::new("discord-button-audify")
-                    .label(t!("settings-discord-name-audify"))
+                Button::new("discord-button-newtty")
+                    .label(t!("settings-discord-name-newtty"))
                     .small()
                     .ghost()
-                    .selected(audify)
+                    .selected(newtty)
                     .on_click(cx.listener(move |this, _, _, cx| {
                         this.settings.update(cx, |settings, cx| {
-                            settings.set_discord_audify_button(!audify, cx)
+                            settings.set_discord_newtty_button(!newtty, cx)
                         });
                         cx.notify();
                     })),

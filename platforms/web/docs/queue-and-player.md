@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Queue and player (phase 6)
 
@@ -53,7 +53,7 @@ The store runs two `YouTubeEngine`s, each with its own `<audio>` element.
 
 Verified in Chromium and Firefox (Planet Her: the next track took over on the second deck and ended at full volume).
 
-Lengths: off, 3, 6, 9 or 12 seconds, from the ⋯ menu in Up Next. Shuffle, repeat, AutoPlay, volume, mute and crossfade persist in `localStorage` (`audify:player`).
+Lengths: off, 3, 6, 9 or 12 seconds, from the ⋯ menu in Up Next. Shuffle, repeat, AutoPlay, volume, mute and crossfade persist in `localStorage` (`newtty:player`).
 
 Known risk: googlevideo's SABR adapter registers Shaka's http(s) schemes globally. Two SABR streams at once (both decks on a web client mid-fade) could interfere. VISIONOS plays direct URLs, so it doesn't arise in practice today.
 

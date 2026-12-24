@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 <resources>
 
@@ -87,7 +87,7 @@ Project: AUDIFY
 
     <string name="wear_os_update_busy" translatable="false">Another watch update is in progress</string>
     <string name="automatic_update_checks_title" translatable="false">Automatically check for updates</string>
-    <string name="automatic_update_checks_subtitle" translatable="false">Check GitHub when Audify starts. Installing an APK still requires your confirmation.</string>
+    <string name="automatic_update_checks_subtitle" translatable="false">Check GitHub when Newtty Tunes starts. Installing an APK still requires your confirmation.</string>
     <string name="prerelease_updates_title" translatable="false">Beta / prerelease updates</string>
     <string name="prerelease_updates_enabled_subtitle" translatable="false">Beta and release-candidate builds are included.</string>
     <string name="prerelease_updates_disabled_subtitle" translatable="false">Stable releases only. Enable to receive beta builds.</string>
@@ -135,7 +135,7 @@ Project: AUDIFY
     <string name="onboarding_welcome_description" translatable="false">Discover music, play the files you already own, and listen together. Your library stays yours.</string>
     <string name="onboarding_get_started" translatable="false">Get started</string>
     <string name="onboarding_discovery_heading" translatable="false">Your music.\nYour way.</string>
-    <string name="onboarding_discovery_description" translatable="false">Choose how you want to experience music with Audify. You can change this later.</string>
+    <string name="onboarding_discovery_description" translatable="false">Choose how you want to experience music with Newtty Tunes. You can change this later.</string>
     <string name="onboarding_youtube_connected" translatable="false">Connected · browse your supported music library</string>
     <string name="onboarding_youtube_connect" translatable="false">Connect to explore playlists, liked songs and personalised content</string>
     <string name="onboarding_spotify_connected" translatable="false">Connected · browse your supported Spotify playlists</string>

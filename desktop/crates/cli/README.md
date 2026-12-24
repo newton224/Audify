@@ -1,42 +1,42 @@
 # cli
 
-Audify's command line: control a running Audify from a terminal or a script. 
-It is the same `audify` binary the app starts from, so there is nothing else to install.
+Newtty Tunes's command line: control a running Newtty Tunes from a terminal or a script. 
+It is the same `newtty` binary the app starts from, so there is nothing else to install.
 
 ```sh
-audify toggle
-audify current | jq .track.title
-audify search crescent shaped depression | fzf | awk '{print $NF}' | xargs audify play-next
+newtty toggle
+newtty current | jq .track.title
+newtty search crescent shaped depression | fzf | awk '{print $NF}' | xargs newtty play-next
 ```
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `audify` | Start Audify, or bring the running one to the front |
-| `audify <file\|link>...` | Play files, or open a provider's link, as a file manager's "Open With" does |
-| `audify play` / `pause` / `toggle` | Resume, pause, or switch between the two |
-| `audify play <file\|link>...` | Play now; the rest of the queue carries on after |
-| `audify play -s <query> [-t TYPE]` | Find the best hit of a search and play it now |
-| `audify next` / `prev` | Skip to the next track, or go back to the previous one |
-| `audify seek <0-100\|TIME\|±STEP>` | Jump to a percent of the current track, a time such as `1:30`, or a step such as `+10` |
-| `audify current` | Print what plays now as JSON, or `null` when nothing is loaded |
-| `audify watch [--position]` | Print what plays again on every change, one line of JSON each, until stopped |
-| `audify volume [N\|+N\|-N]` | Print the volume, set it from 0 to 100, or step it |
-| `audify shuffle [on\|off\|toggle]` | Print shuffle, or switch it |
-| `audify repeat [off\|all\|one]` | Print repeat, or set it |
-| `audify add <file\|link>...` | Queue after the tracks queued by hand |
-| `audify play-next <file\|link>...` | Queue right after the current track |
-| `audify add -s <query> [-t TYPE]` | Queue the best hit of a search, the one `search` lists first |
-| `audify search <query> [-t TYPE] [-n N]` | Search the current provider |
-| `audify providers` | List the providers and which one is current |
-| `audify provider [slug]` | Print the current provider, or switch to one that has an account |
-| `audify completions <shell>` | Print a completion script for bash, zsh, fish, elvish or PowerShell |
-| `audify -v` | Print the version |
+| `newtty` | Start Newtty Tunes, or bring the running one to the front |
+| `newtty <file\|link>...` | Play files, or open a provider's link, as a file manager's "Open With" does |
+| `newtty play` / `pause` / `toggle` | Resume, pause, or switch between the two |
+| `newtty play <file\|link>...` | Play now; the rest of the queue carries on after |
+| `newtty play -s <query> [-t TYPE]` | Find the best hit of a search and play it now |
+| `newtty next` / `prev` | Skip to the next track, or go back to the previous one |
+| `newtty seek <0-100\|TIME\|±STEP>` | Jump to a percent of the current track, a time such as `1:30`, or a step such as `+10` |
+| `newtty current` | Print what plays now as JSON, or `null` when nothing is loaded |
+| `newtty watch [--position]` | Print what plays again on every change, one line of JSON each, until stopped |
+| `newtty volume [N\|+N\|-N]` | Print the volume, set it from 0 to 100, or step it |
+| `newtty shuffle [on\|off\|toggle]` | Print shuffle, or switch it |
+| `newtty repeat [off\|all\|one]` | Print repeat, or set it |
+| `newtty add <file\|link>...` | Queue after the tracks queued by hand |
+| `newtty play-next <file\|link>...` | Queue right after the current track |
+| `newtty add -s <query> [-t TYPE]` | Queue the best hit of a search, the one `search` lists first |
+| `newtty search <query> [-t TYPE] [-n N]` | Search the current provider |
+| `newtty providers` | List the providers and which one is current |
+| `newtty provider [slug]` | Print the current provider, or switch to one that has an account |
+| `newtty completions <shell>` | Print a completion script for bash, zsh, fish, elvish or PowerShell |
+| `newtty -v` | Print the version |
 
-`TYPE` is `song`, `album`, `artist` or `playlist`; `-s` takes a song unless told otherwise. `audify <command> --help` describes each one.
+`TYPE` is `song`, `album`, `artist` or `playlist`; `-s` takes a song unless told otherwise. `newtty <command> --help` describes each one.
 
-Playback commands go to the device that has playback, so while Audify steers another device over
+Playback commands go to the device that has playback, so while Newtty Tunes steers another device over
 Spotify Connect, that device is the one that pauses or skips.
 
 ### Queueing
@@ -49,7 +49,7 @@ given. `play` puts them right after the current track and skips to them, as `pla
   refused before anything is sent.
 - A link has to belong to the current provider: a track, an album, a playlist or an artist, whose
   top tracks are queued. A link of another provider is refused with both names, switch first with
-  `audify provider`.
+  `newtty provider`.
 - Everything is fetched before anything is queued. When one item fails, nothing is queued and the
   command says which item it was.
 
@@ -60,17 +60,17 @@ step from where the track plays as `+10`, `-10` or `-1:30`, in seconds. A step s
 track, so `-10` near the start goes back to it. Bound to keys, as in Hyprland:
 
 ```
-bind = SUPER, right, exec, audify seek +10
-bind = SUPER, left, exec, audify seek -10
+bind = SUPER, right, exec, newtty seek +10
+bind = SUPER, left, exec, newtty seek -10
 ```
 
 ### Searching
 
-The words of a query need no quotes, `audify search one more time` works as it is. Quote them
+The words of a query need no quotes, `newtty search one more time` works as it is. Quote them
 when they hold characters the shell reads first, such as `'`, `?`, `&` or `!`:
 
 ```sh
-audify play -s "What's Up?"
+newtty play -s "What's Up?"
 ```
 
 `search` ranks the provider's answers against your library the way the search page does. Each row
@@ -92,9 +92,9 @@ is JSON either way.
 `--json` prints any answer as one line of JSON for a script, without an envelope:
 
 ```sh
-audify volume --json          # 80
-audify providers --json       # [{"slug":"spotify","stored":true,"current":true},…]
-audify search daft punk --json | jq -r '.[0].link'
+newtty volume --json          # 80
+newtty providers --json       # [{"slug":"spotify","stored":true,"current":true},…]
+newtty search daft punk --json | jq -r '.[0].link'
 ```
 
 `current` answers:
@@ -121,7 +121,7 @@ audify search daft punk --json | jq -r '.[0].link'
 ```
 
 `state` is `playing`, `paused`, `loading` or `idle`. Times are whole seconds, the volume a percent.
-`provider` is the slug `audify providers` lists, `local` for a file. `origin` is what the track was
+`provider` is the slug `newtty providers` lists, `local` for a file. `origin` is what the track was
 queued from, `null` when it was queued on its own; its `kind` is `album`, `playlist`, `artist`,
 `radio`, `liked` or `local`.
 
@@ -132,11 +132,11 @@ the volume, shuffle or repeat, one line of JSON each, for a status bar to follow
 every second. `--position` also prints a line every second while a track plays, for a clock.
 
 ```sh
-audify watch | jq --unbuffered -r '.track.title // ""'
-audify watch --position > nowplaying.json    # read by a stream overlay
+newtty watch | jq --unbuffered -r '.track.title // ""'
+newtty watch --position > nowplaying.json    # read by a stream overlay
 ```
 
-A line is `null` while nothing is loaded. It runs until stopped, and ends with code 0 when Audify
+A line is `null` while nothing is loaded. It runs until stopped, and ends with code 0 when Newtty Tunes
 quits. With nothing reading its lines any more, as after `| head -1`, it ends at its next line, as
 `tail -f` does, so within a second with `--position` and at the next change without.
 
@@ -145,28 +145,28 @@ quits. With nothing reading its lines any more, as after `| head -1`, it ends at
 | Code | Meaning |
 |---|---|
 | 0 | Done |
-| 1 | Audify refused the command, or did not answer |
+| 1 | Newtty Tunes refused the command, or did not answer |
 | 2 | The command line is wrong; nothing was sent |
-| 3 | Audify is not running |
+| 3 | Newtty Tunes is not running |
 
-A command never starts Audify: with none running it exits with 3.
+A command never starts Newtty Tunes: with none running it exits with 3.
 
 ### Completions
 
 ```sh
-audify completions bash > ~/.local/share/bash-completion/completions/audify
-audify completions zsh > "${fpath[1]}/_audify"
-audify completions fish > ~/.config/fish/completions/audify.fish
+newtty completions bash > ~/.local/share/bash-completion/completions/newtty
+newtty completions zsh > "${fpath[1]}/_newtty"
+newtty completions fish > ~/.config/fish/completions/newtty.fish
 ```
 
 ## How it works
 
-A command starts a second, short-lived `audify` process. It reads the command line, sends the
-command to the running Audify over the instance socket, prints the answer and exits. It never
+A command starts a second, short-lived `newtty` process. It reads the command line, sends the
+command to the running Newtty Tunes over the instance socket, prints the answer and exits. It never
 opens a window, a log file or a runtime.
 
 ```
-audify next                                     running Audify
+newtty next                                     running Newtty Tunes
 ───────────                                     ──────────────
 cli::parse  → CommandType::Remote               single::serve reads one line
 single::connect, wire::exchange   ── request ─▶ state::Control::answer
@@ -174,18 +174,18 @@ single::connect, wire::exchange   ── request ─▶ state::Control::answer
 print, exit with its code         ◀── reply ───
 ```
 
-The socket is the one that keeps Audify to a single instance. It lives where only your account
+The socket is the one that keeps Newtty Tunes to a single instance. It lives where only your account
 can reach it:
 
 | Platform | Socket |
 |---|---|
-| Linux | `$XDG_RUNTIME_DIR/audify.sock`, or `$XDG_RUNTIME_DIR/app/<id>/` in Flatpak |
+| Linux | `$XDG_RUNTIME_DIR/newtty.sock`, or `$XDG_RUNTIME_DIR/app/<id>/` in Flatpak |
 | macOS | the per-user temporary folder |
-| Windows | the named pipe `audify.sock`, open to your account only |
+| Windows | the named pipe `newtty.sock`, open to your account only |
 
-A debug build uses `audify-dev.sock`, so it never talks to an installed Audify.
+A debug build uses `newtty-dev.sock`, so it never talks to an installed Newtty Tunes.
 
-A Flatpak Audify is reached from inside its sandbox, so run commands through it:
+A Flatpak Newtty Tunes is reached from inside its sandbox, so run commands through it:
 `flatpak run <id> next`.
 
 ### Protocol
@@ -204,7 +204,7 @@ comes again on every change, on the same connection, until the command line hang
 ```
 
 `v` is `wire::VERSION`. A line of another version is refused before its body is read, so an older
-or newer Audify never misreads a command. Bump it on any change an older Audify would misread.
+or newer Newtty Tunes never misreads a command. Bump it on any change an older Newtty Tunes would misread.
 The types of `body` are `commands::Request` and `wire::Reply`; they are the contract, so a field
 is added, never renamed or removed, without a bump.
 
@@ -224,7 +224,7 @@ a file manager's launch still uses.
 Outside this crate:
 
 - `crates/state/src/control.rs` carries a `Request` out against the app's state.
-- `crates/audify/src/single.rs` is the socket, `crates/audify/src/console.rs` the Windows
+- `crates/newtty/src/single.rs` is the socket, `crates/newtty/src/console.rs` the Windows
   console, and `main.rs` calls `cli::parse` before anything else starts.
 
 The crate knows nothing of GPUI or of the app's state, so it can be built and read on its own.
@@ -243,4 +243,4 @@ The crate knows nothing of GPUI or of the app's state, so it can be built and re
 
 - **Messages through Fluent.** Errors, table headers, statuses and `--help` are in English in
   the code for now. They move to `assets/i18n/en-US/main.ftl`, in the language the running
-  Audify uses or, for `--help` with none running, the system's.
+  Newtty Tunes uses or, for `--help` with none running, the system's.

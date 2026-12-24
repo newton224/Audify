@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import {
   BRIDGE_PROTOCOL,
   errorResponse,
@@ -11,7 +11,7 @@ import {
   type BridgeRequest,
   type BridgeResponse,
   type Capability,
-} from '@audify/shared/bridge';
+} from '@newtty/shared/bridge';
 import * as discord from '../lib/discord';
 import { grantedOrigins, lyricsFetch, requestOrigins } from '../lib/lyricsFetch';
 import { installRules } from '../lib/rules';
@@ -219,7 +219,7 @@ function onCookieChanged({ cookie }: Browser.cookies.CookieChangeInfo): void {
       spotify
         .authState()
         .then((data) => broadcast({ event: 'spotify.authState', data }))
-        .catch((error: unknown) => console.warn('Audify: reading the Spotify session failed', error));
+        .catch((error: unknown) => console.warn('Newtty Tunes: reading the Spotify session failed', error));
     }, 1000);
     return;
   }
@@ -230,7 +230,7 @@ function onCookieChanged({ cookie }: Browser.cookies.CookieChangeInfo): void {
   cookieTimer = setTimeout(() => {
     authState(true)
       .then((data) => broadcast({ event: 'yt.authState', data }))
-      .catch((error: unknown) => console.warn('Audify: reading the YouTube session failed', error));
+      .catch((error: unknown) => console.warn('Newtty Tunes: reading the YouTube session failed', error));
   }, 1000);
 }
 
@@ -238,7 +238,7 @@ export default defineBackground(() => {
   // Dynamic rules persist, but are rewritten on every install and startup so
   // an update that changes them never leaves stale ones behind.
   const refreshRules = () =>
-    installRules(__SITE_ORIGINS__).catch((error: unknown) => console.error('Audify: installing rules failed', error));
+    installRules(__SITE_ORIGINS__).catch((error: unknown) => console.error('Newtty Tunes: installing rules failed', error));
   browser.runtime.onInstalled.addListener(refreshRules);
   browser.runtime.onStartup.addListener(refreshRules);
 

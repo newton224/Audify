@@ -1,5 +1,5 @@
 //! Links handed to the app from outside, by the system or on the command line, opened on the
-//! provider they belong to. Audify's own `audify:` links offer a theme to install instead.
+//! provider they belong to. Newtty Tunes's own `newtty:` links offer a theme to install instead.
 
 use gpui::{Context, Entity, EventEmitter, Task};
 use music::link::{self, Linked};
@@ -53,8 +53,8 @@ impl Links {
         }
     }
 
-    /// Opens `text` when it is a provider's link or Audify's own and says whether it was one. A
-    /// short link is followed first, so what it points at opens a moment later. A `audify:` link
+    /// Opens `text` when it is a provider's link or Newtty Tunes's own and says whether it was one. A
+    /// short link is followed first, so what it points at opens a moment later. A `newtty:` link
     /// that does not read as a theme is refused with a toast.
     pub fn open(&mut self, text: &str, cx: &mut Context<Self>) -> bool {
         if is_own_link(text) {

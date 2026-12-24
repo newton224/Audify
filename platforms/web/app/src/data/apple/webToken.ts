@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { lyricsGet } from '@/lyrics/http';
 
 let appleToken: Promise<string | null> | null = null;

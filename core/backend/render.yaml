@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
-# Render blueprint for Audify Listen Together (Go backend)
+# Project: NEWTTY
+# Render blueprint for Newtty Tunes Listen Together (Go backend)
 #
 # Deploy this service manually on Render Dashboard (Recommended):
 # - New -> Web Service, connect repo
@@ -15,7 +15,7 @@
 
 services:
   - type: web
-    name: audify-listen-together
+    name: newtty-listen-together
     runtime: go
     plan: free
     region: singapore

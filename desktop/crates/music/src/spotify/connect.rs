@@ -1,9 +1,9 @@
-//! Audify as a Spotify Connect device. It tells Spotify what plays, so Spotify's apps and
+//! Newtty Tunes as a Spotify Connect device. It tells Spotify what plays, so Spotify's apps and
 //! Discord show it, takes the commands their controls send, and lists and drives the account's
 //! other devices.
 //!
 //! librespot's own `Spirc` does the same but wants to own the queue, so this speaks the same
-//! protocol straight through the session's dealer and spclient and leaves the queue to Audify.
+//! protocol straight through the session's dealer and spclient and leaves the queue to Newtty Tunes.
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash as _, Hasher as _};
@@ -43,7 +43,7 @@ use crate::connect::{
     Naming, QueuedTrack, Repeat, Request as Input, Roster, Snapshot, Start,
 };
 
-const DEVICE_NAME: &str = "Audify";
+const DEVICE_NAME: &str = "Newtty Tunes";
 const TRACK_PREFIX: &str = "spotify:track:";
 /// The context a state names when it has none, which Spotify needs to see to keep the device
 /// active.
@@ -1011,7 +1011,7 @@ impl Worker {
     }
 
     /// Starts what another device asked to play. A phone names the song by its uid alone, and a
-    /// jam names a context Audify cannot read itself. Both send no tracks along, so the context
+    /// jam names a context Newtty Tunes cannot read itself. Both send no tracks along, so the context
     /// is read back first to find the song and what follows it.
     fn play(&self, mut play: PlayCommand) {
         let uri = play.context.uri.clone();
@@ -1458,7 +1458,7 @@ fn play_command(start: &Start, username: &str) -> Option<serde_json::Value> {
     Some(serde_json::json!({
         "endpoint": "play",
         "context": { "uri": context, "url": format!("context://{context}"), "metadata": {} },
-        "play_origin": { "feature_identifier": "audify", "feature_version": SEMVER },
+        "play_origin": { "feature_identifier": "newtty", "feature_version": SEMVER },
         "options": {
             "skip_to": track.map(|uri| serde_json::json!({ "track_uri": uri })),
             "seek_to": start.position.as_millis() as u64,
@@ -1716,7 +1716,7 @@ fn started_by_transfer(state: TransferState, now: i64) -> Start {
     }
 }
 
-/// Whether a play command names a context that Audify has no collection to read back, such as a
+/// Whether a play command names a context that Newtty Tunes has no collection to read back, such as a
 /// jam, so its tracks can only come from the context itself.
 fn collection_is_unread(play: &PlayCommand) -> bool {
     play.context

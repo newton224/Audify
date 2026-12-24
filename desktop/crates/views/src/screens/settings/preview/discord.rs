@@ -1,4 +1,4 @@
-//! A replica of the activity card Discord shows in a profile for the status Audify sets, in
+//! A replica of the activity card Discord shows in a profile for the status Newtty Tunes sets, in
 //! Discord's own dark theme, sizes and type. It follows every setting on the page and draws the
 //! status the way `state::discord` would send it for a track from listening history. Screen
 //! readers hear it as a named group of its text lines, buttons and provider badge.
@@ -40,7 +40,7 @@ const BAR_FILL: u32 = 0xdbdee1;
 const BUTTON: u32 = 0x4e5058;
 const BUTTON_HOVER: u32 = 0x6d6f78;
 const BUTTON_TEXT: u32 = 0xffffff;
-/// Audify's application icon, which Discord shows in place of art the status leaves out: the
+/// Newtty Tunes's application icon, which Discord shows in place of art the status leaves out: the
 /// mark in black on white.
 const APP_ICON: u32 = 0xffffff;
 const APP_MARK: u32 = 0x000000;
@@ -60,7 +60,7 @@ const ART_GAP: Pixels = px(12.);
 const BADGE_SIZE: Pixels = px(32.);
 const BADGE_RING: Pixels = px(4.);
 const BADGE_OVERHANG: Pixels = px(4.);
-/// Audify's mark on the application icon, as a share of the icon.
+/// Newtty Tunes's mark on the application icon, as a share of the icon.
 const APP_MARK_SHARE: f32 = 0.56;
 /// A provider's mark on the badge, as a share of the badge.
 const BADGE_MARK_SHARE: f32 = 0.5;
@@ -84,8 +84,8 @@ const BUTTON_GAP: Pixels = px(8.);
 const START_SHARE: f32 = 0.3;
 /// How much of the card shows while Discord presence is disabled.
 const DIMMED: f32 = 0.4;
-/// What the status calls itself when the setting names Audify, Discord's name for the app.
-const AUDIFY: &str = "Audify";
+/// What the status calls itself when the setting names Newtty Tunes, Discord's name for the app.
+const NEWTTY: &str = "Newtty Tunes";
 
 /// What the Discord page's preview keeps between frames.
 pub(in crate::screens::settings) struct DiscordPreview {
@@ -117,9 +117,9 @@ impl DiscordPreview {
     }
 }
 
-/// The Discord page's preview, the card Discord shows for the status Audify sets. It shows a
-/// track picked from listening history, playing while Audify plays or has nothing loaded and
-/// paused while Audify is paused, and dims only while Discord presence is disabled.
+/// The Discord page's preview, the card Discord shows for the status Newtty Tunes sets. It shows a
+/// track picked from listening history, playing while Newtty Tunes plays or has nothing loaded and
+/// paused while Newtty Tunes is paused, and dims only while Discord presence is disabled.
 pub(in crate::screens::settings) fn preview(
     state: &DiscordPreview,
     view: &SettingsView,
@@ -134,7 +134,7 @@ pub(in crate::screens::settings) fn preview(
     let name = settings.discord_name();
     let badge = settings.discord_badge();
     let hidden = settings.discord_without_details();
-    let audify_button = settings.discord_audify_button();
+    let newtty_button = settings.discord_newtty_button();
     let provider_button = settings.discord_provider_button();
     let local_art = settings.artwork_for_local_files();
 
@@ -152,10 +152,10 @@ pub(in crate::screens::settings) fn preview(
     let local = sample.id.as_deref().is_some_and(music::is_local_id);
 
     let listening: SharedString = match name {
-        DiscordName::Audify => AUDIFY.into(),
+        DiscordName::Newtty Tunes => NEWTTY.into(),
         DiscordName::Provider => provider
             .map(|(_, _, listening)| SharedString::from(listening))
-            .unwrap_or_else(|| AUDIFY.into()),
+            .unwrap_or_else(|| NEWTTY.into()),
         DiscordName::Music => t!("settings-discord-preview-music"),
         DiscordName::Title => sample.title.clone(),
         DiscordName::Artist => sample.artist.clone(),
@@ -195,8 +195,8 @@ pub(in crate::screens::settings) fn preview(
     {
         buttons.push(t!("settings-discord-preview-listen-on", provider = name));
     }
-    if audify_button {
-        buttons.push(t!("get-audify"));
+    if newtty_button {
+        buttons.push(t!("get-newtty"));
     }
 
     let (title, artist, album) = match hidden {
@@ -274,7 +274,7 @@ pub(in crate::screens::settings) fn preview(
     )
 }
 
-/// The large image with the provider's badge at its bottom right, or Audify's application
+/// The large image with the provider's badge at its bottom right, or Newtty Tunes's application
 /// icon when the status carries no art, as Discord falls back to it. The badge, given as the
 /// provider's slug and name, reads to screen readers as an image named after the provider.
 fn image(art: Option<String>, badge: Option<(&'static str, &'static str)>, cx: &gpui::App) -> Div {
@@ -292,7 +292,7 @@ fn image(art: Option<String>, badge: Option<(&'static str, &'static str)>, cx: &
             .bg(rgb(APP_ICON))
             .child(
                 svg()
-                    .path(icons::path("icons/audify.svg"))
+                    .path(icons::path("icons/newtty.svg"))
                     .size(ART * APP_MARK_SHARE)
                     .text_color(rgb(APP_MARK)),
             )

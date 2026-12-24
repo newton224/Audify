@@ -34,7 +34,7 @@ const HOME_ALBUMS: i32 = 12;
 const ALBUM_READS: usize = 4;
 const LIBRARY_PAGE: i32 = 500;
 const API_VERSION: &str = "1.16.1";
-const CLIENT_NAME: &str = "audify";
+const CLIENT_NAME: &str = "newtty";
 /// The first Navidrome that takes a playlist picture through its own API.
 const NAVIDROME_COVERS: (u32, u32) = (0, 61);
 /// Navidrome takes up to 10 MB by default, and shows a cover at most this large.
@@ -634,7 +634,7 @@ impl MusicApi for SubsonicClient {
         let request = match image {
             Some(image) => {
                 let jpeg = cover::square_jpeg(image, PLAYLIST_COVER)?;
-                let boundary = format!("audify{:016x}", fastrand::u64(..));
+                let boundary = format!("newtty{:016x}", fastrand::u64(..));
                 let mut body = format!(
                     "--{boundary}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"cover.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n"
                 )

@@ -76,6 +76,6 @@ echo "==> Build complete!"
 
 echo "==> Packaging into .flatpak"
 
-flatpak build-bundle flatpak-repo audify.flatpak io.github.nolight132.audify
+flatpak build-bundle flatpak-repo newtty.flatpak io.github.nolight132.newtty
 
 echo "==> Finished"

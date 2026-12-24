@@ -1,8 +1,8 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import type { DetectedExtension, DiscordPresenceOptions, DiscordState } from '@audify/shared/bridge';
+import type { DetectedExtension, DiscordPresenceOptions, DiscordState } from '@newtty/shared/bridge';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { queryClient } from '@/lib/queryClient';
@@ -102,6 +102,6 @@ export const useDiscordOptions = create<DiscordOptionsStore>()(
       set: (change) => set((s) => ({ options: { ...s.options, ...change } })),
       reset: () => set({ options: DEFAULT_DISCORD_OPTIONS }),
     }),
-    { name: 'audify:discord', version: 1 },
+    { name: 'newtty:discord', version: 1 },
   ),
 );

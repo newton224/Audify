@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import type { YTMusic, YTNodes } from 'youtubei.js/web';
 import type {
   AlbumPage,

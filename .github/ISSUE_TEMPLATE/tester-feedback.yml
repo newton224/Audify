@@ -1,17 +1,17 @@
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 name: Tester feedback
-description: Share feedback from trying an Audify release
+description: Share feedback from trying an Newtty Tunes release
 title: "[Tester feedback]: "
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for trying Audify. Please do not include passwords, account details, private listening history, or unredacted logs. The fields below are enough to help reproduce most problems.
+        Thanks for trying Newtty Tunes. Please do not include passwords, account details, private listening history, or unredacted logs. The fields below are enough to help reproduce most problems.
   - type: input
     id: app-version
     attributes:
-      label: Audify version
+      label: Newtty Tunes version
       description: Include the release tag and whether it was stable or prerelease.
       placeholder: Version shown in Settings → About
     validations:
@@ -53,7 +53,7 @@ body:
     attributes:
       label: What did you do?
       description: Give the shortest steps that reproduce the issue, or describe the task you completed.
-      placeholder: 1. Open Audify...\n2. Search for...\n3. Tap...
+      placeholder: 1. Open Newtty Tunes...\n2. Search for...\n3. Tap...
     validations:
       required: true
   - type: textarea

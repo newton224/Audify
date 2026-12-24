@@ -7,7 +7,7 @@ use gpui::{
 use i18n::t;
 use music::{Credit, Track};
 use router::{Destination, Link as _};
-use state::{Audify, Playback, SongDetail};
+use state::{Newtty Tunes, Playback, SongDetail};
 use ui::{
     ActiveTheme as _, Avatar, Button, Fact, InfoCard, Initials, Popup, Scrollbar, Scroller,
     Skeleton, Tails as _, Text, clock,
@@ -76,7 +76,7 @@ impl SongView {
         })
         .detach();
         cx.observe(&playback, |_, _, cx| cx.notify()).detach();
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         cx.observe(&library, |_, _, cx| cx.notify()).detach();
         let me = cx.entity_id();
         let playlist_scrollbar = cx.new(|_| Scrollbar::inset().watching(me));

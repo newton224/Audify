@@ -9,7 +9,7 @@ use crate::{Io, Session, SessionEvent, VERSION, join};
 
 const ENDPOINT: &str = "https://audify-stats.nolight.dev/install";
 const AGENT: &str = concat!(
-    "audify/",
+    "newtty/",
     env!("CARGO_PKG_VERSION"),
     " (https://github.com/sachit1751-art/Audify)"
 );

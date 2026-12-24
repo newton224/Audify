@@ -1,13 +1,13 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // Ported from Kira (src/streaming/ShakaPlayerAdapter.ts),
 // https://github.com/LuanRT/kira, MIT License, Copyright (c) LuanRT.
-// Kira targets the published googlevideo 4.x API, which is what Audify
+// Kira targets the published googlevideo 4.x API, which is what Newtty Tunes
 // installs; googlevideo's own example already follows its unreleased head.
 //
 // Kept as close to the original as possible (build prompt §0: port first,
-// simplify on evidence). Changes: Shaka's compiled build, Audify's
-// helpers, no ytc-bridge proxy for DRM license requests (Audify never plays
+// simplify on evidence). Changes: Shaka's compiled build, Newtty Tunes's
+// helpers, no ytc-bridge proxy for DRM license requests (Newtty Tunes never plays
 // DRM content), and the non-null assertions strict TypeScript needs.
 
 import shaka from 'shaka-player/dist/shaka-player.compiled';

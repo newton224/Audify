@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { useEffect, useRef, useState } from 'react';
 import type { AppleMotion } from '@/data/apple/motionArt';
 

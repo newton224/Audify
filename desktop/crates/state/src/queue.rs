@@ -1004,7 +1004,7 @@ impl Queue {
             .map(|entry| entry.track.as_ref())
     }
 
-    /// Makes `tracks` what plays after the current track, as a Audify Session shares it. Local
+    /// Makes `tracks` what plays after the current track, as a Newtty Tunes Session shares it. Local
     /// files and suggestions are never shared, so the ones here stay after them.
     pub(crate) fn share_upcoming(&mut self, tracks: Vec<Track>, cx: &mut Context<Self>) {
         let origin = self.origin().cloned();
@@ -1347,7 +1347,7 @@ fn named<'a>(entries: &[Entry], window: impl Iterator<Item = &'a Track>) -> Vec<
 
 /// Makes a fresh identity for a newly queued occurrence, never for a change of position.
 fn queue_uid() -> String {
-    format!("audify-{:016x}", fastrand::u64(..))
+    format!("newtty-{:016x}", fastrand::u64(..))
 }
 
 /// Excludes local files from the provider's queue report while retaining occurrence identities.

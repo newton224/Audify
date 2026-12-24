@@ -1244,8 +1244,8 @@ impl Downloads {
 
 /// Whether a track is downloaded, for code with no handle on the [`Downloads`] entity.
 pub fn downloaded(id: &str, cx: &App) -> bool {
-    cx.try_global::<crate::Audify>()
-        .is_some_and(|audify| audify.downloads.read(cx).has(id))
+    cx.try_global::<crate::Newtty Tunes>()
+        .is_some_and(|newtty| newtty.downloads.read(cx).has(id))
 }
 
 /// Whether a track can be downloaded at all. It has to play, have an id and come from the

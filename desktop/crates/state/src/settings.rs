@@ -42,14 +42,14 @@ use crate::equalizer::DeviceRule;
 use crate::pins::PinSort;
 use crate::queue::{Resume, gap_target};
 use crate::updates::{Channel, updates_itself};
-use crate::{Audify, Outcome, Repeat, Toasts};
+use crate::{Newtty Tunes, Outcome, Repeat, Toasts};
 
-/// How Audify is named on the device list of the provider's apps. `Both` is the app's name with
+/// How Newtty Tunes is named on the device list of the provider's apps. `Both` is the app's name with
 /// the computer's in brackets, so two machines on one account tell apart.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum ConnectName {
-    Audify,
+    Newtty Tunes,
     #[default]
     Both,
     Computer,
@@ -57,11 +57,11 @@ pub enum ConnectName {
 }
 
 impl ConnectName {
-    pub const ALL: [Self; 4] = [Self::Audify, Self::Both, Self::Computer, Self::Custom];
+    pub const ALL: [Self; 4] = [Self::Newtty Tunes, Self::Both, Self::Computer, Self::Custom];
 
     pub fn id(self) -> &'static str {
         match self {
-            Self::Audify => "audify",
+            Self::Newtty Tunes => "newtty",
             Self::Both => "both",
             Self::Computer => "computer",
             Self::Custom => "custom",
@@ -70,7 +70,7 @@ impl ConnectName {
 
     pub fn key(self) -> &'static str {
         match self {
-            Self::Audify => "settings-spotify-connect-name-audify",
+            Self::Newtty Tunes => "settings-spotify-connect-name-newtty",
             Self::Both => "settings-spotify-connect-name-both",
             Self::Computer => "settings-spotify-connect-name-computer",
             Self::Custom => "settings-spotify-connect-name-custom",
@@ -85,7 +85,7 @@ impl ConnectName {
 #[serde(rename_all = "kebab-case")]
 pub enum DiscordName {
     #[default]
-    Audify,
+    Newtty Tunes,
     Provider,
     Music,
     Title,
@@ -95,7 +95,7 @@ pub enum DiscordName {
 
 impl DiscordName {
     pub const ALL: [Self; 6] = [
-        Self::Audify,
+        Self::Newtty Tunes,
         Self::Provider,
         Self::Music,
         Self::Title,
@@ -105,7 +105,7 @@ impl DiscordName {
 
     pub fn id(self) -> &'static str {
         match self {
-            Self::Audify => "audify",
+            Self::Newtty Tunes => "newtty",
             Self::Provider => "provider",
             Self::Music => "music",
             Self::Title => "title",
@@ -116,7 +116,7 @@ impl DiscordName {
 
     pub fn key(self) -> &'static str {
         match self {
-            Self::Audify => "settings-discord-name-audify",
+            Self::Newtty Tunes => "settings-discord-name-newtty",
             Self::Provider => "settings-discord-name-provider",
             Self::Music => "settings-discord-name-music",
             Self::Title => "settings-discord-name-title",
@@ -175,7 +175,7 @@ pub enum SideTab {
     #[default]
     Queue,
     Lyrics,
-    /// The people in the Audify Session or Spotify Jam the listener is in.
+    /// The people in the Newtty Tunes Session or Spotify Jam the listener is in.
     Members,
 }
 
@@ -305,7 +305,7 @@ const DEFAULT_LYRICS_SCALE: f32 = 1.;
 const DEFAULT_STARTUP: &str = "home";
 /// "Whatever the platform uses".
 pub const SYSTEM_FONT: &str = "auto";
-/// Every lyrics source Audify knows by the name its provider reports, in the order a fresh
+/// Every lyrics source Newtty Tunes knows by the name its provider reports, in the order a fresh
 /// install prefers them.
 pub const LYRICS_SOURCES: [&str; 9] = [
     LOCAL,
@@ -339,7 +339,7 @@ struct Values {
     keep_tracks: bool,
     /// How many gigabytes the cache of played tracks may take. Downloads do not count.
     cache_gb: u32,
-    /// Whether the listener put Audify offline, so it shows and plays only what was downloaded
+    /// Whether the listener put Newtty Tunes offline, so it shows and plays only what was downloaded
     /// until they go online again.
     offline_mode: bool,
     /// Per-track intervals the listener wants skipped during playback, in milliseconds.
@@ -348,7 +348,7 @@ struct Values {
     /// Whether the first-run introduction has been completed.
     onboarding_complete: bool,
     equalizer: bool,
-    /// The ten band gains an older Audify saved. Read once to seed the profiles when there are
+    /// The ten band gains an older Newtty Tunes saved. Read once to seed the profiles when there are
     /// none, never written back, and read leniently like the keys that replaced it.
     #[serde(skip_serializing, deserialize_with = "equalizer::read_gains")]
     equalizer_bands: Vec<f32>,
@@ -379,9 +379,9 @@ struct Values {
     spotify_connect_custom_name: String,
     /// Whether the player bar shows the Sessions button.
     sessions_button: bool,
-    /// Whether Audify Sessions go through the official server rather than `sessions_server`.
+    /// Whether Newtty Tunes Sessions go through the official server rather than `sessions_server`.
     sessions_official: bool,
-    /// The WebSocket address of the Audify Sessions server to use instead of the official one.
+    /// The WebSocket address of the Newtty Tunes Sessions server to use instead of the official one.
     sessions_server: String,
     discord_presence: bool,
     discord_name: DiscordName,
@@ -389,7 +389,7 @@ struct Values {
     discord_badge: bool,
     discord_without_details: bool,
     discord_hide_on_connect: bool,
-    discord_audify_button: bool,
+    discord_newtty_button: bool,
     discord_provider_button: bool,
     artwork_for_local_files: bool,
     lyrics_for_local_files: bool,
@@ -400,7 +400,7 @@ struct Values {
     /// The sample rate to open the output device at, in hertz, or `None` for the rate it runs
     /// at. A device that does not offer it opens at its own.
     output_rate: Option<u32>,
-    /// The buffer to ask the output device for, in frames, or `None` for Audify's own. A device
+    /// The buffer to ask the output device for, in frames, or `None` for Newtty Tunes's own. A device
     /// that does not allow it gets the nearest it does.
     output_buffer: Option<u32>,
     /// Whether a direct output device is switched to the sample rate of each track that plays.
@@ -606,12 +606,12 @@ impl Default for Values {
             sessions_official: true,
             sessions_server: String::new(),
             discord_presence: false,
-            discord_name: DiscordName::Audify,
+            discord_name: DiscordName::Newtty Tunes,
             discord_show_paused: false,
             discord_badge: false,
             discord_without_details: false,
             discord_hide_on_connect: false,
-            discord_audify_button: true,
+            discord_newtty_button: true,
             discord_provider_button: true,
             artwork_for_local_files: true,
             lyrics_for_local_files: true,
@@ -655,7 +655,7 @@ impl Default for Values {
 }
 
 impl Values {
-    /// The values as they are used, with whatever a hand edit or an older Audify left settled.
+    /// The values as they are used, with whatever a hand edit or an older Newtty Tunes left settled.
     fn settled(mut self) -> Self {
         self.settle_equalizer();
         self
@@ -1036,17 +1036,17 @@ impl AppSettings {
         self.values.onboarding_complete
     }
 
-    /// Whether Audify shows up as a Spotify Connect device while a Spotify account is signed in.
+    /// Whether Newtty Tunes shows up as a Spotify Connect device while a Spotify account is signed in.
     pub fn spotify_connect(&self) -> bool {
         self.values.spotify_connect
     }
 
-    /// How Audify is named in the device list of Spotify's apps.
+    /// How Newtty Tunes is named in the device list of Spotify's apps.
     pub fn spotify_connect_name(&self) -> ConnectName {
         self.values.spotify_connect_name
     }
 
-    /// The name Audify goes by in that list when it is `ConnectName::Custom`.
+    /// The name Newtty Tunes goes by in that list when it is `ConnectName::Custom`.
     pub fn spotify_connect_custom_name(&self) -> &str {
         &self.values.spotify_connect_custom_name
     }
@@ -1056,7 +1056,7 @@ impl AppSettings {
         self.values.sessions_button
     }
 
-    /// Whether Audify Sessions go through the official server.
+    /// Whether Newtty Tunes Sessions go through the official server.
     pub fn sessions_official(&self) -> bool {
         self.values.sessions_official
     }
@@ -1097,9 +1097,9 @@ impl AppSettings {
         self.values.discord_without_details
     }
 
-    /// Whether the Discord status carries a button that opens the Audify project page.
-    pub fn discord_audify_button(&self) -> bool {
-        self.values.discord_audify_button
+    /// Whether the Discord status carries a button that opens the Newtty Tunes project page.
+    pub fn discord_newtty_button(&self) -> bool {
+        self.values.discord_newtty_button
     }
 
     /// Whether the Discord status carries a button that opens the track on its provider.
@@ -1398,7 +1398,7 @@ impl AppSettings {
         }
     }
 
-    /// Whether the visualizer ignores Audify's volume and draws the track at its own level.
+    /// Whether the visualizer ignores Newtty Tunes's volume and draws the track at its own level.
     pub fn visualizer_absolute(&self) -> bool {
         self.values.appearance.visualizer_absolute
     }
@@ -1707,8 +1707,8 @@ impl AppSettings {
         self.schedule_save(cx);
     }
 
-    pub fn set_discord_audify_button(&mut self, enabled: bool, cx: &mut Context<Self>) {
-        self.values.discord_audify_button = enabled;
+    pub fn set_discord_newtty_button(&mut self, enabled: bool, cx: &mut Context<Self>) {
+        self.values.discord_newtty_button = enabled;
         self.schedule_save(cx);
     }
 
@@ -2726,7 +2726,7 @@ impl AppSettings {
 
 /// The saved window frame and its display, if its centre still lands on a connected display.
 pub fn window_placement(least: Size<Pixels>, cx: &App) -> Option<(WindowBounds, DisplayId)> {
-    let frame = Audify::global(cx).settings.read(cx).state.window?;
+    let frame = Newtty Tunes::global(cx).settings.read(cx).state.window?;
     if !frame.sane() {
         return None;
     }
@@ -2741,7 +2741,7 @@ pub fn window_placement(least: Size<Pixels>, cx: &App) -> Option<(WindowBounds, 
 
 /// Starts saving the window frame for the next launch.
 pub fn remember_window(window: &mut Window, cx: &mut App) {
-    let settings = Audify::global(cx).settings.clone();
+    let settings = Newtty Tunes::global(cx).settings.clone();
     settings.update(cx, |settings, cx| settings.watch_window(window, cx));
 }
 
@@ -2889,7 +2889,7 @@ fn absolute_path(path: &Path) -> PathBuf {
         .unwrap_or_else(|_| path.to_owned())
 }
 
-/// Keeps the previous valid settings in `audify.backup.json` before saving a new version.
+/// Keeps the previous valid settings in `newtty.backup.json` before saving a new version.
 /// Unchanged saves and empty or broken previous files leave the backup alone. The caller must
 /// check that `previous` still matches the last contents it accepted from disk.
 fn save_settings(path: &Path, bytes: &[u8], previous: Option<&[u8]>) -> Result<()> {
@@ -2899,7 +2899,7 @@ fn save_settings(path: &Path, bytes: &[u8], previous: Option<&[u8]>) -> Result<(
     if let Some(previous) =
         previous.filter(|previous| serde_json::from_slice::<Values>(json(previous)).is_ok())
     {
-        write_settings(&path.with_file_name("audify.backup.json"), previous)
+        write_settings(&path.with_file_name("newtty.backup.json"), previous)
             .context("cannot back up settings")?;
     }
     write_settings(path, bytes)
@@ -2959,7 +2959,7 @@ fn write_settings(path: &Path, bytes: &[u8]) -> Result<()> {
 fn settings_path() -> PathBuf {
     dirs::config_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("audify")
+        .join("newtty")
         .join("settings.json")
 }
 
@@ -3309,7 +3309,7 @@ mod tests {
     fn scratch(name: &str) -> PathBuf {
         static NEXT: AtomicU64 = AtomicU64::new(0);
         std::env::temp_dir().join(format!(
-            "audify-{name}-{}-{}",
+            "newtty-{name}-{}-{}",
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ))

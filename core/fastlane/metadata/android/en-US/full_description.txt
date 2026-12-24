@@ -1,4 +1,4 @@
-Audify is an open-source music player for Android, Android TV and Wear OS.
+Newtty Tunes is an open-source music player for Android, Android TV and Wear OS.
 
 Discover and organize music, manage playlists, play local audio, follow synchronized lyrics and customize playback.
 
@@ -15,7 +15,7 @@ FEATURES
 • Customization: Material 3 interface, artwork-based colors and multiple launcher icons.
 • Multi-device support: Dedicated Android TV and Wear OS experiences.
 
-Audify is an independent third-party client and is not affiliated with or endorsed by Google or YouTube. Availability of connected services can vary.
+Newtty Tunes is an independent third-party client and is not affiliated with or endorsed by Google or YouTube. Availability of connected services can vary.
 
 Source code: https://github.com/sachit1751-art/Audify
 License: GNU General Public License v3.0

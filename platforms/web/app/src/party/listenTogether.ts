@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { create } from 'zustand';
 import { config } from '@/config';
 import { ytAuthSnapshot } from '@/extension/useYtAuth';
@@ -106,8 +106,8 @@ export class PartyError extends Error {
 
 // ---- Settings: the server, a nickname -------------------------------------------------
 
-const SETTINGS_KEY = 'audify:party';
-const SESSION_KEY = 'audify:party-session';
+const SETTINGS_KEY = 'newtty:party';
+const SESSION_KEY = 'newtty:party-session';
 
 interface Settings {
   customServer: string;
@@ -126,7 +126,7 @@ export function savePartySettings(change: Partial<Settings>): void {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...partySettings(), ...change }));
 }
 
-/** The server parties are made on: the custom one if set, else Audify's. */
+/** The server parties are made on: the custom one if set, else Newtty Tunes's. */
 export function idleServer(): string {
   return sanitizeServerUrl(partySettings().customServer) ?? DEFAULT_SERVER;
 }
@@ -138,10 +138,10 @@ let server: string | null = null;
 export const clock = new ServerClock();
 
 function deviceId(): string {
-  let id = localStorage.getItem('audify:deviceId');
+  let id = localStorage.getItem('newtty:deviceId');
   if (!id) {
     id = crypto.randomUUID();
-    localStorage.setItem('audify:deviceId', id);
+    localStorage.setItem('newtty:deviceId', id);
   }
   return id;
 }
@@ -309,7 +309,7 @@ export function partyServer(): string | null {
 
 // ---- Recent kicks (a door that stays shut on this device for a day) ------------------------
 
-const KICKS_KEY = 'audify:party-kicked';
+const KICKS_KEY = 'newtty:party-kicked';
 
 function recentKicks(): Record<string, number> {
   try {
@@ -415,7 +415,7 @@ function connect(): void {
     const { code } = useParty.getState();
     if (id !== loopId || !code || !token || !server) return;
     useParty.setState({ connection: 'connecting' });
-    const ws = new WebSocket(`${server.replace(/^http/, 'ws')}/ws/parties/${code}`, ['audify.v1', `audify.token.${token}`]);
+    const ws = new WebSocket(`${server.replace(/^http/, 'ws')}/ws/parties/${code}`, ['newtty.v1', `newtty.token.${token}`]);
     socket = ws;
     let opened = false;
     ws.onopen = () => {

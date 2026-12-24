@@ -11,9 +11,9 @@
 # to that same tree without duplicating this module.
 
 cmake_minimum_required(VERSION 3.22.1)
-project(audify_analysis LANGUAGES C CXX)
+project(newtty_analysis LANGUAGES C CXX)
 
-get_filename_component(AUDIFY_NATIVE_DIR
+get_filename_component(NEWTTY_NATIVE_DIR
     "${CMAKE_CURRENT_SOURCE_DIR}/../../../../native"
     ABSOLUTE)
 
@@ -26,65 +26,65 @@ find_library(log-lib log)
 # in discord_presence_jni.cpp.
 find_package(discord_partner_sdk REQUIRED CONFIG)
 
-add_library(audify_discord SHARED jni/discord_presence_jni.cpp)
-target_compile_options(audify_discord PRIVATE -O2 -fvisibility=hidden)
-target_link_libraries(audify_discord PRIVATE discord_partner_sdk::discord_partner_sdk ${log-lib})
-target_link_options(audify_discord PRIVATE "-Wl,-z,max-page-size=16384")
+add_library(newtty_discord SHARED jni/discord_presence_jni.cpp)
+target_compile_options(newtty_discord PRIVATE -O2 -fvisibility=hidden)
+target_link_libraries(newtty_discord PRIVATE discord_partner_sdk::discord_partner_sdk ${log-lib})
+target_link_options(newtty_discord PRIVATE "-Wl,-z,max-page-size=16384")
 
-add_library(audify_analysis SHARED
-    ${AUDIFY_NATIVE_DIR}/analyzer/audio_analysis.cpp
-    ${AUDIFY_NATIVE_DIR}/analyzer/tempo_analysis.cpp
-    ${AUDIFY_NATIVE_DIR}/analyzer/resampler.cpp
-    ${AUDIFY_NATIVE_DIR}/analyzer/mel_spectrogram.cpp
-    ${AUDIFY_NATIVE_DIR}/analyzer/vocal_spectrogram.cpp
+add_library(newtty_analysis SHARED
+    ${NEWTTY_NATIVE_DIR}/analyzer/audio_analysis.cpp
+    ${NEWTTY_NATIVE_DIR}/analyzer/tempo_analysis.cpp
+    ${NEWTTY_NATIVE_DIR}/analyzer/resampler.cpp
+    ${NEWTTY_NATIVE_DIR}/analyzer/mel_spectrogram.cpp
+    ${NEWTTY_NATIVE_DIR}/analyzer/vocal_spectrogram.cpp
     jni/analysis_jni.cpp
     jni/mel_jni.cpp
     jni/vocal_jni.cpp
 )
 
-target_include_directories(audify_analysis PRIVATE
+target_include_directories(newtty_analysis PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${AUDIFY_NATIVE_DIR}
+    ${NEWTTY_NATIVE_DIR}
 )
 
 # -ffast-math is deliberately NOT enabled: the analyzer's log/mel-adjacent
 # arithmetic (see audio_analysis.cpp) is tuned against exact IEEE behaviour.
-target_compile_options(audify_analysis PRIVATE -O3 -fvisibility=hidden)
+target_compile_options(newtty_analysis PRIVATE -O3 -fvisibility=hidden)
 
-target_link_libraries(audify_analysis ${log-lib})
+target_link_libraries(newtty_analysis ${log-lib})
 
 # 16KB page-size support (Android 15+ 16KB kernels, Play requirement): align
 # LOAD segments to 16KB. A superset of 4KB alignment, so 4KB devices are
 # unaffected. APK-side alignment of uncompressed .so files is handled by AGP.
-target_link_options(audify_analysis PRIVATE "-Wl,-z,max-page-size=16384")
+target_link_options(newtty_analysis PRIVATE "-Wl,-z,max-page-size=16384")
 
 # Automix's loop mix: two Signalsmith Stretch decks looping whole bars on a
 # ramping tempo, rendered inside the outgoing player's audio sink. Signalsmith
 # Stretch and its FFT (signalsmith-linear) are MIT and header-only, vendored
 # under native/third_party. Fast-math is safe here (nothing in it depends on
 # exact IEEE behaviour) and lets the STFT's complex arithmetic vectorise.
-add_library(audify_loopmix SHARED
-    ${AUDIFY_NATIVE_DIR}/loopmix/loop_mix_renderer.cpp
+add_library(newtty_loopmix SHARED
+    ${NEWTTY_NATIVE_DIR}/loopmix/loop_mix_renderer.cpp
     jni/loopmix_jni.cpp
 )
-target_include_directories(audify_loopmix PRIVATE
-    ${AUDIFY_NATIVE_DIR}
-    ${AUDIFY_NATIVE_DIR}/third_party
+target_include_directories(newtty_loopmix PRIVATE
+    ${NEWTTY_NATIVE_DIR}
+    ${NEWTTY_NATIVE_DIR}/third_party
 )
-target_compile_options(audify_loopmix PRIVATE -O3 -ffast-math -fvisibility=hidden -Wno-unused-parameter)
-target_link_options(audify_loopmix PRIVATE "-Wl,-z,max-page-size=16384")
+target_compile_options(newtty_loopmix PRIVATE -O3 -ffast-math -fvisibility=hidden -Wno-unused-parameter)
+target_link_options(newtty_loopmix PRIVATE "-Wl,-z,max-page-size=16384")
 
 # DSD playback (DSF/DFF). The decimator turns 1-bit DSD into float PCM for
 # DsdExtractor; DST is the lossless compression SACD rips use inside DFF.
 # DST is LGPL (see dsd/dst/NOTICE.md), so it is a library of its own that can
 # be rebuilt or swapped without touching the rest.
-add_library(audify_dsd SHARED dsd/dsd_decimator.cpp)
-target_compile_options(audify_dsd PRIVATE -O3 -fno-fast-math -ffp-contract=off -fvisibility=hidden)
-target_link_options(audify_dsd PRIVATE "-Wl,-z,max-page-size=16384")
+add_library(newtty_dsd SHARED dsd/dsd_decimator.cpp)
+target_compile_options(newtty_dsd PRIVATE -O3 -fno-fast-math -ffp-contract=off -fvisibility=hidden)
+target_link_options(newtty_dsd PRIVATE "-Wl,-z,max-page-size=16384")
 
-add_library(audify_dst SHARED dsd/dst/decoder.c dsd/dst/jni.cpp)
-target_compile_options(audify_dst PRIVATE -O3 -fno-strict-aliasing -fvisibility=hidden)
-target_link_options(audify_dst PRIVATE "-Wl,-z,max-page-size=16384")
+add_library(newtty_dst SHARED dsd/dst/decoder.c dsd/dst/jni.cpp)
+target_compile_options(newtty_dst PRIVATE -O3 -fno-strict-aliasing -fvisibility=hidden)
+target_link_options(newtty_dst PRIVATE "-Wl,-z,max-page-size=16384")
 
 # Bit-perfect output (see playback/audio/bitperfect). AAudio exclusive streams
 # through Oboe, built from a pinned release with its format/rate conversion
@@ -97,16 +97,16 @@ FetchContent_Declare(oboe
     URL_HASH SHA256=0ccf2110640a2b4489f1c93a404f2978656b434d8c5dc9cb6258f9cc95c79b15)
 FetchContent_MakeAvailable(oboe)
 
-add_library(audify_exclusive SHARED bitperfect/exclusive_output.cpp)
-target_compile_options(audify_exclusive PRIVATE -O2 -Wall -Wextra -fvisibility=hidden)
-target_link_libraries(audify_exclusive PRIVATE oboe ${log-lib})
+add_library(newtty_exclusive SHARED bitperfect/exclusive_output.cpp)
+target_compile_options(newtty_exclusive PRIVATE -O2 -Wall -Wextra -fvisibility=hidden)
+target_link_libraries(newtty_exclusive PRIVATE oboe ${log-lib})
 # Only JNI is public: Oboe is static, and its symbols must not keep otherwise
 # unused code alive or be exported from this library.
-target_link_options(audify_exclusive PRIVATE
+target_link_options(newtty_exclusive PRIVATE
     "-Wl,-z,max-page-size=16384"
     "-Wl,--gc-sections"
     "-Wl,--version-script,${CMAKE_CURRENT_SOURCE_DIR}/bitperfect/exports.map")
-set_property(TARGET audify_exclusive APPEND PROPERTY LINK_DEPENDS
+set_property(TARGET newtty_exclusive APPEND PROPERTY LINK_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/bitperfect/exports.map")
 
 # Direct USB output: a userspace USB Audio Class driver on libusb, so a DAC
@@ -120,7 +120,7 @@ FetchContent_Declare(libusb
         https://downloads.sourceforge.net/project/libusb/libusb-1.0/libusb-1.0.27/libusb-1.0.27.tar.bz2
     URL_HASH SHA256=ffaa41d741a8a3bee244ac8e54a72ea05bf2879663c098c82fc5757853441575)
 FetchContent_MakeAvailable(libusb)
-add_library(audify_libusb STATIC
+add_library(newtty_libusb STATIC
     ${libusb_SOURCE_DIR}/libusb/core.c
     ${libusb_SOURCE_DIR}/libusb/descriptor.c
     ${libusb_SOURCE_DIR}/libusb/hotplug.c
@@ -131,18 +131,18 @@ add_library(audify_libusb STATIC
     ${libusb_SOURCE_DIR}/libusb/os/events_posix.c
     ${libusb_SOURCE_DIR}/libusb/os/threads_posix.c
     ${libusb_SOURCE_DIR}/libusb/os/linux_netlink.c)
-target_include_directories(audify_libusb
+target_include_directories(newtty_libusb
     PRIVATE ${libusb_SOURCE_DIR}/android ${libusb_SOURCE_DIR}/libusb/os
     PUBLIC ${libusb_SOURCE_DIR}/libusb)
-target_compile_options(audify_libusb PRIVATE -O2 -fvisibility=hidden -pthread -w)
-set_target_properties(audify_libusb PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_options(newtty_libusb PRIVATE -O2 -fvisibility=hidden -pthread -w)
+set_target_properties(newtty_libusb PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(audify_usb SHARED bitperfect/usb_transport.cpp)
-target_compile_options(audify_usb PRIVATE -O2 -Wall -Wextra -fvisibility=hidden)
-target_link_libraries(audify_usb PRIVATE audify_libusb ${log-lib})
-target_link_options(audify_usb PRIVATE
+add_library(newtty_usb SHARED bitperfect/usb_transport.cpp)
+target_compile_options(newtty_usb PRIVATE -O2 -Wall -Wextra -fvisibility=hidden)
+target_link_libraries(newtty_usb PRIVATE newtty_libusb ${log-lib})
+target_link_options(newtty_usb PRIVATE
     "-Wl,-z,max-page-size=16384"
     "-Wl,--gc-sections"
     "-Wl,--version-script,${CMAKE_CURRENT_SOURCE_DIR}/bitperfect/exports.map")
-set_property(TARGET audify_usb APPEND PROPERTY LINK_DEPENDS
+set_property(TARGET newtty_usb APPEND PROPERTY LINK_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/bitperfect/exports.map")

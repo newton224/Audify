@@ -1,4 +1,4 @@
-# Audify Desktop
+# Newtty Tunes Desktop
 
 A native, familiar music streaming client.
 
@@ -9,7 +9,7 @@ Cargo workspace, edition 2024, resolver 3.
 
 ```
 crates/
-  audify/     binary: main, window, actions, asset registry, HTTP client shim, tray, dock
+  newtty/     binary: main, window, actions, asset registry, HTTP client shim, tray, dock
   views/      screens, shells (Workspace, FullscreenView) and app chrome
   state/      GPUI entities holding app state, and all async orchestration
   music/      provider traits and models in the root, one submodule per provider (no GPUI)
@@ -27,7 +27,7 @@ crates/
 Dependency direction is strict. Do not create a back edge:
 
 ```
-audify → views → state → music
+newtty → views → state → music
          state, music → storage
          state → webview
          music → widevine
@@ -36,7 +36,7 @@ audify → views → state → music
 ```
 
 - `state` and `views` see only the traits and models in the root of `music`, never a provider
-  module. Only `audify/src/main.rs` names a concrete provider.
+  module. Only `newtty/src/main.rs` names a concrete provider.
 - `music` never depends on `gpui`. `ui` never knows about `music`, `state` or playback. Widgets
   that need app state live in `views/src/chrome/`.
 - `music::engine` is the one playback engine and `music::stream` the one progressive download. A
@@ -99,7 +99,7 @@ audify → views → state → music
 
 ```sh
 nix develop                    # or direnv allow
-cargo run --locked --package audify
+cargo run --locked --package newtty
 cargo fmt
 cargo check --workspace
 cargo test --workspace

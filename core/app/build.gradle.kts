@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import java.util.Properties
 import java.security.MessageDigest
 
@@ -54,10 +54,10 @@ val listenTogetherServer: String = (
     ).trim().trimEnd('/')
 
 // See the root build.gradle.kts: one version for the phone and its watch app.
-val betaSuffix = rootProject.extra["audifyBetaSuffix"] as String
+val betaSuffix = rootProject.extra["newttyBetaSuffix"] as String
 
 android {
-    namespace = "com.music.audify"
+    namespace = "com.newtty.tunes"
     lint {
         lintConfig = file("lint.xml")
         // Android Lint's ExperimentalDetector crashes on the current Kotlin FIR model.
@@ -68,7 +68,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.music.audify"
+        applicationId = "com.newtty.tunes"
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
@@ -76,8 +76,8 @@ android {
         // ACCESS_LOCAL_NETWORK runtime gating; defer that target bump until the
         // SMB, WebDAV, wireless-ADB and Cast entry points request it deliberately.
         targetSdk = 36
-        versionCode = rootProject.extra["audifyVersionCode"] as Int
-        versionName = rootProject.extra["audifyVersionName"] as String
+        versionCode = rootProject.extra["newttyVersionCode"] as Int
+        versionName = rootProject.extra["newttyVersionName"] as String
 
         // Match the ABIs actually shipped below. Without abiFilters, the
         // universal APK also picks up x86 (32-bit) native libraries from
@@ -104,7 +104,7 @@ android {
         // Which release assets are this app's: the phone and TV APKs ship in
         // the same GitHub release, told apart by file name. See
         // AppUpdateChecker.apkAssetUrl.
-        buildConfigField("String", "UPDATE_APK_PREFIX", "\"Audify-\"")
+        buildConfigField("String", "UPDATE_APK_PREFIX", "\"Newtty Tunes-\"")
     buildConfigField("String", "UPDATE_REPO", "\"sachit1751-art/Audify\"")
     }
 
@@ -141,8 +141,8 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.dev.audify"
-            resValue("string", "app_name", "Audify Dev")
+            applicationId = "com.dev.newtty"
+            resValue("string", "app_name", "Newtty Tunes Dev")
             signingConfig = signingConfigs.getByName("debug")
         }
         create("prod") {
@@ -232,7 +232,7 @@ android {
             // reducing the APK's download size. Installed storage remains larger.
             useLegacyPackaging = true
             // Discord Rich Presence native libraries are optional and loaded from verified release assets.
-            excludes += setOf("**/libdiscord_partner_sdk.so", "**/libaudify_discord.so")
+            excludes += setOf("**/libdiscord_partner_sdk.so", "**/libnewtty_discord.so")
         }
         resources {
             // SMBJ's BouncyCastle and jspecify both ship this descriptor.
@@ -381,7 +381,7 @@ dependencies {
     // a camera scanner and an Activity with it, and nothing here reads a code —
     // a party is joined by tapping somebody else's link or typing six
     // characters. This produces the bit matrix; the drawing is ours, in
-    // [com.music.audify.ui.components.QrCode], so the result is styled like
+    // [com.newtty.tunes.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
     implementation("com.google.zxing:core:3.5.4")
 
@@ -461,19 +461,19 @@ dependencies {
     // ---- Casting: Google Cast sender + the route discovery it sits on ----
     // The framework and the router only. media3-cast is left out on purpose:
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
-    // ours are `audify://` addresses that only the service's resolver can
-    // turn into a real stream — see [com.music.audify.playback.cast.CastPlayback].
+    // ours are `newtty://` addresses that only the service's resolver can
+    // turn into a real stream — see [com.newtty.tunes.playback.cast.CastPlayback].
     implementation("com.google.android.gms:play-services-cast-framework:23.0.0")
     implementation("androidx.mediarouter:mediarouter:1.9.0")
 
     // ---- The watch app (wearos/): Data Layer state out, commands in ----
-    // See com.music.audify.wear.WearBridge. Rides on the Play services base
+    // See com.newtty.tunes.wear.WearBridge. Rides on the Play services base
     // the Cast framework already brings, so it adds very little.
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
     // Opens the watch app after an update, so its install prompt is on screen.
     implementation("androidx.wear:wear-remote-interactions:1.2.0")
 
-    // ---- "Audify for Wear OS": the first install onto a watch ----
+    // ---- "Newtty Tunes for Wear OS": the first install onto a watch ----
     // Without the Play Store only ADB can install on a watch, so this phone is
     // the ADB client, over the watch's Wireless debugging — see WatchInstaller.
     // GPL-3.0/Apache-2.0 dual-licensed. Its own BouncyCastle (jdk15to18) is the
@@ -525,17 +525,17 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
             .drop(1)
             .mapNotNull { line -> line.split('\t').takeIf { it.size == 2 && it[1] == "device" }?.get(0) }
         serials.forEach { serial ->
-            logger.lifecycle("verifyDevInstall: compiling com.dev.audify on $serial")
+            logger.lifecycle("verifyDevInstall: compiling com.dev.newtty on $serial")
             ProcessBuilder(
                 adbPath, "-s", serial, "shell", "cmd", "package", "compile",
-                "-m", "verify", "-f", "com.dev.audify",
+                "-m", "verify", "-f", "com.dev.newtty",
             ).inheritIO().start().waitFor()
         }
     }
 }
 tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(verifyDevInstall) }
 
-// Give locally built production phone APKs the same Audify identity as the
+// Give locally built production phone APKs the same Newtty Tunes identity as the
 // release assets. The release workflow still selects the universal and ARM64
 // files by their ABI suffixes, then assigns the public versioned asset names.
 tasks.matching { it.name == "assembleProdRelease" }.configureEach {
@@ -543,7 +543,7 @@ tasks.matching { it.name == "assembleProdRelease" }.configureEach {
         val outputDir = layout.buildDirectory.dir("outputs/apk/prod/release").get().asFile
         outputDir.listFiles { file -> file.isFile && file.name.startsWith("app-prod-") && file.name.endsWith("-release.apk") }
             ?.forEach { source ->
-                val target = source.resolveSibling(source.name.replaceFirst("app-prod-", "Audify-prod-"))
+                val target = source.resolveSibling(source.name.replaceFirst("app-prod-", "Newtty Tunes-prod-"))
                 if (target.exists() && !target.delete()) {
                     throw GradleException("Cannot replace existing APK ${target.name}")
                 }
@@ -556,7 +556,7 @@ tasks.matching { it.name == "assembleProdRelease" }.configureEach {
 }
 
 /*
- * The watch app rides inside the phone app, so "Audify for Wear OS" in
+ * The watch app rides inside the phone app, so "Newtty Tunes for Wear OS" in
  * Settings can put it on a watch — or update it — with no computer involved.
  *
  * Each phone variant carries the watch build of the same flavor *and* build
@@ -565,7 +565,7 @@ tasks.matching { it.name == "assembleProdRelease" }.configureEach {
  * all. A SHA-256 travels with it, so the phone can tell the watch's build from
  * the one it carries even when the version numbers match.
  *
- * Costs a watch build per phone build; -Paudify.bundleWear=false skips it
+ * Costs a watch build per phone build; -Pnewtty.bundleWear=false skips it
  * for a quick local iteration (Settings then offers no install).
  */
 abstract class BundleWearApk : DefaultTask() {
@@ -587,7 +587,7 @@ abstract class BundleWearApk : DefaultTask() {
         val apk = candidates.singleOrNull { it.name.contains("-universal-") }
             ?: candidates.singleOrNull()
             ?: throw GradleException("Expected one universal (or one total) watch APK in ${apks.files}")
-        val target = out.resolve("AudifyWear.apk")
+        val target = out.resolve("NewttyTunesWear.apk")
         apk.copyTo(target, overwrite = true)
         val digest = MessageDigest.getInstance("SHA-256")
         target.inputStream().use { input ->
@@ -598,11 +598,11 @@ abstract class BundleWearApk : DefaultTask() {
                 digest.update(buffer, 0, read)
             }
         }
-        out.resolve("AudifyWear.sha256").writeText(digest.digest().joinToString("") { "%02x".format(it) })
+        out.resolve("NewttyTunesWear.sha256").writeText(digest.digest().joinToString("") { "%02x".format(it) })
     }
 }
 
-if (providers.gradleProperty("audify.bundleWear").orNull == "true" && findProject(":wearos") != null) {
+if (providers.gradleProperty("newtty.bundleWear").orNull == "true" && findProject(":wearos") != null) {
     androidComponents.onVariants { variant ->
         val flavor = variant.productFlavors.firstOrNull { it.first == "env" }?.second ?: return@onVariants
         val type = variant.buildType ?: return@onVariants

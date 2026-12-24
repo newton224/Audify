@@ -1,4 +1,4 @@
-// AUDIFY Listen Together — Cloudflare Workers + SQLite Durable Objects.
+// NEWTTY Listen Together — Cloudflare Workers + SQLite Durable Objects.
 // The public REST and WebSocket wire contract intentionally matches backend/main.go.
 import { DurableObject } from 'cloudflare:workers';
 import { isRoomExpired, nextCleanupAt } from './lifecycle.js';
@@ -55,7 +55,7 @@ function feedbackIssueBody(body) {
     '## Category', '', clampText(body.category, 40), '',
     '## App details', '',
     `- Platform: ${oneLine(body.platform, 30) || 'Android'}`,
-    `- Audify version: ${oneLine(body.version, 40) || 'Not provided'}`,
+    `- Newtty Tunes version: ${oneLine(body.version, 40) || 'Not provided'}`,
   ];
   if (Object.keys(diagnostics).length) {
     lines.push('', '## Optional diagnostics', '');
@@ -63,7 +63,7 @@ function feedbackIssueBody(body) {
       if (typeof value === 'string' && value.trim()) lines.push(`- ${label}: ${oneLine(value, 120)}`);
     }
   }
-  lines.push('', '---', '*Submitted anonymously from Audify. Do not post passwords, tokens, account details, private listening history, or personal files.*');
+  lines.push('', '---', '*Submitted anonymously from Newtty Tunes. Do not post passwords, tokens, account details, private listening history, or personal files.*');
   return { title: `[${kind}] ${clampText(body.title, 120).trim()}`, body: lines.join('\n'), labels: body.kind === 'bug' ? ['bug'] : ['enhancement'] };
 }
 
@@ -83,27 +83,27 @@ function feedbackUpstreamFailure(response, fail, action) {
     if (response.headers.get('x-ratelimit-remaining') === '0') {
       return fail(503, 'feedback_rate_limited', 'GitHub is temporarily rate-limiting feedback. Please try again later.');
     }
-    return fail(503, 'feedback_credentials_rejected', 'The feedback service credential was rejected or lacks access to the Audify repository. The service owner must refresh its GitHub access.');
+    return fail(503, 'feedback_credentials_rejected', 'The feedback service credential was rejected or lacks access to the Newtty Tunes repository. The service owner must refresh its GitHub access.');
   }
   return fail(502, 'feedback_upstream_rejected', `The issue tracker could not ${action}. Please try again later.`);
 }
 
 function inviteHtml({ code, origin, active, members = 0, title = '', artist = '' }) {
   const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  const deep = `audify://party/${encodeURIComponent(code)}?server=${encodeURIComponent(origin)}`;
-  const intent = `intent://party/${encodeURIComponent(code)}?server=${encodeURIComponent(origin)}#Intent;scheme=audify;end`;
+  const deep = `newtty://party/${encodeURIComponent(code)}?server=${encodeURIComponent(origin)}`;
+  const intent = `intent://party/${encodeURIComponent(code)}?server=${encodeURIComponent(origin)}#Intent;scheme=newtty;end`;
   const activeContent = `<div class="badge"><span class="badge-dot"></span><span>Listen Together • ${members} in party</span></div>
-    <h1>Join the Music Party</h1><p class="subtitle">Opening Audify to sync playback in real time.</p>
+    <h1>Join the Music Party</h1><p class="subtitle">Opening Newtty Tunes to sync playback in real time.</p>
     <div class="code-box"><div class="code-label">Party Code</div><div class="code-val">${safe(code)}</div>
     ${title ? `<div class="now-playing">🎵 ${safe(title)}${artist ? ` - ${safe(artist)}` : ''}</div>` : ''}</div>
-    <a id="joinBtn" href="${safe(intent)}" class="btn">Join Party in Audify</a>
-    <p class="footer-note">Didn't open automatically? Tap the button above.<br>Don't have Audify yet? <a href="https://github.com/kushagrasinghx/Audify/releases" target="_blank" rel="noopener">Download it here</a>.</p>
+    <a id="joinBtn" href="${safe(intent)}" class="btn">Join Party in Newtty Tunes</a>
+    <p class="footer-note">Didn't open automatically? Tap the button above.<br>Don't have Newtty Tunes yet? <a href="https://github.com/kushagrasinghx/Audify/releases" target="_blank" rel="noopener">Download it here</a>.</p>
     <script>var intentUri=${JSON.stringify(intent)};var deepLink=${JSON.stringify(deep)};function launch(){window.location.href=/Android/i.test(navigator.userAgent)?intentUri:deepLink;}setTimeout(launch,100);</script>`;
   const inactiveContent = `<div class="badge"><span class="badge-dot offline"></span><span>Party Inactive</span></div>
     <h1>Party Not Found</h1><p class="subtitle">This party code has expired or does not exist on this server.</p>
     <div class="code-box"><div class="code-label">Party Code</div><div class="code-val" style="color:#a1a1aa">${safe(code)}</div></div>
     <p class="footer-note">Please ask the host for a new invite link or check your server configuration.</p>`;
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audify Listen Together - Party ${safe(code)}</title><style>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Newtty Tunes Listen Together - Party ${safe(code)}</title><style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#0b0b0e;color:#f3f3f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.container{background:rgba(22,22,30,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.08);border-radius:28px;max-width:440px;width:100%;padding:36px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 40px rgba(124,77,255,.1)}.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(124,77,255,.15);color:#b388ff;font-size:13px;font-weight:600;padding:6px 14px;border-radius:9999px;margin-bottom:20px;letter-spacing:.5px}.badge-dot{width:8px;height:8px;background:#00e676;border-radius:50%;box-shadow:0 0 8px #00e676}.badge-dot.offline{background:#ff5252;box-shadow:0 0 8px #ff5252}h1{font-size:24px;font-weight:700;margin-bottom:8px;letter-spacing:-.5px}.subtitle{color:#9e9ea7;font-size:15px;line-height:1.5;margin-bottom:28px}.code-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 20px;margin-bottom:28px}.code-label{font-size:12px;color:#71717a;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}.code-val{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:32px;font-weight:800;letter-spacing:6px;color:#fff}.now-playing{font-size:14px;color:#d1d1d6;margin-top:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btn{display:block;width:100%;padding:16px 24px;background:linear-gradient(135deg,#7c4dff,#3d5afe);color:#fff;font-size:16px;font-weight:600;text-decoration:none;border-radius:16px;border:none;cursor:pointer;transition:transform .15s ease,opacity .15s ease;box-shadow:0 8px 24px rgba(124,77,255,.35)}.btn:hover{transform:translateY(-1px);opacity:.95}.btn:active{transform:scale(.98)}.footer-note{margin-top:24px;font-size:13px;color:#71717a;line-height:1.5}.footer-note a{color:#b388ff;text-decoration:none}.footer-note a:hover{text-decoration:underline}
 </style></head><body><div class="container">${active ? activeContent : inactiveContent}</div></body></html>`;
 }
@@ -258,8 +258,8 @@ export class PartyRoom extends DurableObject {
   load() { const row = this.ctx.storage.sql.exec('SELECT data FROM room_state WHERE id = 1').toArray()[0]; return row ? JSON.parse(row.data) : null; }
   save(room) { this.ctx.storage.sql.exec('INSERT INTO room_state (id, data) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data', JSON.stringify(room)); }
   async updateDirectory(room) {
-    if (room.code === '__audify_global__') return;
-    const global = this.env.PARTY_ROOMS.getByName('__audify_global__');
+    if (room.code === '__newtty_global__') return;
+    const global = this.env.PARTY_ROOMS.getByName('__newtty_global__');
     await global.fetch('https://room.internal/internal/directory', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ code: room.code, members: room.members.length, connected: room.members.filter(m => m.connected).length }) });
   }
@@ -315,7 +315,7 @@ export class PartyRoom extends DurableObject {
       this.ctx.storage.sql.exec('DELETE FROM room_directory WHERE code IN (SELECT code FROM room_reservations WHERE created_ms < ?)', now() - 60_000);
       this.ctx.storage.sql.exec('DELETE FROM room_reservations WHERE created_ms < ?', now() - 60_000);
       const row = this.ctx.storage.sql.exec('SELECT COUNT(*) AS parties, COALESCE(SUM(members), 0) AS members FROM room_directory').toArray()[0];
-      return json({ service: 'audify-listen-together', parties: row.parties, members: row.members, serverMs: now() });
+      return json({ service: 'newtty-listen-together', parties: row.parties, members: row.members, serverMs: now() });
     }
     if (path === '/internal/create-limit' && request.method === 'POST') {
       const body = await request.json(), ip = clampText(body.ip, 128) || 'unknown', t = now(), key = `create:${ip}`;
@@ -386,7 +386,7 @@ export class PartyRoom extends DurableObject {
     let room = this.load();
     if (!room) return err(404, 'no_such_party', 'No party with that code.');
     if (isRoomExpired(room, now(), PARTY_MAX_AGE_MS, EMPTY_TTL_MS)) {
-      const global = this.env.PARTY_ROOMS.getByName('__audify_global__');
+      const global = this.env.PARTY_ROOMS.getByName('__newtty_global__');
       await global.fetch('https://room.internal/internal/directory', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: room.code, remove: true }) });
       this.ctx.storage.deleteAll(); return err(404, 'no_such_party', 'No party with that code.');
     }
@@ -422,7 +422,7 @@ export class PartyRoom extends DurableObject {
     }
     if (path === '/ws' && request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
       const protocols = (request.headers.get('sec-websocket-protocol') ?? '').split(',').map(x => x.trim());
-      const socketToken = bearer || protocols.find(x => x.startsWith('audify.token.'))?.slice('audify.token.'.length) || '';
+      const socketToken = bearer || protocols.find(x => x.startsWith('newtty.token.'))?.slice('newtty.token.'.length) || '';
       const wsMember = auth(room, socketToken);
       if (!wsMember) return new Response('bad token', { status: 401 });
       const pair = new WebSocketPair(), [client, server] = Object.values(pair);
@@ -438,7 +438,7 @@ export class PartyRoom extends DurableObject {
       // we do not burn a Durable Object alarm every five seconds on Free.
       await this.ctx.storage.setAlarm(now() + DISCONNECT_GRACE_MS);
       return new Response(null, { status: 101, webSocket: client,
-        headers: protocols.includes('audify.v1') ? { 'Sec-WebSocket-Protocol': 'audify.v1' } : {} });
+        headers: protocols.includes('newtty.v1') ? { 'Sec-WebSocket-Protocol': 'newtty.v1' } : {} });
     }
     return err(404, 'not_found', 'Not found.');
   }
@@ -592,7 +592,7 @@ export class PartyRoom extends DurableObject {
     else if (room.emptySinceMs == null) room.emptySinceMs = t;
     const expired = isRoomExpired(room, t, PARTY_MAX_AGE_MS, EMPTY_TTL_MS);
     if (expired) {
-      const global = this.env.PARTY_ROOMS.getByName('__audify_global__');
+      const global = this.env.PARTY_ROOMS.getByName('__newtty_global__');
       await global.fetch('https://room.internal/internal/directory', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: room.code, remove: true }) });
       this.ctx.storage.deleteAll(); for (const ws of this.sockets()) ws.close(4004, 'party expired'); return;
     }
@@ -617,7 +617,7 @@ export default {
     const cors = origin ? { 'access-control-allow-origin': origin, vary: 'Origin', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'Content-Type, Authorization' } : {};
     const fail = (status, code, message) => json({ error: code, message }, status, cors);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    const global = env.PARTY_ROOMS.getByName('__audify_global__');
+    const global = env.PARTY_ROOMS.getByName('__newtty_global__');
     if (['/', '/healthz', '/api/time'].includes(path) && request.method !== 'GET') return new Response('Method Not Allowed', { status: 405, headers: { ...cors, allow: 'GET' } });
     if (path === '/') {
       const response = await global.fetch('https://room.internal/internal/overview');
@@ -655,7 +655,7 @@ export default {
             authorization: `Bearer ${env.GITHUB_ISSUES_TOKEN}`,
             accept: 'application/vnd.github+json',
             'content-type': 'application/json',
-            'user-agent': 'Audify-Feedback',
+            'user-agent': 'Newtty Tunes-Feedback',
             'x-github-api-version': '2022-11-28',
           },
           body: JSON.stringify(issue),
@@ -680,7 +680,7 @@ export default {
       const headers = {
         authorization: `Bearer ${env.GITHUB_ISSUES_TOKEN}`,
         accept: 'application/vnd.github+json',
-        'user-agent': 'Audify-Feedback',
+        'user-agent': 'Newtty Tunes-Feedback',
         'x-github-api-version': '2022-11-28',
       };
       let issueResponse, commentsResponse;

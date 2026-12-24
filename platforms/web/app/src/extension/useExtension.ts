@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import { detectExtension, type DetectedExtension } from '@audify/shared/bridge';
+// Project: NEWTTY
+import { detectExtension, type DetectedExtension } from '@newtty/shared/bridge';
 import { useQuery } from '@tanstack/react-query';
 import { config } from '@/config';
 import { queryClient } from '@/lib/queryClient';

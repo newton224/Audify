@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 /** The web player's production origin. */
 export const PRODUCTION_ORIGIN = 'https://audify.in';
 
@@ -14,14 +14,14 @@ const DEV_ORIGIN = 'http://localhost:5173';
  * this list, and it becomes externally_connectable (Chromium), the relay's
  * content-script matches (Firefox) and the DNR rules' initiatorDomains.
  *
- * audify.in and its pages.dev address always, and the dev server too except in a store build
- * (AUDIFY_STORE_BUILD=1), so a published extension never answers a page on
- * localhost. AUDIFY_SITE_ORIGINS (comma-separated) replaces the list. The
+ * newtty.in and its pages.dev address always, and the dev server too except in a store build
+ * (NEWTTY_STORE_BUILD=1), so a published extension never answers a page on
+ * localhost. NEWTTY_SITE_ORIGINS (comma-separated) replaces the list. The
  * first origin is the one the popup and homepage_url link to.
  */
 export const SITE_ORIGINS: string[] = (
-  process.env.AUDIFY_SITE_ORIGINS ??
-  [PRODUCTION_ORIGIN, PAGES_ORIGIN, ...(process.env.AUDIFY_STORE_BUILD === '1' ? [] : [DEV_ORIGIN])].join(',')
+  process.env.NEWTTY_SITE_ORIGINS ??
+  [PRODUCTION_ORIGIN, PAGES_ORIGIN, ...(process.env.NEWTTY_STORE_BUILD === '1' ? [] : [DEV_ORIGIN])].join(',')
 )
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))

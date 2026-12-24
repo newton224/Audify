@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 Baseline: a88ee53c (2026-11-05)
 -->
 # Plan 15 — Typed playable-media playback boundary
@@ -22,15 +22,15 @@ The descriptor is a projection of durable domain data, not the canonical podcast
 
 ## Why this boundary is required
 
-`Song` in `shared/src/commonMain/kotlin/com/music/audify/data/model/Models.kt` represents a YouTube Music/music catalogue track. Its `videoId`, `toMediaItem()` URI construction, matching metadata, download lookup, source quality, artist/album actions, and scrobbling semantics are music-specific.
+`Song` in `shared/src/commonMain/kotlin/com/newtty/tunes/data/model/Models.kt` represents a YouTube Music/music catalogue track. Its `videoId`, `toMediaItem()` URI construction, matching metadata, download lookup, source quality, artist/album actions, and scrobbling semantics are music-specific.
 
-`PlayerConnection.kt` currently defines `MediaItem.toSong()` as an unconditional conversion. It reconstructs a `Song` from `mediaId` and extras. `Song.toMediaItem()` creates `audify://watch?v=...` or a music source URI and sets `MEDIA_TYPE_MUSIC`.
+`PlayerConnection.kt` currently defines `MediaItem.toSong()` as an unconditional conversion. It reconstructs a `Song` from `mediaId` and extras. `Song.toMediaItem()` creates `newtty://watch?v=...` or a music source URI and sets `MEDIA_TYPE_MUSIC`.
 
 `PlayerState` exposes `song: Song?` and `queue: List<Song>`. The service converts current items and entire queues to `Song` in transition handling, queue snapshots, bounded-context persistence, autoplay, lyrics, scrobbling, audio cache bookkeeping, queue commands, and source recovery. These conversions are the type-erasure fault line.
 
 ## Proposed domain and adapter types
 
-Create `core/app/src/main/java/com/music/audify/playback/model/PlayableMedia.kt` (or the nearest existing playback-model package after checking current package conventions):
+Create `core/app/src/main/java/com/newtty/tunes/playback/model/PlayableMedia.kt` (or the nearest existing playback-model package after checking current package conventions):
 
 ```kotlin
 sealed interface PlayableMedia {
@@ -83,9 +83,9 @@ MediaItem metadata contract:
 | Field | Music | Podcast |
 |---|---|---|
 | `mediaId` | Existing music ID | Namespaced stable episode ID |
-| `localConfiguration.uri` | Existing Audify music URI | Validated HTTPS enclosure URI |
-| `mediaMetadata.mediaType` | `MEDIA_TYPE_MUSIC` | `MEDIA_TYPE_AUDIO_BOOK_CHAPTER` only if platform semantics and surfaces prove appropriate; otherwise `MEDIA_TYPE_PODCAST_EPISODE` if available in pinned Media3, else `MEDIA_TYPE_UNKNOWN` plus explicit Audify type extra |
-| extras | Existing music keys unchanged | `audify.mediaKind=podcast`, feed ID, episode ID, enclosure MIME, queue occurrence ID, queue tier |
+| `localConfiguration.uri` | Existing Newtty Tunes music URI | Validated HTTPS enclosure URI |
+| `mediaMetadata.mediaType` | `MEDIA_TYPE_MUSIC` | `MEDIA_TYPE_AUDIO_BOOK_CHAPTER` only if platform semantics and surfaces prove appropriate; otherwise `MEDIA_TYPE_PODCAST_EPISODE` if available in pinned Media3, else `MEDIA_TYPE_UNKNOWN` plus explicit Newtty Tunes type extra |
+| extras | Existing music keys unchanged | `newtty.mediaKind=podcast`, feed ID, episode ID, enclosure MIME, queue occurrence ID, queue tier |
 | title/artist/artwork | Existing song values | Episode title / show title / show artwork |
 | album title | Existing album | Show title only if surfaces display it consistently; otherwise omit |
 
@@ -95,7 +95,7 @@ Before implementation, verify the exact media-type constants available in the pi
 
 ### Data source and URL handling
 
-- Podcast MediaItems carry the enclosure URI directly. They must not use `audify://watch`, `audify://source`, `StreamResolver`, `SourceResolver`, `TrackMatcher`, or the YouTube `v=` query path.
+- Podcast MediaItems carry the enclosure URI directly. They must not use `newtty://watch`, `newtty://source`, `StreamResolver`, `SourceResolver`, `TrackMatcher`, or the YouTube `v=` query path.
 - Route by explicit `mediaKind` before any music URI parsing. A podcast request must never fall through to the existing `v` resolver path.
 - Use Media3's normal HTTP data source with explicit request policy. Redirects must be revalidated by the podcast network policy; if the current DataSource cannot enforce that policy on every redirect, add a podcast-specific bounded DataSource or resolve a safe final URI before playback. Do not rely on feed-time validation alone.
 - Preserve existing music cache and source behavior byte-for-byte for music items. Do not route podcast enclosures through `AudioCache`'s YouTube-keyed cache.
@@ -183,7 +183,7 @@ The implementation must use repository-wide searches before each batch. This inv
 |---|---|---|
 | `PlayerConnection.kt` (`MediaItem.toSong`, `Song.toMediaItem`, `PlayerState`) | Every item is a Song | Add typed conversion and state; keep music compatibility adapters |
 | `PlaybackService.kt` transition listener / `onTrackBecameCurrent` | Every transition starts a Song lifecycle | Split common transition from Music and Podcast branches |
-| `PlaybackService.kt` URI resolver (`audify://watch`, `source`, `v=`) | Playback URI is music | Add explicit podcast direct-URI route before music parsing; revalidate redirects |
+| `PlaybackService.kt` URI resolver (`newtty://watch`, `source`, `v=`) | Playback URI is music | Add explicit podcast direct-URI route before music parsing; revalidate redirects |
 | `PlaybackService.kt` queue snapshots (`saveQueueSnapshot*`) | Every physical item converts to Song | Versioned union snapshot; preserve old music JSON |
 | `BoundedContextPersistence.kt` | Canonical context and entries are Songs | Keep music-only; reject podcasts from this store |
 | `LastPlayed.kt` | StoredTrack is always music | Add versioned typed stored entry and legacy decode |

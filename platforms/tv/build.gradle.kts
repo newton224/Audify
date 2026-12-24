@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import java.util.Properties
 
 plugins {
@@ -74,20 +74,20 @@ android {
         // Android Lint's ExperimentalDetector crashes on the current Kotlin FIR model.
         disable += setOf("UnsafeOptInUsageError", "UnsafeOptInUsageWarning")
     }
-    namespace = "com.music.audify"
+    namespace = "com.newtty.tunes"
     // InnerTubeX's AAR requires compiling against 37; targetSdk (runtime behaviour) stays 36.
     compileSdk = 37
 
     defaultConfig {
         // Its own id, so the TV app is a separate install from the phone app
         // rather than an upgrade over it (or under it).
-        applicationId = "com.music.audify.tv"
+        applicationId = "com.newtty.tunes.tv"
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
         targetSdk = 36
-        versionCode = rootProject.extra["audifyVersionCode"] as Int
-        versionName = rootProject.extra["audifyVersionName"] as String
+        versionCode = rootProject.extra["newttyVersionCode"] as Int
+        versionName = rootProject.extra["newttyVersionName"] as String
 testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Last.fm credentials are supplied locally and never committed.
@@ -99,10 +99,10 @@ testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
             "\"${listenTogetherServer.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
         )
         // The TV APKs share a GitHub release with the phone ones and are told
-        // apart by name (AudifyTV-v1.8.apk, AudifyTV-v1.8_x86_64.apk), so
+        // apart by name (NewttyTunesTV-v1.8.apk, NewttyTunesTV-v1.8_x86_64.apk), so
         // the updater installs the TV app here, never the phone app. See
         // AppUpdateChecker.apkAssetUrl.
-        buildConfigField("String", "UPDATE_APK_PREFIX", "\"AudifyTV-\"")
+        buildConfigField("String", "UPDATE_APK_PREFIX", "\"NewttyTunesTV-\"")
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments += mapOf("room.schemaLocation" to "${rootProject.projectDir}/core/app/schemas")
@@ -157,13 +157,13 @@ testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.dev.audify.tv"
-            resValue("string", "app_name", "Audify TV")
+            applicationId = "com.dev.newtty.tv"
+            resValue("string", "app_name", "Newtty Tunes TV")
             signingConfig = signingConfigs.getByName("debug")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "Audify TV")
+            resValue("string", "app_name", "Newtty Tunes TV")
         }
     }
 
@@ -387,7 +387,7 @@ dependencies {
     // a camera scanner and an Activity with it, and nothing here reads a code —
     // a party is joined by tapping somebody else's link or typing six
     // characters. This produces the bit matrix; the drawing is ours, in
-    // [com.music.audify.ui.components.QrCode], so the result is styled like
+    // [com.newtty.tunes.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
     implementation("com.google.zxing:core:3.5.4")
 
@@ -459,8 +459,8 @@ dependencies {
     // ---- Casting: Google Cast sender + the route discovery it sits on ----
     // The framework and the router only. media3-cast is left out on purpose:
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
-    // ours are `audify://` addresses that only the service's resolver can
-    // turn into a real stream — see [com.music.audify.playback.cast.CastPlayback].
+    // ours are `newtty://` addresses that only the service's resolver can
+    // turn into a real stream — see [com.newtty.tunes.playback.cast.CastPlayback].
     implementation("com.google.android.gms:play-services-cast-framework:23.0.0")
     implementation("androidx.mediarouter:mediarouter:1.9.0")
 
@@ -499,10 +499,10 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
             .drop(1)
             .mapNotNull { line -> line.split('\t').takeIf { it.size == 2 && it[1] == "device" }?.get(0) }
         serials.forEach { serial ->
-            logger.lifecycle("verifyDevInstall: compiling com.dev.audify on $serial")
+            logger.lifecycle("verifyDevInstall: compiling com.dev.newtty on $serial")
             ProcessBuilder(
                 adbPath, "-s", serial, "shell", "cmd", "package", "compile",
-                "-m", "verify", "-f", "com.dev.audify",
+                "-m", "verify", "-f", "com.dev.newtty",
             ).inheritIO().start().waitFor()
         }
     }

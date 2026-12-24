@@ -1,7 +1,7 @@
 use gpui::prelude::*;
 use gpui::{AnyElement, App, Context, div};
 use i18n::t;
-use state::{Audify, ConnectName};
+use state::{Newtty Tunes, ConnectName};
 use ui::{MenuItem, Picker, Switch};
 
 use super::{Group, SettingsView, Slot};
@@ -12,7 +12,7 @@ impl SettingsView {
     /// The Spotify Connect group, left out while the signed-in provider has no device list.
     /// The name rows only stand while the device is on.
     pub(super) fn connect_groups(&self, cx: &App) -> Vec<Group> {
-        if !Audify::global(cx).devices.read(cx).supported() {
+        if !Newtty Tunes::global(cx).devices.read(cx).supported() {
             return Vec::new();
         }
 

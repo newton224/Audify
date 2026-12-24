@@ -1,6 +1,6 @@
-# Audify Desktop
+# Newtty Tunes Desktop
 
-Audify Desktop is a native Rust music client built with GPUI. It incorporates an existing open-source application foundation and is maintained here under the Audify product identity.
+Newtty Tunes Desktop is a native Rust music client built with GPUI. It incorporates an existing open-source application foundation and is maintained here under the Newtty Tunes product identity.
 
 ## Download
 
@@ -18,21 +18,21 @@ Use a Windows MSVC Rust toolchain, the Visual Studio C++ build tools, a Windows 
 cargo fmt --all -- --check
 cargo check --locked --workspace
 cargo test --locked --workspace
-cargo build --release --locked --package audify
+cargo build --release --locked --package newtty
 ./scripts/windows/build-installer.ps1 -Version 1.9.1
 
 # 32-bit x86 Windows
 rustup target add i686-pc-windows-msvc
-cargo build --release --locked --package audify --target i686-pc-windows-msvc
-./scripts/windows/build-installer.ps1 -Version 1.9.1 -Architecture x86 -Executable target/i686-pc-windows-msvc/release/audify.exe
+cargo build --release --locked --package newtty --target i686-pc-windows-msvc
+./scripts/windows/build-installer.ps1 -Version 1.9.1 -Architecture x86 -Executable target/i686-pc-windows-msvc/release/newtty.exe
 ```
 
-The x64 executable is written to `target/release/audify.exe`; the installer is written to `dist/Audify-Setup.exe`. The x86 build writes to `target/i686-pc-windows-msvc/release/audify.exe` and `dist/Audify-Setup-x86.exe`. ARM64 uses `target/aarch64-pc-windows-msvc/release/audify.exe` and `dist/Audify-Setup-arm64.exe`. The 32-bit x86 build cannot use Google's Widevine CDM because Google does not publish a 32-bit Windows module.
+The x64 executable is written to `target/release/newtty.exe`; the installer is written to `dist/NewttyTunes-Setup.exe`. The x86 build writes to `target/i686-pc-windows-msvc/release/newtty.exe` and `dist/NewttyTunes-Setup-x86.exe`. ARM64 uses `target/aarch64-pc-windows-msvc/release/newtty.exe` and `dist/NewttyTunes-Setup-arm64.exe`. The 32-bit x86 build cannot use Google's Widevine CDM because Google does not publish a 32-bit Windows module.
 
 ## Build
 
 Install the Rust toolchain specified in `rust-toolchain.toml`, then run:
 
 ```powershell
-cargo build --release -p audify
+cargo build --release -p newtty
 ```

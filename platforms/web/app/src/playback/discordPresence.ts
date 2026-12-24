@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { useEffect } from 'react';
-import type { DiscordNowPlaying } from '@audify/shared/bridge';
+import type { DiscordNowPlaying } from '@newtty/shared/bridge';
 import { getBridge } from '@/extension/bridge';
 import { useDiscord, useDiscordOptions } from '@/extension/useDiscord';
 import { sizedArtwork } from '@/lib/artwork';

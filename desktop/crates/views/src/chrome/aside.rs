@@ -16,7 +16,7 @@ use i18n::t;
 use music::{Contributor, Shape, Track, Voice};
 use router::{Destination, LibraryTab, Link as _};
 use state::{
-    AppSettings, Audify, Lyrics, LyricsState, Network, Playback, PlaybackState, Queue,
+    AppSettings, Newtty Tunes, Lyrics, LyricsState, Network, Playback, PlaybackState, Queue,
     QueuePosition, QueueSections as Sections, QueueSlot as Slot, QueueView, RomanizationScripts,
     Shelf, SideTab, Whence,
 };
@@ -285,9 +285,9 @@ impl Aside {
         let scrollbar =
             cx.new(|_| Scrollbar::new(scroll.0.borrow().base_handle.clone()).watching(me));
         let playlist_scrollbar = cx.new(|_| Scrollbar::inset().watching(me));
-        let lyrics = Audify::global(cx).lyrics.clone();
+        let lyrics = Newtty Tunes::global(cx).lyrics.clone();
         cx.observe(&lyrics, |_, _, cx| cx.notify()).detach();
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
         cx.observe(&settings, |_, _, cx| cx.notify()).detach();
         let verse_bar = cx.new(|_| {
             Scrollbar::new(ScrollHandle::new())
@@ -661,7 +661,7 @@ impl Aside {
         } = look;
         let theme = *cx.theme();
         let queue_index = position.upcoming().filter(|_| !remote);
-        let uid = Audify::global(cx)
+        let uid = Newtty Tunes::global(cx)
             .queue
             .read(cx)
             .uid(position)
@@ -858,7 +858,7 @@ impl Aside {
                         .gap_1()
                         // Only where a station exists to keep the queue going.
                         .when(
-                            Audify::global(cx).session.read(cx).capabilities().radio,
+                            Newtty Tunes::global(cx).session.read(cx).capabilities().radio,
                             |this| {
                                 this.child(
                                     Button::new("toggle-radio")
@@ -1860,7 +1860,7 @@ impl Aside {
             Whence::Local => Destination::Local(LibraryTab::Songs),
         };
         let name = match origin.whence {
-            Whence::Saved => match Audify::global(cx).library.read(cx).shape(Shelf::Streaming) {
+            Whence::Saved => match Newtty Tunes::global(cx).library.read(cx).shape(Shelf::Streaming) {
                 Shape::Saved => t!("library-liked-songs"),
                 Shape::Catalog(_) => t!("nav-songs"),
             },

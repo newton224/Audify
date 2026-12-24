@@ -1,9 +1,9 @@
-# Contributing to Audify
+# Contributing to Newtty Tunes
 
-This repository is an independently maintained Audify derivative of Sonora. The upstream
+This repository is an independently maintained Newtty Tunes derivative of Sonora. The upstream
 [vision](https://sonorahq.org/docs/vision) and [roadmap](https://sonorahq.org/docs/roadmap)
-describe the original project's direction; they are useful context, not Audify release promises.
-For Audify-specific changes, use this repository's issue tracker.
+describe the original project's direction; they are useful context, not Newtty Tunes release promises.
+For Newtty Tunes-specific changes, use this repository's issue tracker.
 We hate closing pull requests for changes that don't align with the vision as much as
 you do.
 
@@ -13,7 +13,7 @@ Use Nix where available. The dev shell has everything:
 
 ```sh
 nix develop          # or: direnv allow
-cargo run --locked --package audify
+cargo run --locked --package newtty
 ```
 
 Without Nix you need [rustup](https://rustup.rs), which picks up `rust-toolchain.toml`, plus a
@@ -39,7 +39,7 @@ the table in the README.
 
 ## Accessibility
 
-Audify must stay usable with screen readers. Every interactive element needs a stable id, an
+Newtty Tunes must stay usable with screen readers. Every interactive element needs a stable id, an
 AccessKit role, and an accessible name resolved from Fluent in `render`; icon-only buttons take
 their name from their tooltip, and list rows expose position and size of set. Run
 `cargo test -p ui --test a11y_tree` and extend it when you add a primitive: it runs in CI on
@@ -55,4 +55,4 @@ without comment.
 
 ## License
 
-Audify is GPL-3.0-or-later, and your contributions are licensed under the same terms.
+Newtty Tunes is GPL-3.0-or-later, and your contributions are licensed under the same terms.

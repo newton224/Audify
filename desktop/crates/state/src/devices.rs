@@ -476,7 +476,7 @@ impl Devices {
         let settings = self.settings.read(cx);
         let wanted = settings.spotify_connect();
         let naming = match settings.spotify_connect_name() {
-            ConnectName::Audify => Naming::App,
+            ConnectName::Newtty Tunes => Naming::App,
             ConnectName::Both => Naming::AppOnComputer,
             ConnectName::Computer => Naming::Computer,
             ConnectName::Custom => {

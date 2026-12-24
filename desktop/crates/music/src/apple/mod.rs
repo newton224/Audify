@@ -1,7 +1,7 @@
-//! Apple Music: a proof of concept that a subscription track can reach Audify's own output.
+//! Apple Music: a proof of concept that a subscription track can reach Newtty Tunes's own output.
 //!
 //! The account arrives as one cookie, `media-user-token`, from the app's own sign-in window, or
-//! from `AUDIFY_APPLE_MEDIA_USER_TOKEN` for a headless run. Playback resolves the track through
+//! from `NEWTTY_APPLE_MEDIA_USER_TOKEN` for a headless run. Playback resolves the track through
 //! the web player's own endpoints, asks the Widevine CDM the machine has for a license, and
 //! decrypts each CENC sample as the decoder reaches it. What comes out
 //! is an ordinary clear fMP4, so from `rodio` onwards this is the same path as every other
@@ -34,7 +34,7 @@ use crate::{
 pub use client::AppleClient;
 pub use progressive::Media;
 
-/// The account token a run without a window uses: whatever `AUDIFY_APPLE_MEDIA_USER_TOKEN`
+/// The account token a run without a window uses: whatever `NEWTTY_APPLE_MEDIA_USER_TOKEN`
 /// names, or the one the sign-in window stored.
 pub fn account() -> Option<String> {
     auth::load()

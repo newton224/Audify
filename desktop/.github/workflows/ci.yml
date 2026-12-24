@@ -25,7 +25,7 @@ jobs:
     name: fmt, clippy and tests
     if: >-
       !startsWith(github.head_ref, 'release/') &&
-      !contains(github.event.head_commit.message, 'from audifyhq/release/')
+      !contains(github.event.head_commit.message, 'from newttyhq/release/')
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
@@ -114,7 +114,7 @@ jobs:
     name: ${{ matrix.target }}
     if: >-
       github.event_name != 'pull_request' &&
-      !contains(github.event.head_commit.message, 'from audifyhq/release/')
+      !contains(github.event.head_commit.message, 'from newttyhq/release/')
     runs-on: ${{ matrix.os }}
     env:
       SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -133,15 +133,15 @@ jobs:
           - target: i686-pc-windows-msvc
             os: windows-latest
             arch: x86
-            setup: Audify-Setup-x86
+            setup: Newtty Tunes-Setup-x86
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             arch: x64compatible
-            setup: Audify-Setup
+            setup: Newtty Tunes-Setup
           - target: aarch64-pc-windows-msvc
             os: windows-11-arm
             arch: arm64
-            setup: Audify-Setup-arm64
+            setup: Newtty Tunes-Setup-arm64
     steps:
       - uses: actions/checkout@v5
 
@@ -168,7 +168,7 @@ jobs:
           cache-on-failure: true
 
       - name: build
-        run: cargo build --release --locked --package audify --target ${{ matrix.target }}
+        run: cargo build --release --locked --package newtty --target ${{ matrix.target }}
 
       - name: sccache stats
         if: always()
@@ -182,7 +182,7 @@ jobs:
         continue-on-error: true
         uses: ./.github/actions/sign
         with:
-          file: target/${{ matrix.target }}/release/audify.exe
+          file: target/${{ matrix.target }}/release/newtty.exe
           artifact: unsigned-exe-${{ matrix.target }}
           policy: test-signing
           api-token: ${{ env.SIGNPATH_API_TOKEN }}
@@ -195,8 +195,8 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           case "$RUNNER_OS" in
-            Windows) cp "target/$TARGET/release/audify.exe" "dist/audify-${GITHUB_SHA:0:7}-$TARGET.exe" ;;
-            *)       cp "target/$TARGET/release/audify" "dist/audify-${GITHUB_SHA:0:7}-$TARGET" ;;
+            Windows) cp "target/$TARGET/release/newtty.exe" "dist/newtty-${GITHUB_SHA:0:7}-$TARGET.exe" ;;
+            *)       cp "target/$TARGET/release/newtty" "dist/newtty-${GITHUB_SHA:0:7}-$TARGET" ;;
           esac
 
       - name: install Inno Setup
@@ -209,13 +209,13 @@ jobs:
         shell: pwsh
         env:
           TARGET: ${{ matrix.target }}
-          AUDIFY_ARCH: ${{ matrix.arch }}
-          AUDIFY_SETUP: ${{ matrix.setup }}
+          NEWTTY_ARCH: ${{ matrix.arch }}
+          NEWTTY_SETUP: ${{ matrix.setup }}
         run: |
-          $env:AUDIFY_VERSION = "0.0.0"
-          $env:AUDIFY_EXE = (Resolve-Path "target/$env:TARGET/release/audify.exe").Path
-          $env:AUDIFY_DIST = (Resolve-Path "dist").Path
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "scripts/windows/audify.iss"
+          $env:NEWTTY_VERSION = "0.0.0"
+          $env:NEWTTY_EXE = (Resolve-Path "target/$env:TARGET/release/newtty.exe").Path
+          $env:NEWTTY_DIST = (Resolve-Path "dist").Path
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "scripts/windows/newtty.iss"
 
       - name: sign the installer
         if: runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && env.SIGNPATH_API_TOKEN != ''

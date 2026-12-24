@@ -1,9 +1,9 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 <!--
-  Status-bar / notification variant of the Audify mark (docs/brand/LogoTransparent.svg).
+  Status-bar / notification variant of the Newtty Tunes mark (docs/brand/LogoTransparent.svg).
 
   Notification small icons are drawn as a silhouette: the system throws away
   every colour and keeps only the alpha channel, so the fill has to be opaque

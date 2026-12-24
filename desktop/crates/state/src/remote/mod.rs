@@ -8,7 +8,7 @@ use gpui::{App, AppContext as _, Context, Entity, Global, Task};
 use music::Track;
 use tokio::sync::mpsc;
 
-use crate::{Audify, Cover, Io, Playback, PlaybackState, Queue, Repeat, join};
+use crate::{Newtty Tunes, Cover, Io, Playback, PlaybackState, Queue, Repeat, join};
 
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 mod mpris;
@@ -20,8 +20,8 @@ use self::souvlaki::Controls;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 use mpris::Controls;
 
-const BUS_NAME: &str = "audify";
-const DISPLAY_NAME: &str = "Audify";
+const BUS_NAME: &str = "newtty";
+const DISPLAY_NAME: &str = "Newtty Tunes";
 /// How far the position may stray from where steady playback would have put it before the
 /// widget is told the track was seeked.
 const SEEK_SLACK: Duration = Duration::from_secs(2);
@@ -69,10 +69,10 @@ pub fn attach(hwnd: Option<*mut c_void>, cx: &mut App) {
         }
     };
 
-    let audify = Audify::global(cx);
-    let playback = audify.playback.clone();
-    let queue = audify.queue.clone();
-    let cover = audify.cover.clone();
+    let newtty = Newtty Tunes::global(cx);
+    let playback = newtty.playback.clone();
+    let queue = newtty.queue.clone();
+    let cover = newtty.cover.clone();
     let io = Io::global(cx);
     let remote = cx.new(|cx| Remote::new(controls, receiver, playback, queue, cover, io, cx));
     remote.update(cx, |remote, cx| remote.publish(cx));
@@ -304,7 +304,7 @@ fn is_remote(cover: &str) -> bool {
 async fn artwork(url: &str) -> Result<PathBuf> {
     let dir = dirs::cache_dir()
         .unwrap_or_else(std::env::temp_dir)
-        .join("audify")
+        .join("newtty")
         .join(ARTWORK);
     let mut hasher = DefaultHasher::new();
     url.hash(&mut hasher);

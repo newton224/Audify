@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // From AutoMix (https://github.com/heydavidf/automix), Copyright (C) 2026 David Finnegan.
 // AGPL-3.0-only: see ./LICENSE and ./NOTICE.md in playback/automix.
 
@@ -29,7 +29,7 @@ export function gridOf(a: TrackAnalysis): Grid | null {
 }
 
 /**
- * Audify: the analysis as the outgoing side of a blend sees it, its grid
+ * Newtty Tunes: the analysis as the outgoing side of a blend sees it, its grid
  * fields swapped for the tail grid (see TrackAnalysis). The scheduler and the
  * mix loop read the outgoing track through this, so they stay AutoMix's.
  */

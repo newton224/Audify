@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -27,6 +27,8 @@ Project: AUDIFY
     <!-- Touch feedback. The system's own haptics switch is honoured on top of
          this, so granting it doesn't override a user who turned buzzing off. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Lets the Newtty Tunes lock screen appear over the system one. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <!--
       Asked for only when the output picker is first opened, and only on API 31+
@@ -45,13 +47,6 @@ Project: AUDIFY
         android:name="android.permission.BLUETOOTH"
         android:maxSdkVersion="30" />
 
-    <!--
-      In-app updates: handing a downloaded APK to the system installer. The
-      per-app "install unknown apps" switch is still the user's to flip; this
-      only lets the request reach the installer.
-    -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-
     <!-- Reading local audio files across the device -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission
@@ -68,7 +63,7 @@ Project: AUDIFY
         android:maxSdkVersion="28" />
 
     <application
-        android:name=".AudifyApplication"
+        android:name=".NewttyTunesApplication"
         android:allowBackup="false"
         android:appCategory="audio"
         android:hardwareAccelerated="true"
@@ -80,14 +75,14 @@ Project: AUDIFY
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_app_fallback"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Audify"
+        android:theme="@style/Theme.NewttyTunes"
         tools:targetApi="34">
 
         <activity
-            android:name="com.music.audify.data.sources.MonochromeCheckActivity"
+            android:name="com.newtty.tunes.data.sources.MonochromeCheckActivity"
             android:exported="false"
             android:label="Monochrome verification"
-            android:theme="@style/Theme.Audify" />
+            android:theme="@style/Theme.NewttyTunes" />
 
         <!--
           One UI 7+ only routes an app's ongoing notification to Live
@@ -138,7 +133,7 @@ Project: AUDIFY
             android:resizeableActivity="true"
             android:supportsPictureInPicture="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
-            android:theme="@style/Theme.Audify">
+            android:theme="@style/Theme.NewttyTunes">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <!--
@@ -146,7 +141,7 @@ Project: AUDIFY
                   the assistant, Android Auto's media list and the OEM pickers
                   that put up "Complete action using" all ask for
                   MAIN/APP_MUSIC by name and list whoever answers — a launcher
-                  entry alone is not enough, which is why Audify was missing
+                  entry alone is not enough, which is why Newtty Tunes was missing
                   from that dialog while every other player on the device was in
                   it.
                 -->
@@ -180,10 +175,10 @@ Project: AUDIFY
               tapped anywhere on the device.
 
               Not autoVerify. Verification is a claim to *own* these domains,
-              which Audify doesn't — and on Android 12+ an app that has
+              which Newtty Tunes doesn't — and on Android 12+ an app that has
               verified them (the YouTube Music app itself) takes the link
               without a dialog either way. Declaring the filter is what puts
-              Audify in the "Open with" list once the user turns YT Music's
+              Newtty Tunes in the "Open with" list once the user turns YT Music's
               "Open supported links" off; the SEND filter below is the path
               that always works, because sharing asks rather than routing.
 
@@ -225,8 +220,8 @@ Project: AUDIFY
 
             <!--
               Cross-service music links. These are not verified app links:
-              Audify does not own these domains. They make Audify available in
-              Android's Open with chooser; the share-to-Audify path remains the
+              Newtty Tunes does not own these domains. They make Newtty Tunes available in
+              Android's Open with chooser; the share-to-Newtty Tunes path remains the
               reliable option when another music app owns its verified domain.
               MusicLink routes these URLs through SongLinkResolver.
             -->
@@ -274,7 +269,7 @@ Project: AUDIFY
             </intent-filter>
 
             <!-- Public Listen Together invites. autoVerify makes a tap open
-                 Audify directly once the domain publishes its assetlinks
+                 Newtty Tunes directly once the domain publishes its assetlinks
                  association for the production signing certificate. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
@@ -282,7 +277,7 @@ Project: AUDIFY
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="audify.kushagrasingh.in"
+                    android:host="newtty.kushagrasingh.in"
                     android:pathPattern="/invite/......" />
             </intent-filter>
 
@@ -292,16 +287,28 @@ Project: AUDIFY
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="audify"
+                    android:scheme="newtty"
                     android:host="party" />
             </intent-filter>
 
             <!--
-              Share → Audify, from YT Music's own share sheet or from
+              Share → Newtty Tunes, from YT Music's own share sheet or from
               anywhere a link can be sent. The text is whatever the sending app
               wrote around the URL, so the URL is picked out of it rather than
               parsed whole.
             -->
+            <!-- Open audio files from file managers, downloads and chats. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/ogg" />
+                <data android:mimeType="application/x-flac" />
+            </intent-filter>
+
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -314,8 +321,8 @@ Project: AUDIFY
             android:name="${applicationId}.LauncherDefault"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_audify_retro"
-            android:roundIcon="@mipmap/ic_launcher_audify_retro"
+            android:icon="@mipmap/ic_launcher_newtty_retro"
+            android:roundIcon="@mipmap/ic_launcher_newtty_retro"
             android:label="@string/app_name"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -431,6 +438,15 @@ Project: AUDIFY
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
 
+        <activity
+            android:name=".ui.lockscreen.LockScreenActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:showWhenLocked="true"
+            android:theme="@style/Theme.NewttyTunes" />
+
         <service
             android:name=".playback.PlaybackService"
             android:exported="true"
@@ -444,7 +460,7 @@ Project: AUDIFY
         </service>
 
         <!--
-          Commands from the Audify watch app (wearos/). Exported because Play
+          Commands from the Newtty Tunes watch app (wearos/). Exported because Play
           services binds it; only messages from the same package and signing key
           on a paired watch are ever delivered, and only under this path.
         -->
@@ -455,7 +471,7 @@ Project: AUDIFY
                 <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
                 <data
                     android:host="*"
-                    android:pathPrefix="/audify/command"
+                    android:pathPrefix="/newtty/command"
                     android:scheme="wear" />
             </intent-filter>
             <!-- The watch's player reading a track through the phone. -->
@@ -463,7 +479,7 @@ Project: AUDIFY
                 <action android:name="com.google.android.gms.wearable.CHANNEL_EVENT" />
                 <data
                     android:host="*"
-                    android:pathPrefix="/audify/stream"
+                    android:pathPrefix="/newtty/stream"
                     android:scheme="wear" />
             </intent-filter>
         </service>
@@ -548,9 +564,9 @@ Project: AUDIFY
           Media3 session as the app and widgets, and never owns a player.
         -->
         <service
-            android:name=".widget.AudifyQuickSettingsTileService"
+            android:name=".widget.NewttyTunesQuickSettingsTileService"
             android:exported="true"
-            android:icon="@drawable/ic_quick_settings_audify"
+            android:icon="@drawable/ic_quick_settings_newtty"
             android:label="@string/quick_settings_tile_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -586,7 +602,7 @@ Project: AUDIFY
         <!-- Where the Cast framework asks how this app wants to cast. -->
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.music.audify.playback.cast.CastOptionsProvider" />
+            android:value="com.newtty.tunes.playback.cast.CastOptionsProvider" />
     </application>
 
 </manifest>

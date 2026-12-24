@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Plan 05 — Selected feature 13: Advanced search filters
 
@@ -16,7 +16,7 @@ Filters reduce repeated query refinement for large libraries and mixed local/str
 
 ## What exists today
 
-- Search UI is in `sharedUi/src/jvmSharedMain/kotlin/com/music/audify/ui/screens/SearchScreen.kt` and is integrated from `MainActivity.kt`.
+- Search UI is in `sharedUi/src/jvmSharedMain/kotlin/com/newtty/tunes/ui/screens/SearchScreen.kt` and is integrated from `MainActivity.kt`.
 - Search history exists in `app/.../data/settings/SearchHistory.kt`.
 - Local and download source types are distinct; inspect search repository and model contracts before adding filters.
 

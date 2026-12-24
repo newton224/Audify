@@ -1,8 +1,8 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
-# Audify Web
+# Newtty Tunes Web
 
 The web player and its companion browser extension. The plan, and the decisions behind it, are in [`docs/web-app-build-prompt.md`](../docs/web-app-build-prompt.md).
 
@@ -50,7 +50,7 @@ corepack pnpm --dir platforms/web/extension package
 
 This builds both targets and writes three files to `app/public/downloads/` (git-ignored):
 
-- `audify-extension-chrome.zip` and `audify-extension-firefox.zip`. Each holds a single folder (`audify-extension-<browser>/`), so extracting it in place leaves one folder to load unpacked.
+- `newtty-extension-chrome.zip` and `newtty-extension-firefox.zip`. Each holds a single folder (`newtty-extension-<browser>/`), so extracting it in place leaves one folder to load unpacked.
 - `extension.json`, with the version. The site compares it with the installed extension's version and shows **Update** in the sidebar and an update row on the Extension page when the zip is newer. Bump `version` in `extension/package.json` to publish an update.
 
 `VITE_EXTENSION_CHROME_URL`, `VITE_EXTENSION_FIREFOX_URL` and `VITE_EXTENSION_MANIFEST_URL` override those links, for example to point at store listings.
@@ -63,8 +63,8 @@ Then open `http://localhost:5173/extension`. It shows "Installed", with the vers
 
 | Variable | Where | Default |
 |---|---|---|
-| `AUDIFY_SITE_ORIGINS` | extension build | `https://audify.in,https://audify-8bw.pages.dev,http://localhost:5173` (store builds leave out localhost). Comma-separated origins the extension serves; replaces the default |
-| `AUDIFY_STORE_BUILD=1` | extension build | Leaves out the dev `key` for a Chrome Web Store upload |
+| `NEWTTY_SITE_ORIGINS` | extension build | `https://audify.in,https://audify-8bw.pages.dev,http://localhost:5173` (store builds leave out localhost). Comma-separated origins the extension serves; replaces the default |
+| `NEWTTY_STORE_BUILD=1` | extension build | Leaves out the dev `key` for a Chrome Web Store upload |
 | `VITE_EXTENSION_ID_CHROMIUM` | app (`app/.env.local`) | The pinned dev id. Set it for a store-built extension |
 | `VITE_ANDROID_APP_URL` | app | The GitHub releases page |
 | `VITE_PARTY_SERVER_URL` | app (`app/.env.local`, Pages env) | `https://audify-listen-together.sachit1751.workers.dev`. The Listen Together Worker; `vite build` fails without it |

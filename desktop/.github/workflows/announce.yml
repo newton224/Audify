@@ -42,9 +42,9 @@ jobs:
             --arg repo "$REPO" \
             --arg notes "$notes" \
             '{
-              username: "Audify Releases",
+              username: "Newtty Tunes Releases",
               embeds: [{
-                title: ("Audify " + $tag),
+                title: ("Newtty Tunes " + $tag),
                 url: ("https://github.com/" + $repo + "/releases/tag/" + $tag),
                 description: (
                   if ($notes | length) > 4000 then

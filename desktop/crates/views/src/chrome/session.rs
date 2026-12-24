@@ -1,4 +1,4 @@
-//! Audify Session as the app shows it: the dialog that takes a friend's code, the code of the
+//! Newtty Tunes Session as the app shows it: the dialog that takes a friend's code, the code of the
 //! session the listener started, and the people in it as faces. All of it is `state::Listening`'s
 //! to answer, and this only draws it.
 
@@ -7,7 +7,7 @@ use gpui::prelude::*;
 use gpui::{App, ClipboardItem, Context, Entity, FocusHandle, Render, SharedString, Window, div};
 use i18n::t;
 use music::connect::JamMember;
-use state::{Audify, Listening, Outcome, Room, SESSION_CODE_LENGTH, Session, Toasts};
+use state::{Newtty Tunes, Listening, Outcome, Room, SESSION_CODE_LENGTH, Session, Toasts};
 use ui::{ActiveTheme as _, Button, Dismiss, FORM_CONTEXT, Modal, OtpInput, OtpSlots, Submit};
 
 /// How many digits a code shows in each group, with a dash between the groups.
@@ -27,7 +27,7 @@ pub(crate) struct SessionJoin {
 
 impl SessionJoin {
     pub fn new(cx: &mut Context<Self>) -> Self {
-        let listening = Audify::global(cx).listening.clone();
+        let listening = Newtty Tunes::global(cx).listening.clone();
         cx.observe(&listening, |_, _, cx| cx.notify()).detach();
         let code = cx.new(|cx| {
             OtpInput::new(SESSION_CODE_LENGTH, "devices-session-code", cx).grouped(GROUP)
@@ -134,8 +134,8 @@ pub(crate) struct SessionCode {
 
 impl SessionCode {
     pub fn new(cx: &mut Context<Self>) -> Self {
-        let listening = Audify::global(cx).listening.clone();
-        let session = Audify::global(cx).session.clone();
+        let listening = Newtty Tunes::global(cx).listening.clone();
+        let session = Newtty Tunes::global(cx).session.clone();
         cx.observe(&listening, |_, _, cx| cx.notify()).detach();
         Self {
             listening,

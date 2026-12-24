@@ -14,7 +14,7 @@ use super::rows::{Announced as _, grid, outward};
 use super::{Group, SettingsView, Slot, TYPEFACES};
 use crate::shared::popups::matches_query;
 
-/// The website's gallery of themes people made, whose install buttons hand a theme to Audify.
+/// The website's gallery of themes people made, whose install buttons hand a theme to Newtty Tunes.
 const COMMUNITY_THEMES: &str = "https://github.com/sachit1751-art/Audify/discussions";
 /// How large a pack's sample glyphs draw on its card.
 const SAMPLE: Pixels = px(14.);

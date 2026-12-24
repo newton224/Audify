@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import type { DetectedExtension } from '@audify/shared/bridge';
+// Project: NEWTTY
+import type { DetectedExtension } from '@newtty/shared/bridge';
 import { create } from 'zustand';
 import type { Track } from '@/data/music/types';
 import { extensionQueryKey } from '@/extension/useExtension';
@@ -108,7 +108,7 @@ interface PlayerState extends Settings {
 
 // ---- Settings, kept across visits ---------------------------------------------------
 
-const SETTINGS_KEY = 'audify:player';
+const SETTINGS_KEY = 'newtty:player';
 const DEFAULT_SETTINGS: Settings = {
   shuffle: false,
   repeat: 'off',
@@ -681,7 +681,7 @@ async function startAt(at: number, { startSec = 0, auto = false, autoplay = true
       index: at,
       nowPlaying: { ...hintOf(entry.track), title: entry.track.title || 'Can’t play this here yet' },
       status: 'error',
-      error: 'YouTube playback needs the Audify extension.',
+      error: 'YouTube playback needs the Newtty Tunes extension.',
     });
     return;
   }

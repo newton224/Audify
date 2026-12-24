@@ -1,7 +1,7 @@
 package com.motion.lyrics
 
-import com.music.audify.data.lyrics.LyricLine
-import com.music.audify.data.lyrics.LyricWord
+import com.newtty.tunes.data.lyrics.LyricLine
+import com.newtty.tunes.data.lyrics.LyricWord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

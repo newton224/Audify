@@ -69,7 +69,7 @@ fn identity(name: String, avatar: Option<String>) -> Identity {
         user_id: format!("desktop:{device_id}"),
         device_id,
         name: if name.trim().is_empty() {
-            "Audify Desktop".to_owned()
+            "Newtty Tunes Desktop".to_owned()
         } else {
             name.chars().take(80).collect()
         },
@@ -81,7 +81,7 @@ fn persistent_device_id() -> String {
     static ID: std::sync::OnceLock<String> = std::sync::OnceLock::new();
     ID.get_or_init(|| {
         let mut path = dirs::config_dir().unwrap_or_else(std::env::temp_dir);
-        path.push("Audify");
+        path.push("Newtty Tunes");
         path.push("listen-together-device-id");
         if let Ok(value) = fs::read_to_string(&path) {
             let value = value.trim();
@@ -248,7 +248,7 @@ async fn run(
     request.headers_mut().insert(AUTHORIZATION, bearer);
     request.headers_mut().insert(
         SEC_WEBSOCKET_PROTOCOL,
-        HeaderValue::from_static("audify.v1"),
+        HeaderValue::from_static("newtty.v1"),
     );
     let socket =
         match tokio::time::timeout(CONNECT, tokio_tungstenite::connect_async(request)).await {
@@ -481,7 +481,7 @@ mod tests {
             id: Some(id.to_owned()),
             name: title.to_owned(),
             playable: true,
-            artists: "AUDIFY".to_owned(),
+            artists: "NEWTTY".to_owned(),
             artist_refs: Vec::new(),
             album: String::new(),
             album_id: None,

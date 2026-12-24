@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Plan 03 — Selected feature 02: Complete playlist importer
 
@@ -8,7 +8,7 @@ Project: AUDIFY
 
 ## Objective
 
-Complete a safe, preview-first import pipeline for M3U/M3U8, Audify JSON, and Spotify CSV/TSV exports. Resolve imported entries to playable Audify tracks, show match confidence and unmatched rows, and create a playlist only after explicit confirmation.
+Complete a safe, preview-first import pipeline for M3U/M3U8, Newtty Tunes JSON, and Spotify CSV/TSV exports. Resolve imported entries to playable Newtty Tunes tracks, show match confidence and unmatched rows, and create a playlist only after explicit confirmation.
 
 ## Why
 
@@ -16,14 +16,14 @@ The existing Spotify CSV/TSV SAF flow is only one format and matching failures n
 
 ## What exists today
 
-- `shared/src/jvmSharedMain/kotlin/com/music/audify/data/spotify/SpotifyPlaylistFileParser.kt` and its JVM tests parse Spotify exports.
-- `shared/src/jvmSharedMain/kotlin/com/music/audify/data/spotify/SpotifyImporter.kt` handles matching/import logic.
-- `core/app/src/main/java/com/music/audify/ui/components/SpotifyImportAlert.kt` and `MainActivity.kt` contain Android import integration.
+- `shared/src/jvmSharedMain/kotlin/com/newtty/tunes/data/spotify/SpotifyPlaylistFileParser.kt` and its JVM tests parse Spotify exports.
+- `shared/src/jvmSharedMain/kotlin/com/newtty/tunes/data/spotify/SpotifyImporter.kt` handles matching/import logic.
+- `core/app/src/main/java/com/newtty/tunes/ui/components/SpotifyImportAlert.kt` and `MainActivity.kt` contain Android import integration.
 - Plan 038 documents partial support. Re-read it and tests before changing parser contracts.
 
 ## Scope
 
-**In scope:** M3U and M3U8 parsing (including relative paths and extended metadata); documented Audify JSON format with explicit version; Spotify CSV/TSV header mapping; robust charset/newline handling; duplicate detection; deterministic matching; confidence/reason display; unmatched and ambiguous review; import preview; explicit create/merge decision; malformed-file diagnostics; SAF URI handling.
+**In scope:** M3U and M3U8 parsing (including relative paths and extended metadata); documented Newtty Tunes JSON format with explicit version; Spotify CSV/TSV header mapping; robust charset/newline handling; duplicate detection; deterministic matching; confidence/reason display; unmatched and ambiguous review; import preview; explicit create/merge decision; malformed-file diagnostics; SAF URI handling.
 
 **Out of scope:** Spotify account scraping, credential collection, bypassing service restrictions, automatic import without preview, arbitrary playlist-folder hierarchy, schema changes.
 
@@ -74,9 +74,9 @@ Retain the current Spotify CSV/TSV path behind the existing entry point; new for
 
 ### Import document contract
 - Normalize every supported file into a platform-neutral document: source format/version, playlist name, ordered entries, source row number, title, artist, album, duration, external ID if present, and local path/URI text as untrusted metadata.
-- Preserve row order and duplicate occurrences. Never treat an external ID as an Audify playback ID unless a documented provider mapping proves equivalence.
+- Preserve row order and duplicate occurrences. Never treat an external ID as an Newtty Tunes playback ID unless a documented provider mapping proves equivalence.
 - Define explicit limits for file bytes, row count, field length, and parser nesting before implementation; reject over-limit input with actionable diagnostics.
-- M3U relative paths resolve only against the selected document's permitted parent context; never turn arbitrary paths into unrestricted file access. Audify JSON requires a documented version and rejects unsupported major versions.
+- M3U relative paths resolve only against the selected document's permitted parent context; never turn arbitrary paths into unrestricted file access. Newtty Tunes JSON requires a documented version and rejects unsupported major versions.
 
 ### Matching and transaction behavior
 - Matching result per row is exactly one of matched, ambiguous, unmatched, duplicate-occurrence, excluded, or invalid; include evidence and confidence tier, not a misleading numeric confidence unless calibrated.

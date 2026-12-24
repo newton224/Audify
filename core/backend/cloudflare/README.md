@@ -1,4 +1,4 @@
-# AUDIFY Listen Together — Cloudflare Durable Objects
+# NEWTTY Listen Together — Cloudflare Durable Objects
 
 This directory contains the Cloudflare replacement for the Go/Render Listen Together service.
 
@@ -19,13 +19,13 @@ Set the exact browser origins in `JAM_ALLOWED_ORIGINS` (the repository's product
 
 ## Production cutover
 
-The account owner confirmed that the connected account is on Workers Free. Production Android, Android TV, CI builds and the web build workflow now use `https://audify-listen-together.sachit1751.workers.dev`. No plan or billing change was made. The connected account exposes only the unrelated `sachit-portfolio` Pages project, not AUDIFY's Pages project; set `VITE_PARTY_SERVER_URL` to this Worker URL in the actual AUDIFY Pages project's production and preview environments before publishing a web release. Until then, an independently deployed Pages app may retain its previous environment value.
+The account owner confirmed that the connected account is on Workers Free. Production Android, Android TV, CI builds and the web build workflow now use `https://audify-listen-together.sachit1751.workers.dev`. No plan or billing change was made. The connected account exposes only the unrelated `sachit-portfolio` Pages project, not NEWTTY's Pages project; set `VITE_PARTY_SERVER_URL` to this Worker URL in the actual NEWTTY Pages project's production and preview environments before publishing a web release. Until then, an independently deployed Pages app may retain its previous environment value.
 
 ## Client protocol coverage
 
 - Android and web attach a fresh UUID `eventId` to every control frame. The Worker deduplicates `(memberId, eventId)`; older Go servers safely ignore the extra JSON field.
 - Android TV compiles the Android app's shared `core/app/src/main/java` source tree, so it uses the same Listen Together transport and idempotency implementation. A regression assertion guards this source-set relationship.
-- The desktop application currently implements Spotify Jam through Spotify Connect, not the AUDIFY `/api/parties` and `/ws/parties` protocol. It is deliberately not redirected to this Worker. A regression assertion guards that boundary; desktop Spotify Jam remains unchanged.
+- The desktop application currently implements Spotify Jam through Spotify Connect, not the NEWTTY `/api/parties` and `/ws/parties` protocol. It is deliberately not redirected to this Worker. A regression assertion guards that boundary; desktop Spotify Jam remains unchanged.
 - `npm run test:integration` checks REST response shapes, presence platform counts and validation, exact SVG badge markup, active/missing/malformed invite pages, Android and browser WebSocket handshakes, multiple participants, duplicate event IDs, playback/queue updates, host controls, reconnect, and client-source boundaries.
 
 For local protocol checks, use `npx wrangler dev`. Run `npm test` for lifecycle tests and `npm run test:integration` with a local Worker at `127.0.0.1:8787` for the REST/WebSocket suite. Set `WORKER_URL` to the deployed URL to run the remote suite; its fixed-source-IP rate-limit case is intentionally skipped remotely.
@@ -33,7 +33,7 @@ For local protocol checks, use `npx wrangler dev`. Run `npm test` for lifecycle 
 ## Compatibility checklist
 
 - REST: `/`, `/healthz`, `/api/time`, create, join, snapshot, preview, leave, presence, live stats, SVG badge and invite landing.
-- WebSocket: bearer token for native clients; browser `audify.v1, audify.token.<token>` offer with `audify.v1` as the only selected subprotocol; welcome, state, queue, members, pong, error, bye and activity frames.
+- WebSocket: bearer token for native clients; browser `newtty.v1, newtty.token.<token>` offer with `newtty.v1` as the only selected subprotocol; welcome, state, queue, members, pong, error, bye and activity frames.
 - State: room membership, host identity, queue, playback position and server-time anchor are stored in Durable Object SQLite.
 - Lifecycle: 15-second client-ping state heartbeat; 45-second disconnected-member grace and cleanup alarm; 120-second empty-room TTL; 12-hour maximum room age.
 - Abuse controls: 50 active rooms; two party creations per IP per minute; ten join attempts and thirty authenticated endpoint attempts per IP per minute; twenty presence pings per IP per minute; bounded presence/rate-limit key tables; per-socket frame/control token buckets.

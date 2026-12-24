@@ -35,17 +35,17 @@ async fn apple_labels_an_ep_as_one() -> Result<()> {
     album_is_an_ep(&AppleProvider::new()).await
 }
 
-/// Runs against the server in `AUDIFY_SUBSONIC_SERVER`, signed in with `AUDIFY_SUBSONIC_USERNAME`
-/// and `AUDIFY_SUBSONIC_PASSWORD`, which has to hold the EP tagged with `RELEASETYPE=ep`.
+/// Runs against the server in `NEWTTY_SUBSONIC_SERVER`, signed in with `NEWTTY_SUBSONIC_USERNAME`
+/// and `NEWTTY_SUBSONIC_PASSWORD`, which has to hold the EP tagged with `RELEASETYPE=ep`.
 #[tokio::test]
 #[ignore = "needs a Subsonic server holding the EP"]
 async fn subsonic_labels_an_ep_as_one() -> Result<()> {
     let variable = |name: &str| std::env::var(name).with_context(|| format!("{name} is not set"));
-    let username = variable("AUDIFY_SUBSONIC_USERNAME")?;
-    let password = variable("AUDIFY_SUBSONIC_PASSWORD")?;
+    let username = variable("NEWTTY_SUBSONIC_USERNAME")?;
+    let password = variable("NEWTTY_SUBSONIC_PASSWORD")?;
     let signature = auth::sign(&username, &password);
     let client = SubsonicClient::new(
-        variable("AUDIFY_SUBSONIC_SERVER")?,
+        variable("NEWTTY_SUBSONIC_SERVER")?,
         username,
         password,
         &signature,
@@ -60,7 +60,7 @@ async fn album_is_an_ep(provider: &dyn MusicProvider) -> Result<()> {
     let session = provider
         .restore()
         .await?
-        .with_context(|| format!("{} has no stored Audify session", provider.name()))?;
+        .with_context(|| format!("{} has no stored Newtty Tunes session", provider.name()))?;
     ep_is_labelled(provider.name(), session.api.as_ref()).await
 }
 

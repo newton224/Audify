@@ -7,7 +7,7 @@
 
 ## Goal
 
-Make AUDIFY substantially more customizable without turning Settings into an unstructured list of switches. Introduce a coherent personalization experience with live previews, predictable persistence, accessible defaults, and controls that are actually consumed by the relevant UI components.
+Make NEWTTY substantially more customizable without turning Settings into an unstructured list of switches. Introduce a coherent personalization experience with live previews, predictable persistence, accessible defaults, and controls that are actually consumed by the relevant UI components.
 
 This is a planning record for 1.9.2, not authorization to start implementation or change the app version. Do not bump `versionCode` or `versionName` as part of this plan.
 
@@ -16,7 +16,7 @@ This is a planning record for 1.9.2, not authorization to start implementation o
 The baseline already has:
 
 - System, Light, and Dark theme selection.
-- Three app-font choices: Audify, System, Serif.
+- Three app-font choices: Newtty Tunes, System, Serif.
 - Reduce-animation and reduce-dynamic-blur preferences, plus existing appearance options such as Liquid Glass.
 - Home shelf visibility controls and Recently Played list/grid selection.
 - Playlist pinning (currently limited to five).
@@ -44,7 +44,7 @@ Do not reimplement existing playback features merely to make them appear customi
 3. **One source of truth:** preferences must have typed definitions, documented defaults, persistence, and a single observable state path.
 4. **No dead settings:** every exposed preference must affect the intended UI and have a test proving it.
 5. **Accessible by default:** preserve contrast, touch target sizes, screen-reader labels, reduced-motion behavior, and usable layouts at large font scales.
-6. **Safe migration:** absent or invalid preferences fall back to existing AUDIFY defaults; do not reset existing user settings.
+6. **Safe migration:** absent or invalid preferences fall back to existing NEWTTY defaults; do not reset existing user settings.
 
 ## Scope and implementation sequence
 
@@ -105,10 +105,10 @@ Do not reimplement existing playback features merely to make them appear customi
 
 ## Likely code areas to inspect
 
-- `core/app/src/main/java/com/music/audify/data/settings/AppSettings.kt`
-- `core/app/src/main/java/com/music/audify/ui/screens/SettingsSheet.kt`
-- `core/app/src/main/java/com/music/audify/MainActivity.kt`
-- `sharedUi/src/jvmSharedMain/kotlin/com/music/audify/ui/screens/HomeScreen.kt`
+- `core/app/src/main/java/com/newtty/tunes/data/settings/AppSettings.kt`
+- `core/app/src/main/java/com/newtty/tunes/ui/screens/SettingsSheet.kt`
+- `core/app/src/main/java/com/newtty/tunes/MainActivity.kt`
+- `sharedUi/src/jvmSharedMain/kotlin/com/newtty/tunes/ui/screens/HomeScreen.kt`
 - Shared and app-module player/mini-player components.
 - Existing preference backup/import implementation and tests.
 

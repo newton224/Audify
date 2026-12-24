@@ -14,7 +14,7 @@ use crate::tidal::TidalProvider;
 use crate::youtube::YouTubeProvider;
 use crate::{MusicApi, MusicProvider, ProviderSession, SignIn};
 
-const NAME: &str = "Audify live cover test - safe to delete";
+const NAME: &str = "Newtty Tunes live cover test - safe to delete";
 const VERIFY_ATTEMPTS: usize = 30;
 
 #[tokio::test]
@@ -41,17 +41,17 @@ async fn tidal_can_change_a_playlist_cover() -> Result<()> {
     exercise(connected(&TidalProvider::new()).await?.api.as_ref()).await
 }
 
-/// Runs against the Navidrome in `AUDIFY_SUBSONIC_SERVER`, signed in with
-/// `AUDIFY_SUBSONIC_USERNAME` and `AUDIFY_SUBSONIC_PASSWORD`.
+/// Runs against the Navidrome in `NEWTTY_SUBSONIC_SERVER`, signed in with
+/// `NEWTTY_SUBSONIC_USERNAME` and `NEWTTY_SUBSONIC_PASSWORD`.
 #[tokio::test]
 #[ignore = "creates, changes, and deletes a playlist on a Navidrome server"]
 async fn navidrome_can_change_a_playlist_cover() -> Result<()> {
     let variable = |name: &str| std::env::var(name).with_context(|| format!("{name} is not set"));
-    let username = variable("AUDIFY_SUBSONIC_USERNAME")?;
-    let password = variable("AUDIFY_SUBSONIC_PASSWORD")?;
+    let username = variable("NEWTTY_SUBSONIC_USERNAME")?;
+    let password = variable("NEWTTY_SUBSONIC_PASSWORD")?;
     let signature = auth::sign(&username, &password);
     let client = SubsonicClient::new(
-        variable("AUDIFY_SUBSONIC_SERVER")?,
+        variable("NEWTTY_SUBSONIC_SERVER")?,
         username,
         password,
         &signature,
@@ -63,7 +63,7 @@ async fn navidrome_can_change_a_playlist_cover() -> Result<()> {
 }
 
 #[tokio::test]
-#[ignore = "writes a cover into Audify's data folder"]
+#[ignore = "writes a cover into Newtty Tunes's data folder"]
 async fn local_can_change_a_playlist_cover() -> Result<()> {
     let folder = tempfile::tempdir()?;
     let provider = LocalProvider::new(
@@ -85,7 +85,7 @@ async fn connected(provider: &dyn MusicProvider) -> Result<ProviderSession> {
     let session = provider
         .restore()
         .await?
-        .with_context(|| format!("{} has no stored Audify session", provider.name()))?;
+        .with_context(|| format!("{} has no stored Newtty Tunes session", provider.name()))?;
     if !session.authenticated {
         bail!(
             "{} restored a guest session, not an account",

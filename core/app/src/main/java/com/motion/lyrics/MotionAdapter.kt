@@ -1,6 +1,6 @@
 package com.motion.lyrics
 
-import com.music.audify.data.lyrics.LyricLine
+import com.newtty.tunes.data.lyrics.LyricLine
 
 /** Ubah kata-kata LyricLine menjadi MotionWord (indeks karakter di teks baris, end eksklusif). */
 fun LyricLine.toMotionWords(): List<MotionWord> {

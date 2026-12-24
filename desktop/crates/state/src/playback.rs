@@ -61,7 +61,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::devices::collection_of;
 use crate::{
-    AppSettings, Audify, Devices, Elsewhere, Equalizer, Io, Network, Outcome, Session,
+    AppSettings, Newtty Tunes, Devices, Elsewhere, Equalizer, Io, Network, Outcome, Session,
     SessionEvent, SessionState, Target, Toast, Toasts,
 };
 
@@ -231,7 +231,7 @@ pub enum Unreachable {
     /// The track is downloaded, but the named provider opens its downloads only online, as
     /// Apple Music does.
     Download(SharedString),
-    /// Offline mode keeps Audify from streaming.
+    /// Offline mode keeps Newtty Tunes from streaming.
     OfflineMode,
     /// The network is gone.
     Offline,
@@ -389,7 +389,7 @@ struct Station {
 struct Unread {
     name: String,
     /// What the system said when the file was looked up, or `None` when the file is there but
-    /// is not audio Audify can read.
+    /// is not audio Newtty Tunes can read.
     error: Option<String>,
 }
 
@@ -517,7 +517,7 @@ pub struct Playback {
     devices: Option<WeakEntity<Devices>>,
     /// Whether the call being carried out is this app's own doing, which never steers.
     local: bool,
-    /// How many seeks the listener asked for, which a Audify Session watches to share them. Seeks
+    /// How many seeks the listener asked for, which a Newtty Tunes Session watches to share them. Seeks
     /// made for the session itself, through `locally`, are not counted.
     seeks: u64,
 }
@@ -2976,8 +2976,8 @@ impl Playback {
     fn module_suspect(&self, cx: &App) -> bool {
         self.session.read(cx).wants_drm()
             && cx
-                .try_global::<Audify>()
-                .is_some_and(|audify| audify.drm.read(cx).borrowed())
+                .try_global::<Newtty Tunes>()
+                .is_some_and(|newtty| newtty.drm.read(cx).borrowed())
     }
 
     /// Drops the streaming engine and everything derived from its session on sign-out. A local

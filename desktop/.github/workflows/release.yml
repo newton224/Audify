@@ -42,15 +42,15 @@ jobs:
           - target: i686-pc-windows-msvc
             os: windows-latest
             arch: x86
-            setup: Audify-Setup-x86
+            setup: Newtty Tunes-Setup-x86
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             arch: x64compatible
-            setup: Audify-Setup
+            setup: Newtty Tunes-Setup
           - target: aarch64-pc-windows-msvc
             os: windows-11-arm
             arch: arm64
-            setup: Audify-Setup-arm64
+            setup: Newtty Tunes-Setup-arm64
     steps:
       - uses: actions/checkout@v5
 
@@ -106,8 +106,8 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
-          if [ -n "$NIGHTLY" ]; then export AUDIFY_VERSION="$NIGHTLY"; fi
-          cargo build --release --locked --package audify --target "$TARGET"
+          if [ -n "$NIGHTLY" ]; then export NEWTTY_VERSION="$NIGHTLY"; fi
+          cargo build --release --locked --package newtty --target "$TARGET"
 
       - name: sccache stats
         if: always()
@@ -123,20 +123,20 @@ jobs:
           case "$RUNNER_OS" in
             macOS)
               cp \
-                "target/$TARGET/release/audify" \
-                "dist/audify-$TARGET"
+                "target/$TARGET/release/newtty" \
+                "dist/newtty-$TARGET"
               ;;
 
             Windows)
               cp \
-                "target/$TARGET/release/audify.exe" \
-                "dist/audify-$VERSION-$TARGET.exe"
+                "target/$TARGET/release/newtty.exe" \
+                "dist/newtty-$VERSION-$TARGET.exe"
               ;;
 
             *)
               cp \
-                "target/$TARGET/release/audify" \
-                "dist/audify-$VERSION-$TARGET"
+                "target/$TARGET/release/newtty" \
+                "dist/newtty-$VERSION-$TARGET"
               ;;
           esac
 
@@ -152,17 +152,17 @@ jobs:
           VERSION: ${{ steps.meta.outputs.version }}
           NIGHTLY: ${{ inputs.nightly }}
           TARGET: ${{ matrix.target }}
-          AUDIFY_ARCH: ${{ matrix.arch }}
-          AUDIFY_SETUP: ${{ matrix.setup }}
+          NEWTTY_ARCH: ${{ matrix.arch }}
+          NEWTTY_SETUP: ${{ matrix.setup }}
         run: |
           $number = if ($env:NIGHTLY) { $env:NIGHTLY } else { $env:VERSION.TrimStart("v") }
           if ($number -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
             $number = "0.0.0"
           }
-          $env:AUDIFY_VERSION = $number
-          $env:AUDIFY_EXE = (Resolve-Path "target/$env:TARGET/release/audify.exe").Path
-          $env:AUDIFY_DIST = (Resolve-Path "dist").Path
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "scripts/windows/audify.iss"
+          $env:NEWTTY_VERSION = $number
+          $env:NEWTTY_EXE = (Resolve-Path "target/$env:TARGET/release/newtty.exe").Path
+          $env:NEWTTY_DIST = (Resolve-Path "dist").Path
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "scripts/windows/newtty.iss"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -216,45 +216,45 @@ jobs:
           set -euo pipefail
 
           mkdir -p \
-            Audify.app/Contents/MacOS \
-            Audify.app/Contents/Resources
+            NewttyTunes.app/Contents/MacOS \
+            NewttyTunes.app/Contents/Resources
 
           lipo -create \
-            -output Audify.app/Contents/MacOS/audify \
-            darwin/audify-aarch64-apple-darwin \
-            darwin/audify-x86_64-apple-darwin
-          chmod +x Audify.app/Contents/MacOS/audify
-          lipo -info Audify.app/Contents/MacOS/audify
+            -output NewttyTunes.app/Contents/MacOS/newtty \
+            darwin/newtty-aarch64-apple-darwin \
+            darwin/newtty-x86_64-apple-darwin
+          chmod +x NewttyTunes.app/Contents/MacOS/newtty
+          lipo -info NewttyTunes.app/Contents/MacOS/newtty
 
           cp \
-            assets/macos/audify.icns \
-            Audify.app/Contents/Resources/
+            assets/macos/newtty.icns \
+            NewttyTunes.app/Contents/Resources/
 
           cp \
             COPYING \
-            Audify.app/Contents/Resources/LICENSE
+            NewttyTunes.app/Contents/Resources/LICENSE
 
           cp \
             THIRD-PARTY.md \
-            Audify.app/Contents/Resources/
+            NewttyTunes.app/Contents/Resources/
 
           cp \
             assets/fonts/LICENSE.txt \
-            Audify.app/Contents/Resources/LICENSE.Inter
+            NewttyTunes.app/Contents/Resources/LICENSE.Inter
 
-          mkdir -p Audify.app/Contents/Resources/icons
-          cp assets/icons/LICENSE Audify.app/Contents/Resources/icons/LICENSE
+          mkdir -p NewttyTunes.app/Contents/Resources/icons
+          cp assets/icons/LICENSE NewttyTunes.app/Contents/Resources/icons/LICENSE
           for licence in assets/icons/*/LICENSE; do
             pack="$(basename "$(dirname "$licence")")"
-            cp "$licence" "Audify.app/Contents/Resources/icons/LICENSE.$pack"
+            cp "$licence" "NewttyTunes.app/Contents/Resources/icons/LICENSE.$pack"
           done
 
           sed \
             "s/@VERSION@/$NUMBER/g" \
             assets/macos/Info.plist \
-            > Audify.app/Contents/Info.plist
+            > NewttyTunes.app/Contents/Info.plist
 
-          plutil -lint Audify.app/Contents/Info.plist
+          plutil -lint NewttyTunes.app/Contents/Info.plist
 
       - name: sign the bundle
         shell: bash
@@ -264,13 +264,13 @@ jobs:
           codesign \
             --force \
             --sign - \
-            Audify.app
+            NewttyTunes.app
 
           codesign \
             --verify \
             --strict \
             --verbose=2 \
-            Audify.app
+            NewttyTunes.app
 
       - name: create the disk image
         shell: bash
@@ -279,16 +279,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist staging
-          cp -R Audify.app staging/
+          cp -R NewttyTunes.app staging/
           ln -s /Applications staging/Applications
           megabytes=$(du -ms staging | cut -f1)
           hdiutil create \
-            -volname Audify \
+            -volname Newtty Tunes \
             -srcfolder staging \
             -size "$((megabytes + 128))m" \
             -ov \
             -format UDZO \
-            "dist/audify-$VERSION-macos.dmg"
+            "dist/newtty-$VERSION-macos.dmg"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -346,12 +346,12 @@ jobs:
           update=""
           case "$number" in
             "" | *-*) ;;
-            *) update="$zsync|latest|audify-*-$ARCH.AppImage.zsync" ;;
+            *) update="$zsync|latest|newtty-*-$ARCH.AppImage.zsync" ;;
           esac
           if [ -n "$NIGHTLY" ]; then
             version=nightly
             number="$NIGHTLY"
-            update="$zsync|nightly|audify-*-$ARCH.AppImage.zsync"
+            update="$zsync|nightly|newtty-*-$ARCH.AppImage.zsync"
           fi
 
           {
@@ -396,8 +396,8 @@ jobs:
           set -euo pipefail
 
           mkdir -p AppDir/usr/bin
-          cp "staged/audify-$VERSION-$TARGET" AppDir/usr/bin/audify
-          chmod +x AppDir/usr/bin/audify
+          cp "staged/newtty-$VERSION-$TARGET" AppDir/usr/bin/newtty
+          chmod +x AppDir/usr/bin/newtty
 
           # Every asset is compiled into the executable, so the AppDir carries the desktop entry
           # and the icons for the host's launcher and nothing else.
@@ -408,38 +408,38 @@ jobs:
           # entry the Flatpak and the distribution packages install stays as it is.
           homepage="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           mkdir -p desktop
-          cp assets/linux/audify.desktop desktop/audify.desktop
+          cp assets/linux/newtty.desktop desktop/newtty.desktop
           {
-            echo "X-AppImage-Name=Audify"
+            echo "X-AppImage-Name=Newtty Tunes"
             echo "X-AppImage-Arch=$ARCH"
             echo "X-AppImage-Homepage=$homepage"
             if [ -n "$NUMBER" ]; then echo "X-AppImage-Version=$NUMBER"; fi
             if [ -n "$UPDATE" ]; then echo "X-AppImage-UpdateURL=$homepage"; fi
-          } >> desktop/audify.desktop
-          desktop-file-validate desktop/audify.desktop
+          } >> desktop/newtty.desktop
+          desktop-file-validate desktop/newtty.desktop
 
           ./linuxdeploy \
             --appdir AppDir \
-            --executable AppDir/usr/bin/audify \
-            --desktop-file desktop/audify.desktop \
-            --icon-file assets/linux/audify.svg
+            --executable AppDir/usr/bin/newtty \
+            --desktop-file desktop/newtty.desktop \
+            --icon-file assets/linux/newtty.svg
 
           # appimagetool makes the image's own icon only from a PNG or XPM in the top level of the
           # AppDir, and linuxdeploy puts the SVG there.
-          cp assets/linux/icons/hicolor/256x256/apps/audify.png AppDir/audify.png
+          cp assets/linux/icons/hicolor/256x256/apps/newtty.png AppDir/newtty.png
 
           # The Vulkan loader has to be the host's: it is what finds the host's ICD, and a loader
           # this old paired with a current driver is how an AppImage stops starting.
           rm -f AppDir/usr/lib/libvulkan.so.1*
 
-          mkdir -p AppDir/usr/share/doc/audify/icons
-          cp COPYING AppDir/usr/share/doc/audify/LICENSE
-          cp THIRD-PARTY.md AppDir/usr/share/doc/audify/
-          cp assets/fonts/LICENSE.txt AppDir/usr/share/doc/audify/LICENSE.Inter
-          cp assets/icons/LICENSE AppDir/usr/share/doc/audify/icons/LICENSE
+          mkdir -p AppDir/usr/share/doc/newtty/icons
+          cp COPYING AppDir/usr/share/doc/newtty/LICENSE
+          cp THIRD-PARTY.md AppDir/usr/share/doc/newtty/
+          cp assets/fonts/LICENSE.txt AppDir/usr/share/doc/newtty/LICENSE.Inter
+          cp assets/icons/LICENSE AppDir/usr/share/doc/newtty/icons/LICENSE
           for licence in assets/icons/*/LICENSE; do
             pack="$(basename "$(dirname "$licence")")"
-            cp "$licence" "AppDir/usr/share/doc/audify/icons/LICENSE.$pack"
+            cp "$licence" "AppDir/usr/share/doc/newtty/icons/LICENSE.$pack"
           done
 
       - name: build the AppImage
@@ -449,7 +449,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          image="audify-$VERSION-$ARCH.AppImage"
+          image="newtty-$VERSION-$ARCH.AppImage"
 
           # Given update information, appimagetool embeds it and writes the .zsync that
           # AppImageUpdate diffs against beside the image, with a zsyncmake of its own.
@@ -468,13 +468,13 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          image="audify-$VERSION-$ARCH.AppImage"
+          image="newtty-$VERSION-$ARCH.AppImage"
           "./$image" --appimage-extract > /dev/null
-          test -x squashfs-root/usr/bin/audify
-          test -f squashfs-root/audify.desktop
-          grep -qx "X-AppImage-Arch=$ARCH" squashfs-root/audify.desktop
+          test -x squashfs-root/usr/bin/newtty
+          test -f squashfs-root/newtty.desktop
+          grep -qx "X-AppImage-Arch=$ARCH" squashfs-root/newtty.desktop
           if [ -n "$NUMBER" ]; then
-            grep -qx "X-AppImage-Version=$NUMBER" squashfs-root/audify.desktop
+            grep -qx "X-AppImage-Version=$NUMBER" squashfs-root/newtty.desktop
           fi
           if [ -n "$UPDATE" ]; then
             test -f "$image.zsync"
@@ -483,9 +483,9 @@ jobs:
           else
             test ! -e "$image.zsync"
           fi
-          test -f squashfs-root/usr/share/doc/audify/THIRD-PARTY.md
+          test -f squashfs-root/usr/share/doc/newtty/THIRD-PARTY.md
           test ! -e squashfs-root/usr/lib/libvulkan.so.1
-          ldd squashfs-root/usr/bin/audify
+          ldd squashfs-root/usr/bin/newtty
           rm -rf squashfs-root
 
       - uses: actions/upload-artifact@v4
@@ -543,7 +543,7 @@ jobs:
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           manifest-path: flatpak/flatpak-builder.yaml
-          bundle: audify-${{ steps.meta.outputs.version }}-${{ matrix.variant.arch }}.flatpak
+          bundle: newtty-${{ steps.meta.outputs.version }}-${{ matrix.variant.arch }}.flatpak
           arch: ${{ matrix.variant.arch }}
           upload-artifact: true
           artifact-name: flatpak-${{ matrix.variant.arch }}
@@ -604,7 +604,7 @@ jobs:
               site/repo "$bundle"
           done
           flatpak build-update-repo \
-            --title=Audify \
+            --title=Newtty Tunes \
             --generate-static-deltas \
             --prune \
             --prune-depth=3 \
@@ -658,7 +658,7 @@ jobs:
       - name: stage the licenses
         env:
           VERSION: ${{ github.ref_name }}
-        run: ./scripts/licenses-tarball.sh "dist/audify-$VERSION-licenses.tar.gz"
+        run: ./scripts/licenses-tarball.sh "dist/newtty-$VERSION-licenses.tar.gz"
 
       - name: checksums
         run: cd dist && shasum -a 256 * > SHA256SUMS
@@ -699,7 +699,7 @@ jobs:
           merge-multiple: true
 
       - name: stage the licenses
-        run: ./scripts/licenses-tarball.sh dist/audify-nightly-licenses.tar.gz
+        run: ./scripts/licenses-tarball.sh dist/newtty-nightly-licenses.tar.gz
 
       - name: checksums
         run: cd dist && shasum -a 256 * > SHA256SUMS
@@ -712,9 +712,9 @@ jobs:
           sri() { echo "sha256-$(openssl dgst -sha256 -binary "dist/$1" | base64 -w0)"; }
           jq -n \
             --arg version "$NIGHTLY" \
-            --arg x86_64_linux "$(sri audify-nightly-x86_64-unknown-linux-gnu)" \
-            --arg aarch64_linux "$(sri audify-nightly-aarch64-unknown-linux-gnu)" \
-            --arg aarch64_darwin "$(sri audify-nightly-macos.dmg)" \
+            --arg x86_64_linux "$(sri newtty-nightly-x86_64-unknown-linux-gnu)" \
+            --arg aarch64_linux "$(sri newtty-nightly-aarch64-unknown-linux-gnu)" \
+            --arg aarch64_darwin "$(sri newtty-nightly-macos.dmg)" \
             '{
               version: $version,
               tag: "nightly",
@@ -748,7 +748,7 @@ jobs:
           set -euo pipefail
           commit="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
           {
-            printf 'Audify %s, built from [`%s`](%s) on `main`.\n\n' "$NIGHTLY" "${GITHUB_SHA:0:7}" "$commit"
+            printf 'Newtty Tunes %s, built from [`%s`](%s) on `main`.\n\n' "$NIGHTLY" "${GITHUB_SHA:0:7}" "$commit"
             printf 'A nightly build has not been through the testing a release gets. '
             printf 'Report what breaks in the issues and mention that it is the nightly.\n'
           } > notes.md
@@ -786,9 +786,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run nightly.yml --repo "$GITHUB_REPOSITORY" --ref main
 
-  # audify-bin is rendered from aur/audify-bin/PKGBUILD on every stable release, so the AUR
+  # newtty-bin is rendered from aur/newtty-bin/PKGBUILD on every stable release, so the AUR
   # repository only ever holds what this job pushed. It needs AUR_SSH_KEY, the key nightly.yml
-  # pushes audify-nightly-bin with, since one AUR account maintains both.
+  # pushes newtty-nightly-bin with, since one AUR account maintains both.
   aur:
     needs: release
     if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-')
@@ -812,8 +812,8 @@ jobs:
           curl -fsSL "$base/releases/download/$TAG/SHA256SUMS" > sums
           sum() { awk -v file="$1" '$2 == file { print $1 }' sums; }
           source="$(curl -fsSL "$base/archive/refs/tags/$TAG.tar.gz" | sha256sum | cut -d ' ' -f 1)"
-          x86_64="$(sum "audify-$TAG-x86_64-unknown-linux-gnu")"
-          aarch64="$(sum "audify-$TAG-aarch64-unknown-linux-gnu")"
+          x86_64="$(sum "newtty-$TAG-x86_64-unknown-linux-gnu")"
+          aarch64="$(sum "newtty-$TAG-aarch64-unknown-linux-gnu")"
           test -n "$x86_64"
           test -n "$aarch64"
 
@@ -823,7 +823,7 @@ jobs:
             -e "s/@SHA256_SOURCE@/$source/" \
             -e "s/@SHA256_X86_64@/$x86_64/" \
             -e "s/@SHA256_AARCH64@/$aarch64/" \
-            aur/audify-bin/PKGBUILD > package/PKGBUILD
+            aur/newtty-bin/PKGBUILD > package/PKGBUILD
           if grep -n '@[A-Z0-9_]*@' package/PKGBUILD; then exit 1; fi
 
           # A package build downloads every source and checks it against its sum, so a PKGBUILD
@@ -849,7 +849,7 @@ jobs:
             > ~/.ssh/known_hosts
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
 
-          git clone -q ssh://aur@aur.archlinux.org/audify-bin.git aur-repo
+          git clone -q ssh://aur@aur.archlinux.org/newtty-bin.git aur-repo
           cp package/PKGBUILD package/.SRCINFO aur-repo/
           cd aur-repo
           git add PKGBUILD .SRCINFO
@@ -860,5 +860,5 @@ jobs:
           git \
             -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "upgpkg: audify-bin ${TAG#v}-1"
+            commit -q -m "upgpkg: newtty-bin ${TAG#v}-1"
           git push origin HEAD:master

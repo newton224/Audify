@@ -1,6 +1,6 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 # Plan 01 — Artist new-release notifications
 
@@ -16,7 +16,7 @@ channel → tap → open the artist / new release. Privacy-safe, local-first —
 
 ## Why
 
-- Matrix #12: SimpMusic and YTM have artist new-release alerts. Audify has artist pages and sync — adding 
+- Matrix #12: SimpMusic and YTM have artist new-release alerts. Newtty Tunes has artist pages and sync — adding 
 notifications is a discovery feature for users who follow artists.
 - It's a natural extension of artist following + the existing sync worker — the app already checks artists for 
 sync; new-release detection is a small addition to that.
@@ -133,7 +133,7 @@ app.
 
 ## Anti-BitChord check
 
-- Artist new-release notifications are a standard feature — YTM and SimpMusic have them. Implement as Audify: 
+- Artist new-release notifications are a standard feature — YTM and SimpMusic have them. Implement as Newtty Tunes: 
 local periodic check + notification, followed-artist-based, opt-in. Don't copy a competitor's push-provider 
 approach — use local scheduled checks + Android notifications.
 - Privacy-safe: the check is local (the app fetches artist metadata on the user's behalf, as it does for sync). 

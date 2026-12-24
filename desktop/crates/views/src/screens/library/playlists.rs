@@ -5,7 +5,7 @@ use gpui::{AnyElement, App, Entity, TextAlign};
 use i18n::t;
 use music::Playlist;
 use router::Destination;
-use state::{Audify, Collection, Library, LibraryPart, Network, Origin, Playback, Shelf};
+use state::{Newtty Tunes, Collection, Library, LibraryPart, Network, Origin, Playback, Shelf};
 use ui::rank::{ESSENTIAL, HANDY, NICE, SPARE};
 use ui::{Cell, ColumnSpec, Menu, Pin, TableSource, Width};
 
@@ -141,7 +141,7 @@ impl TableSource for PlaylistSource {
             on: self.owned,
         })];
         // Offline mode already keeps the shelf to its downloads, so the filter would do nothing.
-        let offered = self.downloaded || !Audify::global(cx).downloads.read(cx).is_empty();
+        let offered = self.downloaded || !Newtty Tunes::global(cx).downloads.read(cx).is_empty();
         if offered && !Network::downloads_only(self.shelf, cx) {
             axes.push(Filter::Flag(FlagAxis {
                 key: "filter-downloaded",
@@ -268,7 +268,7 @@ impl TableSource for PlaylistSource {
 
 /// Whether a playlist was downloaded whole, or is on its way.
 fn downloaded(id: &str, cx: &App) -> bool {
-    Audify::global(cx)
+    Newtty Tunes::global(cx)
         .downloads
         .read(cx)
         .set(Collection::Playlist, id)

@@ -14,7 +14,7 @@
 @rem limitations under the License.
 @rem
 @rem Copyright (c) 2026 Sachit. All rights reserved.
-@rem Project: AUDIFY
+@rem Project: NEWTTY
 
 @if "%DEBUG%" == "" @echo off
 @rem ##########################################################################

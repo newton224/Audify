@@ -1,13 +1,13 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 (Header copied from the other files in plans/; the maintainer is asked to confirm it for contributions.)
 -->
 
 # Plan 091 — Phase 1: Server Design (DRAFT)
 
 **Status: draft for maintainer review. Docs only; nothing here is implemented.**
-**Parent plan:** [091 — AUDIFY Identity and Lightweight Social Layer](091-audify-identity-and-social-layer.md)
+**Parent plan:** [091 — NEWTTY Identity and Lightweight Social Layer](091-newtty-identity-and-social-layer.md)
 **Builds on:** [Phase 0 audit and decisions](091-phase0-audit-and-backend-decision.md), sections 9, 12, 13 and 14.
 **Related issue:** #23 — User Search & Following System
 
@@ -23,7 +23,7 @@ This document designs the server half of the social layer on the existing Cloudf
 
 | Feature | Phase | Server pieces |
 |---|---|---|
-| Sign in once, get a permanent Audify identity | 1a | Google sign-in, `accounts`, `identities`, `sessions` |
+| Sign in once, get a permanent Newtty Tunes identity | 1a | Google sign-in, `accounts`, `identities`, `sessions` |
 | Profile: username, display name, bio | 1b | `profiles`, username rules, cooldown, hold |
 | Privacy: discoverable, and who may open the profile | 1b | `profiles.discoverable`, `profiles.profile_audience` |
 | Profile picture | 1c | R2 bucket, `profiles.avatar_key` |
@@ -37,8 +37,8 @@ Phases 1 to 3 are the MVP in Plan 091. Public playlists and statistics are the l
 
 ## 2. Architecture
 
-- **One Worker.** The existing `audify-listen-together` Worker, as decided. Social code lives in its own modules under `core/backend/cloudflare/social/` and is dispatched first on the prefix `/api/social/`. It does not edit the party routes, limits, CORS or storage, and the Listen Together integration suite must pass unchanged (Phase 0 section 12, item 19).
-- **D1 database `SOCIAL_DB`.** Chosen in Phase 0 section 11, item 1, because user search and follower lists are queries across all users, which fit an indexed relational database and would not fit one Durable Object per room. No social data goes through the global Durable Object `__audify_global__`.
+- **One Worker.** The existing `newtty-listen-together` Worker, as decided. Social code lives in its own modules under `core/backend/cloudflare/social/` and is dispatched first on the prefix `/api/social/`. It does not edit the party routes, limits, CORS or storage, and the Listen Together integration suite must pass unchanged (Phase 0 section 12, item 19).
+- **D1 database `SOCIAL_DB`.** Chosen in Phase 0 section 11, item 1, because user search and follower lists are queries across all users, which fit an indexed relational database and would not fit one Durable Object per room. No social data goes through the global Durable Object `__newtty_global__`.
 - **R2 bucket `SOCIAL_AVATARS`** (phase 1c only): profile pictures. Whether R2 is available on the current plan, and its limits, must be checked before this phase.
 - **Separate staging and production** D1 databases and Worker environments, so a social deploy is tested before it can reach the Worker that serves Listen Together (Phase 0 section 14, item 3).
 - **Configuration.** Variables use the prefix `SOCIAL_`: `SOCIAL_GOOGLE_CLIENT_IDS` (public). The one secret is `SOCIAL_CURSOR_KEY`, set with `wrangler secret put` by the account owner. Nothing secret is committed.
@@ -50,7 +50,7 @@ Phases 1 to 3 are the MVP in Plan 091. Public playlists and statistics are the l
 
 An **account** is a random permanent id and nothing else. A **profile** is optional and comes later, when the person chooses a username. An **identity** links an account to a sign-in method: `(provider, subject)`. Follows, blocks and sessions all point at the account, never at a username or an email address. Adding email sign-in later means a new `identities` row and a new allowed `provider` value.
 
-The existing cookie-based Google/YouTube login is **not** used: a cookie cannot be verified by a third party and must never be sent to an Audify server.
+The existing cookie-based Google/YouTube login is **not** used: a cookie cannot be verified by a third party and must never be sent to an Newtty Tunes server.
 
 ### 3.2 Google sign-in flow
 
@@ -234,7 +234,7 @@ Everything in Phase 0 section 12 applies to every PR above, with these additions
 ## Appendix A — migration 0001
 
 ```sql
--- AUDIFY social layer, migration 0001 (Cloudflare D1 / SQLite).
+-- NEWTTY social layer, migration 0001 (Cloudflare D1 / SQLite).
 -- Identity, profiles, follows and blocks. Showcase playlists and statistics are a later migration.
 
 -- The permanent identity. Server-generated, random, never reused, and never derived from a

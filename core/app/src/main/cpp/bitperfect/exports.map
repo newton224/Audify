@@ -1,5 +1,5 @@
 {
     global:
-        Java_com_music_audify_playback_audio_bitperfect_*;
+        Java_com_newtty_tunes_playback_audio_bitperfect_*;
     local: *;
 };

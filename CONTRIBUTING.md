@@ -1,10 +1,10 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
-# Contributing to Audify
+# Contributing to Newtty Tunes
 
-Thank you for contributing to Audify. Follow these guidelines to ensure an efficient development and review process.
+Thank you for contributing to Newtty Tunes. Follow these guidelines to ensure an efficient development and review process.
 
 ## Proposing Contributions
 - Substantial features, refactors, or UI redesigns should normally be discussed before implementation. Open an issue on GitHub to outline your proposal.
@@ -58,7 +58,7 @@ Windows:
 
 Run a specific test:
 ```bash
-./gradlew :app:testDevDebugUnitTest --tests "com.music.audify.playback.audio.DirectAudioStreamingRegressionTest"
+./gradlew :app:testDevDebugUnitTest --tests "com.newtty.tunes.playback.audio.DirectAudioStreamingRegressionTest"
 ```
 
 ## Code Quality
@@ -79,7 +79,7 @@ All pull requests require review and approval by repository maintainers before m
 Use the repository's pull request template. Include the user-visible effect, affected areas, commands actually run, and known limitations. For UI changes, attach before/after screenshots where useful. Do not mark a check as passing unless it completed successfully.
 
 ## Dependencies and Licensing
-Audify is licensed under the **GNU General Public License v3.0 (GPLv3)**.
+Newtty Tunes is licensed under the **GNU General Public License v3.0 (GPLv3)**.
 
 All contributed code and dependencies must be strictly compatible with GPLv3. Avoid introducing external dependencies unless strictly necessary; any new dependency must be evaluated for necessity, binary size, and license compliance.
 ---

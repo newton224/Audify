@@ -8,7 +8,7 @@ use gpui::{
 };
 use i18n::t;
 use music::{AccountChoice, SignIn, SignInProblem, SignInPrompt};
-use state::{Audify, Failure, Session, SessionState, Usage};
+use state::{Newtty Tunes, Failure, Session, SessionState, Usage};
 use ui::ActiveTheme as _;
 use ui::{Button, Checkbox, Input, Modal, TabBar, Text};
 
@@ -64,7 +64,7 @@ impl LoginView {
             cx.notify();
         })
         .detach();
-        let usage = Audify::global(cx).usage.clone();
+        let usage = Newtty Tunes::global(cx).usage.clone();
         cx.observe(&usage, |_, _, cx| cx.notify()).detach();
         Self {
             session,
@@ -519,7 +519,7 @@ impl Render for LoginView {
         let orphan = asking && guest.is_none();
 
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
-        let radius = crate::chrome::window_radius(Audify::global(cx).settings.read(cx), cx, window);
+        let radius = crate::chrome::window_radius(Newtty Tunes::global(cx).settings.read(cx), cx, window);
         #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
         let radius: Option<Pixels> = None;
 
@@ -543,8 +543,8 @@ impl Render for LoginView {
                             .id("login-title")
                             .role(Role::Heading)
                             .aria_level(1)
-                            .aria_label("Audify")
-                            .child("Audify")
+                            .aria_label("Newtty Tunes")
+                            .child("Newtty Tunes")
                             .text_size(theme.text(Text::Display))
                             .font_weight(FontWeight::BOLD),
                     )

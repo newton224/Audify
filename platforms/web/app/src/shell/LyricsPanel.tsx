@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // Registers <am-lyrics>.
 import '@uimaxbai/am-lyrics/am-lyrics.js';
 import { Check, ChevronDown, Loader2, Minus, Settings2 } from 'lucide-react';
@@ -35,7 +35,7 @@ type AmLyricsElement = HTMLElement & {
 const HIDE_FOOTER = '.lyrics-footer { visibility: hidden !important; pointer-events: none !important; }';
 
 /** The phone's lyric typeface (@font-face in styles/global.css), then the app's. */
-const LYRIC_FONT = "'Audify SF Pro Display', 'DM Sans', system-ui, sans-serif";
+const LYRIC_FONT = "'Newtty Tunes SF Pro Display', 'DM Sans', system-ui, sans-serif";
 
 let lyricFont: Promise<void> | null = null;
 let lyricFontLoaded = false;
@@ -84,8 +84,8 @@ const FAR_LINES =
  * side panel keeps the library's own sizes.
  */
 const FULL_SIZE =
-  ':host([data-full]) .lyrics-container { --lyplus-font-size-base: var(--audify-lyric-size, 34px);' +
-  ' --am-lyrics-line-height: 1.2; --am-lyrics-line-spacing: calc(var(--audify-lyric-size, 34px) * 0.7);' +
+  ':host([data-full]) .lyrics-container { --lyplus-font-size-base: var(--newtty-lyric-size, 34px);' +
+  ' --am-lyrics-line-height: 1.2; --am-lyrics-line-spacing: calc(var(--newtty-lyric-size, 34px) * 0.7);' +
   ' --lyrics-scroll-padding-top: 30%; --am-lyrics-inline-padding: 0px; }';
 
 /**
@@ -370,7 +370,7 @@ function CanvasBackdrop({ url }: { url: string }) {
 const panel = 'group/panel relative isolate flex min-h-0 flex-1 flex-col overflow-hidden';
 // The full-screen player's column (report §7): lines 26px, then 30px from 980px, 36px from 1320px and 42px from 1680px.
 const fullSizes =
-  '[--audify-lyric-size:26px] min-[980px]:[--audify-lyric-size:30px] min-[1320px]:[--audify-lyric-size:36px] min-[1680px]:[--audify-lyric-size:42px]';
+  '[--newtty-lyric-size:26px] min-[980px]:[--newtty-lyric-size:30px] min-[1320px]:[--newtty-lyric-size:36px] min-[1680px]:[--newtty-lyric-size:42px]';
 
 /**
  * The lyrics, with their provider picker and empty states: the side panel

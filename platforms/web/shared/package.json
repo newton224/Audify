@@ -1,5 +1,5 @@
 {
-  "name": "@audify/shared",
+  "name": "@newtty/shared",
   "private": true,
   "type": "module",
   "exports": {

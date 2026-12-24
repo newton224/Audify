@@ -21,7 +21,7 @@
 //! so peeling off the vault's layer leaves all it takes to play the file.
 //!
 //! The owner of the machine can always read the master key out of their keychain or key file,
-//! or the audio out of the process. The vault keeps kept tracks from playing outside Audify for
+//! or the audio out of the process. The vault keeps kept tracks from playing outside Newtty Tunes for
 //! anyone without the master key, and nothing more.
 //!
 //! An entry is the file's random salt, then the track in sealed chunks of [`CHUNK`] bytes, then
@@ -57,7 +57,7 @@ const SALT: usize = 32;
 /// The bytes of the master key.
 pub const MASTER: usize = 32;
 /// Mixed into every key the vault derives, so a change of layout cannot read an older one.
-const VERSION: &[u8] = b"audify vault 1";
+const VERSION: &[u8] = b"newtty vault 1";
 /// What one track may take of the whole vault at most, as a fraction of the limit.
 const SHARE: u64 = 4;
 /// The folder inside the vault that players keeping their own files share.
@@ -97,7 +97,7 @@ enum Block {
 ///
 /// Tracks live in one of two places. The cache holds what has played, within one size limit,
 /// and gives up the least recently played tracks to stay under it. Downloads are tracks the
-/// listener asked to keep, in Audify's data folder rather than its cache, and stay until they
+/// listener asked to keep, in Newtty Tunes's data folder rather than its cache, and stay until they
 /// are discarded.
 ///
 /// The vault exists before its key does. Until [`unlock`](Self::unlock) or
@@ -147,8 +147,8 @@ impl Vault {
         }
     }
 
-    /// A vault in Audify's folders: the cache in `$XDG_CACHE_HOME/audify/vault` and downloads in
-    /// `$XDG_DATA_HOME/audify/downloads`.
+    /// A vault in Newtty Tunes's folders: the cache in `$XDG_CACHE_HOME/newtty/vault` and downloads in
+    /// `$XDG_DATA_HOME/newtty/downloads`.
     pub fn standard(limit: u64) -> Self {
         Self::new(standard_root(), pinned_root(), limit)
     }
@@ -183,7 +183,7 @@ impl Vault {
     /// it may keep there. The folder is made private before the player can create it.
     ///
     /// The listener's limit covers the whole cache, the player's folder included. The player
-    /// gets what Audify's own entries leave of it, and at least half, so the oldest of those
+    /// gets what Newtty Tunes's own entries leave of it, and at least half, so the oldest of those
     /// entries are evicted here when they take more. The share is fixed for the session, so a
     /// new limit reaches the player at its next sign-in.
     pub(crate) fn foreign(player: &str) -> Option<(PathBuf, u64)> {
@@ -1097,7 +1097,7 @@ fn private_file(path: &Path) -> Result<File> {
         .with_context(|| format!("cannot create {}", path.display()))
 }
 
-/// Audify's vault folder, `$XDG_CACHE_HOME/audify/vault`.
+/// Newtty Tunes's vault folder, `$XDG_CACHE_HOME/newtty/vault`.
 fn standard_root() -> PathBuf {
     crate::credentials::root().join("vault")
 }
@@ -1117,11 +1117,11 @@ fn footprint(path: &Path) -> u64 {
         .sum()
 }
 
-/// Audify's downloads folder, `$XDG_DATA_HOME/audify/downloads`.
+/// Newtty Tunes's downloads folder, `$XDG_DATA_HOME/newtty/downloads`.
 fn pinned_root() -> PathBuf {
     dirs::data_local_dir()
         .unwrap_or_else(std::env::temp_dir)
-        .join("audify")
+        .join("newtty")
         .join("downloads")
 }
 

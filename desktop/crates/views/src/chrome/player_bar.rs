@@ -12,7 +12,7 @@ use gpui::{
 use gpui::{Window, div, px};
 use i18n::t;
 use input::{ShowMembers, ToggleFullscreen, ToggleLyrics, ToggleQueue};
-use state::{AppSettings, Audify, Playback, PlayerBarLayout, Queue, SideTab};
+use state::{AppSettings, Newtty Tunes, Playback, PlayerBarLayout, Queue, SideTab};
 use ui::{
     Artwork, Button, ExplicitBadge, InlineLink, InlineLinks, Pinnable, Popup, Room, Scrollbar,
     Scrubber, ScrubberState, clock, tabular,
@@ -47,9 +47,9 @@ pub(crate) struct PlayerBar {
 
 impl PlayerBar {
     pub fn new(playback: Entity<Playback>, queue: Entity<Queue>, cx: &mut Context<Self>) -> Self {
-        let library = Audify::global(cx).library.clone();
-        let settings = Audify::global(cx).settings.clone();
-        let devices = Audify::global(cx).devices.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
+        let devices = Newtty Tunes::global(cx).devices.clone();
         cx.observe(&playback, |_, _, cx| cx.notify()).detach();
         cx.observe(&devices, |_, _, cx| cx.notify()).detach();
         cx.observe(&queue, |_, _, cx| cx.notify()).detach();
@@ -466,7 +466,7 @@ impl PlayerBar {
     /// The height the workspace reserves, shared by the overlay's bottom scroll clearance.
     pub(crate) fn height(window: &Window, cx: &gpui::App) -> Pixels {
         let theme = *cx.theme();
-        let layout = Audify::global(cx).settings.read(cx).player_bar_layout();
+        let layout = Newtty Tunes::global(cx).settings.read(cx).player_bar_layout();
         let height = match (Self::stacked(window, layout), layout) {
             (true, _) => theme.metrics.player_bar + theme.metrics.pad * 3.,
             (false, PlayerBarLayout::Compact) => theme.metrics.row + theme.metrics.pad * 2.,
@@ -498,8 +498,8 @@ impl Render for PlayerBar {
         // the Sessions button stands with the panel buttons, one gap apart like them, and takes no
         // gap of its own while it draws nothing or the listener hid it
         let picker = self.settings.read(cx).sessions_button()
-            && (Audify::global(cx).devices.read(cx).available()
-                || Audify::global(cx).listening.read(cx).available(cx));
+            && (Newtty Tunes::global(cx).devices.read(cx).available()
+                || Newtty Tunes::global(cx).listening.read(cx).available(cx));
         let buttons = div()
             .flex()
             .flex_none()

@@ -16,20 +16,20 @@ const RELEASES: &str = "https://api.github.com/repos/sachit1751-art/Audify/relea
 const SUMS: &str = "SHA256SUMS";
 /// What the nightly workflow puts before the version label in the nightly release's title.
 const NIGHTLY_TITLE: &str = "Nightly ";
-/// The version this build shows and reports. The nightly workflow sets `AUDIFY_VERSION` at
+/// The version this build shows and reports. The nightly workflow sets `NEWTTY_VERSION` at
 /// compile time to a label such as `0.44.2-nightly.20261026`, and every other build falls back
 /// to the Cargo version.
-pub const VERSION: &str = match option_env!("AUDIFY_VERSION") {
+pub const VERSION: &str = match option_env!("NEWTTY_VERSION") {
     Some(version) => version,
     None => env!("CARGO_PKG_VERSION"),
 };
 const AGENT: &str = concat!(
-    "audify/",
+    "newtty/",
     env!("CARGO_PKG_VERSION"),
     " (https://github.com/sachit1751-art/Audify)"
 );
 
-/// The builds Audify updates to. Stable follows tagged releases, and Nightly follows the build
+/// The builds Newtty Tunes updates to. Stable follows tagged releases, and Nightly follows the build
 /// of main the nightly workflow publishes every night.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Channel {
@@ -79,7 +79,7 @@ impl Channel {
     }
 }
 
-/// Whether this copy of Audify installs its own updates, which is when a channel can be chosen.
+/// Whether this copy of Newtty Tunes installs its own updates, which is when a channel can be chosen.
 /// A copy a package manager installed, or a portable one, does not.
 pub fn updates_itself() -> bool {
     Install::current().updates_itself()
@@ -108,7 +108,7 @@ pub struct Updates {
     http: reqwest::Client,
     io: Io,
     task: Option<Task<()>>,
-    /// The channel chosen in settings when Audify last looked, so a different choice looks again.
+    /// The channel chosen in settings when Newtty Tunes last looked, so a different choice looks again.
     channel: Channel,
     _settings: Subscription,
 }
@@ -335,7 +335,7 @@ async fn download(
         .error_for_status()
         .context("the update is missing")?;
 
-    let path = std::env::temp_dir().join(format!("audify-{version}-{}", package.name));
+    let path = std::env::temp_dir().join(format!("newtty-{version}-{}", package.name));
     let mut file = std::fs::File::create(&path).context("cannot keep the update")?;
     let mut hasher = Sha256::new();
     while let Some(chunk) = response.chunk().await.context("cannot read the update")? {

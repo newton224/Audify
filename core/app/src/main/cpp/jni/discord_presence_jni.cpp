@@ -12,7 +12,7 @@
 
 namespace {
 
-constexpr uint64_t kAudifyApplicationId = 1571895598062506015ULL;
+constexpr uint64_t kNewttyTunesApplicationId = 1571895598062506015ULL;
 std::unique_ptr<discordpp::Client> g_client;
 
 std::optional<std::string> ToOptionalString(JNIEnv* env, jstring value) {
@@ -51,7 +51,7 @@ void AddButton(
 }  // namespace
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_music_audify_data_discord_DiscordSocialPresence_nativeInitialize(
+Java_com_newtty_tunes_data_discord_DiscordSocialPresence_nativeInitialize(
     JNIEnv*, jobject, jlong applicationId
 ) {
     if (g_client) return JNI_TRUE;
@@ -67,7 +67,7 @@ Java_com_music_audify_data_discord_DiscordSocialPresence_nativeInitialize(
                     : severity == discordpp::LoggingSeverity::Warning
                         ? ANDROID_LOG_WARN
                         : ANDROID_LOG_INFO;
-                __android_log_print(priority, "AudifyDiscordSDK", "%s", message.c_str());
+                __android_log_print(priority, "NewttyTunesDiscordSDK", "%s", message.c_str());
             },
 #ifdef NDEBUG
             discordpp::LoggingSeverity::Warning
@@ -76,9 +76,9 @@ Java_com_music_audify_data_discord_DiscordSocialPresence_nativeInitialize(
 #endif
         );
         g_client->SetApplicationId(
-            applicationId > 0 ? static_cast<uint64_t>(applicationId) : kAudifyApplicationId
+            applicationId > 0 ? static_cast<uint64_t>(applicationId) : kNewttyTunesApplicationId
         );
-        __android_log_print(ANDROID_LOG_INFO, "AudifyDiscord", "Discord Social SDK client initialized");
+        __android_log_print(ANDROID_LOG_INFO, "NewttyTunesDiscord", "Discord Social SDK client initialized");
         return JNI_TRUE;
     } catch (...) {
         g_client.reset();
@@ -87,7 +87,7 @@ Java_com_music_audify_data_discord_DiscordSocialPresence_nativeInitialize(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_music_audify_data_discord_DiscordSocialPresence_nativeUpdate(
+Java_com_newtty_tunes_data_discord_DiscordSocialPresence_nativeUpdate(
     JNIEnv* env,
     jobject,
     jstring details,
@@ -114,7 +114,7 @@ Java_com_music_audify_data_discord_DiscordSocialPresence_nativeUpdate(
     // generic registered fallback label (currently shown as "Game").
     // This remains a Playing activity; the Social SDK does not support using
     // the Spotify-only Listening presentation for third-party integrations.
-    activity.SetName("Audify");
+    activity.SetName("Newtty Tunes");
     activity.SetDetails(ToOptionalString(env, details));
     activity.SetState(ToOptionalString(env, state));
     activity.SetDetailsUrl(ToOptionalString(env, detailsUrl));
@@ -145,15 +145,15 @@ Java_com_music_audify_data_discord_DiscordSocialPresence_nativeUpdate(
 
     // Do not call Client::Connect(): on Android 1.10+ this uses the signed-in
     // Discord app's unauthenticated RPC transport and requires no user token.
-    __android_log_print(ANDROID_LOG_DEBUG, "AudifyDiscord", "Dispatching Rich Presence update");
+    __android_log_print(ANDROID_LOG_DEBUG, "NewttyTunesDiscord", "Dispatching Rich Presence update");
     g_client->UpdateRichPresence(std::move(activity), [](discordpp::ClientResult result) {
         if (result.Successful()) {
-            __android_log_print(ANDROID_LOG_INFO, "AudifyDiscord", "Discord RPC update callback succeeded");
+            __android_log_print(ANDROID_LOG_INFO, "NewttyTunesDiscord", "Discord RPC update callback succeeded");
         } else {
             const std::string error = result.Error();
             __android_log_print(
                 ANDROID_LOG_WARN,
-                "AudifyDiscord",
+                "NewttyTunesDiscord",
                 "Discord RPC update callback failed (code=%d retryable=%d): %s",
                 result.ErrorCode(),
                 result.Retryable() ? 1 : 0,
@@ -164,11 +164,11 @@ Java_com_music_audify_data_discord_DiscordSocialPresence_nativeUpdate(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_music_audify_data_discord_DiscordSocialPresence_nativeClear(JNIEnv*, jobject) {
+Java_com_newtty_tunes_data_discord_DiscordSocialPresence_nativeClear(JNIEnv*, jobject) {
     if (g_client) g_client->ClearRichPresence();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_music_audify_data_discord_DiscordSocialPresence_nativeRunCallbacks(JNIEnv*, jobject) {
+Java_com_newtty_tunes_data_discord_DiscordSocialPresence_nativeRunCallbacks(JNIEnv*, jobject) {
     discordpp::RunCallbacks();
 }

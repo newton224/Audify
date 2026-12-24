@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
 

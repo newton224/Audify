@@ -41,11 +41,11 @@ pub struct Cache {
 }
 
 impl Cache {
-    /// `$XDG_CACHE_HOME/audify/cache.sqlite` and equivalent on Windows.
+    /// `$XDG_CACHE_HOME/newtty/cache.sqlite` and equivalent on Windows.
     pub fn standard() -> Self {
         let dir = dirs::cache_dir()
             .unwrap_or_else(std::env::temp_dir)
-            .join("audify");
+            .join("newtty");
         Self::at(dir.join("cache.sqlite"))
     }
 

@@ -17,7 +17,7 @@ use std::time::Instant;
 
 use gpui::prelude::*;
 use gpui::{App, Context, Hsla, Pixels, Render, Rgba, Task, Window, div};
-use state::Audify;
+use state::Newtty Tunes;
 use ui::{ActiveTheme as _, CoverPalette, Theme};
 
 use crate::shared::adaptive;
@@ -52,7 +52,7 @@ struct Sampled {
 
 impl Ambient {
     pub(crate) fn new(cx: &mut Context<Self>) -> Self {
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
         // Turning the drift back on has no frame of its own to land in: with
         // motion off nothing asks for one.
         cx.observe(&settings, |_, _, cx| cx.notify()).detach();
@@ -205,7 +205,7 @@ impl Render for Ambient {
         // fullscreen stops redrawing once settled. Either the system preference
         // or the setting of its own is enough to stop it.
         let animates =
-            ui::motion::animates(cx) && Audify::global(cx).settings.read(cx).ambient_motion();
+            ui::motion::animates(cx) && Newtty Tunes::global(cx).settings.read(cx).ambient_motion();
         // The drift asks for the next frame off the display's own clock rather than a timer of
         // its own. A timer is never in phase with the refresh, so slow motion lands on one
         // vsync, skips the next and doubles the one after, which reads as a twitch.
@@ -250,13 +250,13 @@ impl Render for Ambient {
 /// Whether the ambient background is on. Fullscreen reads it for the frosted
 /// glass on its controls as well, which only has the field to blur.
 pub(crate) fn shown(cx: &App) -> bool {
-    Audify::global(cx).settings.read(cx).ambient()
+    Newtty Tunes::global(cx).settings.read(cx).ambient()
 }
 
 /// The radius of the window's own corners, where the chrome rounds them.
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 fn window_radius(window: &Window, cx: &App) -> Option<Pixels> {
-    crate::chrome::window_radius(Audify::global(cx).settings.read(cx), cx, window)
+    crate::chrome::window_radius(Newtty Tunes::global(cx).settings.read(cx), cx, window)
 }
 
 #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]

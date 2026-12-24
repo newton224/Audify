@@ -142,7 +142,7 @@ def wanted(slot):
 def fetch(prefix, names):
     query = urllib.parse.urlencode({"icons": ",".join(sorted(set(names)))})
     ask = urllib.request.Request(
-        f"{API}/{prefix}.json?{query}", headers={"User-Agent": "audify-fetch-icons"}
+        f"{API}/{prefix}.json?{query}", headers={"User-Agent": "newtty-fetch-icons"}
     )
     with urllib.request.urlopen(ask, timeout=60) as answer:
         return json.load(answer)

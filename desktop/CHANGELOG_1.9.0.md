@@ -2,10 +2,10 @@
 
 ### Added
 
-- First Audify-branded Windows desktop installer and application identity.
+- First Newtty Tunes-branded Windows desktop installer and application identity.
 - Windows desktop package version aligned with the Android 1.9.0 release.
 
 ### Changed
 
 - Restored the original desktop workspace, sidebar, Home screen and Library layout after reverting the experimental navigation redesign.
-- Regenerated the Windows application icon from the Audify SVG source.
+- Regenerated the Windows application icon from the Newtty Tunes SVG source.

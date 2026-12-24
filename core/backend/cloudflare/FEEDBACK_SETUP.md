@@ -39,6 +39,6 @@ Use GitHub labels to communicate workflow state:
 - No workflow label on an open issue → **Open**
 - Closed with GitHub reason `completed` → **Fixed**; other closed issues → **Closed**
 
-Replies posted to the GitHub issue are displayed in Audify after the user refreshes the report. The app links to the full GitHub conversation for replying; it does not expose an anonymous comment-writing API.
+Replies posted to the GitHub issue are displayed in Newtty Tunes after the user refreshes the report. The app links to the full GitHub conversation for replying; it does not expose an anonymous comment-writing API.
 
 Cloudflare still processes request metadata (including IP address) to deliver and protect the endpoint. This feature does not claim network-level anonymity.

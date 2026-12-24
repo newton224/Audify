@@ -1,13 +1,13 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 
 # Plan 076 — Smart Playlists
 
 **Status: implemented in v1.9.0.**
 
-Implementation is present in `core/app/src/main/java/com/music/audify/data/playlist/SmartPlaylistEngine.kt`, `SmartPlaylistRepository.kt`, `SmartPlaylistStore.kt`, and `ui/screens/SmartPlaylistsScreen.kt`. Unit coverage is in `core/app/src/test/java/com/music/audify/SmartPlaylistEngineTest.kt`.
+Implementation is present in `core/app/src/main/java/com/newtty/tunes/data/playlist/SmartPlaylistEngine.kt`, `SmartPlaylistRepository.kt`, `SmartPlaylistStore.kt`, and `ui/screens/SmartPlaylistsScreen.kt`. Unit coverage is in `core/app/src/test/java/com/newtty/tunes/SmartPlaylistEngineTest.kt`.
 
 ## Outcome
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 # Builds app/src/main/jniLibs/<abi>/libffmpegJNI.so: Media3's FFmpeg audio
 # decoder JNI (ffmpeg_jni.cc, beside this script) statically linked against
 # libavcodec + libavutil from librempeg.
@@ -18,7 +18,7 @@
 # --disable-everything it carries no filters.
 #
 # Run from any bash with GNU make, e.g. MSYS2 on Windows:
-#   D:/msys64/usr/bin/bash.exe -lc "/d/AndroidPorjects/Audify/native/ffmpeg/build.sh"
+#   D:/msys64/usr/bin/bash.exe -lc "/d/AndroidPorjects/NewttyTunes/native/ffmpeg/build.sh"
 # Needs: git, make, a host C compiler (HOST_CC, default gcc — configure only
 # probes it), and an Android NDK (ANDROID_NDK or the one pinned below).
 set -euo pipefail

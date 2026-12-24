@@ -1,4 +1,4 @@
-//! Audify Listen Together: one Cloudflare party shared by Android and desktop. Cross-device
+//! Newtty Tunes Listen Together: one Cloudflare party shared by Android and desktop. Cross-device
 //! playback uses YouTube video IDs; local files and other providers remain local to the client.
 
 mod link;
@@ -73,7 +73,7 @@ struct Mark {
     upcoming: Vec<String>,
 }
 
-/// The listener's Audify Session: the link to the server, the room it reports, and the work of
+/// The listener's Newtty Tunes Session: the link to the server, the room it reports, and the work of
 /// keeping playback here and in the session the same.
 pub struct Listening {
     playback: Entity<Playback>,
@@ -336,7 +336,7 @@ impl Listening {
     }
 
     /// Checks the server at `typed` and keeps it as the listener's own once it answers its health
-    /// check. A toast says how it went, so an address that does not lead to a Audify Sessions
+    /// check. A toast says how it went, so an address that does not lead to a Newtty Tunes Sessions
     /// server is never saved.
     pub fn save_server(&mut self, typed: &str, cx: &mut Context<Self>) {
         let typed = typed.trim().to_owned();

@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // Package presence counts how many app installs are open right now.
 //
 // Each open app sends a small heartbeat every few minutes. The tracker keeps one
@@ -23,7 +23,7 @@ const (
 	Browser
 )
 
-// ParsePlatform accepts only the platforms Audify ships on.
+// ParsePlatform accepts only the platforms Newtty Tunes ships on.
 func ParsePlatform(s string) (Platform, bool) {
 	switch s {
 	case "android":

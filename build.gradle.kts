@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
     repositories {
@@ -33,8 +33,8 @@ plugins {
  * release tag's alone.
  */
 // Keep upgrades monotonic for devices already running versionCode 49.
-extra["audifyVersionCode"] = 54
-extra["audifyVersionName"] = "1.9.8.1"
+extra["newttyVersionCode"] = 54
+extra["newttyVersionName"] = "1.9.8.1"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
@@ -55,4 +55,4 @@ extra["audifyVersionName"] = "1.9.8.1"
  * the phone compares the watch's installed APK with the one it carries, so a
  * beta watch app shows "Update available" as soon as the phone has the release.
  */
-extra["audifyBetaSuffix"] = ""
+extra["newttyBetaSuffix"] = ""

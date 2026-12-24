@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { describe, expect, it } from 'vitest';
 import { parseArtistPage } from './artistPage';
 

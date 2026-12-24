@@ -981,7 +981,7 @@ mod tests {
     #[test]
     fn cache_image_data_deduplication_and_empty() {
         let temp = std::env::temp_dir().join(format!(
-            "audify-img-test-{}",
+            "newtty-img-test-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -1007,7 +1007,7 @@ mod tests {
             return;
         }
         let temp = std::env::temp_dir().join(format!(
-            "audify-webm-test-{}",
+            "newtty-webm-test-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -1039,7 +1039,7 @@ mod tests {
 
     #[test]
     fn a_track_is_dated_by_the_file_it_came_from() {
-        let dir = scratch("audify-wire-test-dated");
+        let dir = scratch("newtty-wire-test-dated");
         let path = dir.join("song.mp3");
         std::fs::write(&path, []).unwrap();
 
@@ -1054,7 +1054,7 @@ mod tests {
 
     #[test]
     fn an_album_is_dated_by_its_newest_track() {
-        let dir = scratch("audify-wire-test-album-dated");
+        let dir = scratch("newtty-wire-test-album-dated");
         let path = dir.join("song.mp3");
         std::fs::write(&path, []).unwrap();
 
@@ -1081,7 +1081,7 @@ mod tests {
 
     #[test]
     fn a_missing_file_has_no_date() {
-        let dir = scratch("audify-wire-test-missing");
+        let dir = scratch("newtty-wire-test-missing");
         assert_eq!(modified_at(&dir.join("gone.mp3")), None);
         std::fs::remove_dir_all(&dir).ok();
     }
@@ -1092,7 +1092,7 @@ mod tests {
         use std::os::windows::ffi::OsStringExt;
 
         log::set_max_level(log::LevelFilter::Warn);
-        let dir = scratch("audify-wire-test-not-unicode");
+        let dir = scratch("newtty-wire-test-not-unicode");
         let name = std::ffi::OsString::from_wide(&[0xd800, 0x2e, 0x6d, 0x70, 0x33]);
         let path = dir.join(name);
         std::fs::write(&path, b"ID3\x04\x00\x00\x00\x00\x00\x00").unwrap();
@@ -1103,7 +1103,7 @@ mod tests {
 
     #[test]
     fn the_release_type_comes_from_the_tags() {
-        let dir = scratch("audify-wire-test-release-type");
+        let dir = scratch("newtty-wire-test-release-type");
         let cases = [
             (
                 "ep.flac",

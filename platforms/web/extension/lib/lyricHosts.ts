@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 /**
  * Lyric providers the page can't reach itself (prompt §10.1): hosts that send
  * no CORS headers (KuGou, Musixmatch, Genius, Apple's catalogue search), and

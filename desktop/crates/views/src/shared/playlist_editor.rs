@@ -5,7 +5,7 @@ use gpui::{
 };
 use i18n::t;
 use music::Playlist;
-use state::{Addition, Audify, CoverEdit, Leaving, Outcome, Shelf, Toasts, cover_problem};
+use state::{Addition, Newtty Tunes, CoverEdit, Leaving, Outcome, Shelf, Toasts, cover_problem};
 use ui::{ActiveTheme as _, Artwork, Button, Modal};
 use ui::{Dismiss, FORM_CONTEXT, Input, Submit};
 
@@ -131,7 +131,7 @@ impl PlaylistEditor {
         match &self.cover {
             CoverEdit::Replace(path) => Some(format!("file://{}", path.display()).into()),
             CoverEdit::Remove => None,
-            CoverEdit::Keep => Audify::global(cx)
+            CoverEdit::Keep => Newtty Tunes::global(cx)
                 .library
                 .read(cx)
                 .playlist(&playlist.id)
@@ -150,7 +150,7 @@ impl PlaylistEditor {
             window.focus(&focus, cx);
         }
         let name = self.name.read(cx).text().trim().to_owned();
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
 
         match edit {
             Edit::Create { addition, shelf } if !name.is_empty() => {
@@ -191,7 +191,7 @@ impl PlaylistEditor {
     /// where the provider takes a cover.
     fn details(&self, playlist: &Playlist, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = *cx.theme();
-        let covers = Audify::global(cx)
+        let covers = Newtty Tunes::global(cx)
             .session
             .read(cx)
             .capabilities_of(Shelf::of(&playlist.id))

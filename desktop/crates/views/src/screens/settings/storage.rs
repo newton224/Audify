@@ -1,7 +1,7 @@
 use gpui::prelude::*;
 use gpui::{AnyElement, App, Context, SharedString, div};
 use i18n::t;
-use state::{Audify, Network};
+use state::{Newtty Tunes, Network};
 use ui::{ActiveTheme as _, Button, Switch};
 
 use super::{Group, SettingsView, Slot};
@@ -55,7 +55,7 @@ impl SettingsView {
         self.row(t!("settings-cache-used"), control.into_any_element())
     }
 
-    /// Offline mode, which keeps Audify to what was downloaded until it is turned off again.
+    /// Offline mode, which keeps Newtty Tunes to what was downloaded until it is turned off again.
     pub(super) fn offline_mode_row(&self, cx: &mut Context<Self>) -> AnyElement {
         let on = Network::offline(cx);
         self.row(
@@ -93,7 +93,7 @@ impl SettingsView {
                         Confirm::ask(
                             Kind::Downloads,
                             |cx| {
-                                let downloads = Audify::global(cx).downloads.clone();
+                                let downloads = Newtty Tunes::global(cx).downloads.clone();
                                 downloads.update(cx, |downloads, cx| downloads.remove_all(cx));
                             },
                             cx,

@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { lazy, Suspense, useEffect } from 'react';
 import { resumeSession } from '@/party/listenTogether';
 import { startPartySync } from '@/party/partySync';
@@ -49,8 +49,8 @@ export function AppShell() {
   if (mobile) {
     banner = (
       <Banner
-        title="Audify is better in the app."
-        detail="Phone browsers can’t run the Audify extension. The Android app has everything."
+        title="Newtty Tunes is better in the app."
+        detail="Phone browsers can’t run the Newtty Tunes extension. The Android app has everything."
         action={
           <a className={bannerButtonClass} href={config.androidAppUrl} target="_blank" rel="noreferrer">
             Get the App
@@ -61,7 +61,7 @@ export function AppShell() {
   } else if (extension.state === 'missing' && !bannerDismissed) {
     banner = (
       <Banner
-        title="Play YouTube Music with the Audify extension."
+        title="Play YouTube Music with the Newtty Tunes extension."
         detail="Playback, YouTube Music sign-in, Spotify and Discord need the extension. Addons and lyrics work without it."
         action={
           <PrefetchLink className={bannerButtonClass} to="/extension">

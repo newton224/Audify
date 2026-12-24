@@ -5,7 +5,7 @@ use gpui::{
 };
 use i18n::t;
 use music::Track;
-use state::{Audify, History, HistoryState, Playback};
+use state::{Newtty Tunes, History, HistoryState, Playback};
 use ui::{
     ActiveTheme as _, Button, Listing as _, Modal, Scrollbar, Scroller, TableDelegate, TableEvent,
     TableState, runtime, table, vacant,
@@ -61,7 +61,7 @@ impl HistoryView {
                 cx,
             )
             .with_history(history.clone())
-            .with_liked(Audify::global(cx).library.clone())
+            .with_liked(Newtty Tunes::global(cx).library.clone())
             .table(cx.weak_entity());
             TableState::new(TableDelegate::new(source, width, cx), cx).follow(scroll)
         });
@@ -76,7 +76,7 @@ impl HistoryView {
             cx.notify();
         })
         .detach();
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         cx.observe(&library, |this, _, cx| {
             this.table.refresh(cx);
             cx.notify();

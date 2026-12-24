@@ -10,7 +10,7 @@ use gpui::{
 use i18n::t;
 use music::{AccountChoice, SignIn, SignInPrompt};
 use router::{Destination, SettingsPage, navigate};
-use state::{Audify, Failure, Scan, SessionState};
+use state::{Newtty Tunes, Failure, Scan, SessionState};
 use ui::{
     ActiveTheme as _, Avatar, Button, HoverFade, Initials, LEADING, Modal, Radio, Skeleton, Text,
     Theme, mix,
@@ -283,14 +283,14 @@ impl SettingsView {
 
     pub(super) fn rescan_local_folder(&mut self, cx: &mut Context<Self>) {
         Scan::global(cx).update(cx, |scan, _| scan.asked());
-        Audify::global(cx)
+        Newtty Tunes::global(cx)
             .library
             .clone()
             .update(cx, |library, cx| library.rescan_local(true, cx));
     }
 
     pub(super) fn remove_local_folder(&mut self, path: String, cx: &mut Context<Self>) {
-        Audify::global(cx)
+        Newtty Tunes::global(cx)
             .library
             .clone()
             .update(cx, |library, cx| {

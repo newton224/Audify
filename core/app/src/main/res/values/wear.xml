@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@array/android_wear_capabilities">
     <!--
-      How the Audify watch app (wearos/) finds this phone. Must match
+      How the Newtty Tunes watch app (wearos/) finds this phone. Must match
       WearProtocol.CAPABILITY_PHONE. Only the watch app of the same package and
       signing key ever sees it, so dev pairs with dev and prod with prod.
     -->
     <string-array name="android_wear_capabilities" translatable="false">
-        <item>audify_phone</item>
+        <item>newtty_phone</item>
     </string-array>
 </resources>

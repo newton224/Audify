@@ -1,10 +1,10 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
-# Audify for Wear OS
+# Newtty Tunes for Wear OS
 
-A watch remote for the Audify phone app: now playing over the player's mesh
+A watch remote for the Newtty Tunes phone app: now playing over the player's mesh
 backdrop, play/pause on the cover with a progress ring (hold it to seek), skip,
 Love where the phone offers it, Up Next, shuffle, repeat, the phone's volume on
 the crown or bezel, an always-on player, and an Output picker covering the
@@ -41,8 +41,8 @@ the same signing key. So the watch app takes the phone app's ids:
 
 | Watch build | Package | Pairs with |
 | --- | --- | --- |
-| `devDebug` | `com.dev.audify` | the phone's `devDebug` (debug key) |
-| `prodRelease` | `com.music.audify` | the phone's `prodRelease` (release key) |
+| `devDebug` | `com.dev.newtty` | the phone's `devDebug` (debug key) |
+| `prodRelease` | `com.newtty.tunes` | the phone's `prodRelease` (release key) |
 
 A watch build only finds a phone build of the same flavor **and** signed with
 the same key. Published production APKs are signed in CI with the repository
@@ -58,22 +58,22 @@ the phone and TV packages; see [`RELEASE_PROCESS.md`](../docs/future%20updates/R
 ./gradlew :wearos:assembleDevDebug :wearos:assembleProdRelease
 ```
 
-APKs land in `platforms/wearos/build/outputs/apk/<flavor>/<type>/AudifyWear-*.apk`.
+APKs land in `platforms/wearos/build/outputs/apk/<flavor>/<type>/NewttyTunesWear-*.apk`.
 To install on a Galaxy Watch, turn on Developer options → ADB debugging and
 Wireless debugging on the watch, then:
 
 ```bash
 adb pair <watch-ip>:<pairing-port>
 adb connect <watch-ip>:<port>
-adb -s <watch-ip>:<port> install -r platforms/wearos/build/outputs/apk/dev/debug/AudifyWear-dev-debug.apk
+adb -s <watch-ip>:<port> install -r platforms/wearos/build/outputs/apk/dev/debug/NewttyTunesWear-dev-debug.apk
 ```
 
-The phone needs a Audify build that includes `WearBridge` (anything from this
+The phone needs a Newtty Tunes build that includes `WearBridge` (anything from this
 change on), from the same flavor and signed with the same key.
 
 Debug builds are shrunk and non-debuggable, because an un-R8'd, debuggable
 Compose app is noticeably slower on a watch CPU. To get a debugger back, pass
-`-Paudify.wearDebuggable=true`.
+`-Pnewtty.wearDebuggable=true`.
 ---
 
 > **Audify** — made by [Sachit](https://github.com/sachit1751-art).

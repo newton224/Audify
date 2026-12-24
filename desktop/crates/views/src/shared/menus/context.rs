@@ -6,7 +6,7 @@ use i18n::t;
 use music::{Album, GenreItem, MediaKind, Playlist, SavedArtist, Track};
 use router::{Destination, navigate};
 use state::{
-    Addition, Audify, Collection, Detail, History, Library, Origin, Outcome, Playback, Progress,
+    Addition, Newtty Tunes, Collection, Detail, History, Library, Origin, Outcome, Playback, Progress,
     QueuePlacement, Shelf, Toasts,
 };
 use ui::{
@@ -198,7 +198,7 @@ impl ItemMenu {
         lead: Vec<MenuItem>,
         cx: &App,
     ) -> Menu {
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         let playlists: Vec<Playlist> = library
             .read(cx)
             .state(shelf)
@@ -377,7 +377,7 @@ impl ItemMenu {
         );
         // A provider that lists no station tracks gets no station item at all, rather than one
         // that plays the seed and stops.
-        let stations = Audify::global(cx).session.read(cx).capabilities().radio;
+        let stations = Newtty Tunes::global(cx).session.read(cx).capabilities().radio;
         let radio = match (many || !stations, track.id.is_some() && track.playable) {
             (true, _) => None,
             (false, true) => {
@@ -386,7 +386,7 @@ impl ItemMenu {
                     MenuItem::new("song-radio", t!("menu-radio"))
                         .icon("icons/radio.svg")
                         .on_click(move |_, _, cx| {
-                            let playback = Audify::global(cx).playback.clone();
+                            let playback = Newtty Tunes::global(cx).playback.clone();
                             playback.update(cx, |playback, cx| playback.play_radio(&track, cx));
                         }),
                 )
@@ -560,7 +560,7 @@ fn queue_item(
     }
     let queued = queued.to_vec();
     item.on_click(move |_, _, cx| {
-        let playback = Audify::global(cx).playback.clone();
+        let playback = Newtty Tunes::global(cx).playback.clone();
         playback.update(cx, |playback, cx| {
             playback.enqueue_tracks(queued.clone(), None, placement, cx);
         });
@@ -725,8 +725,8 @@ impl RenderOnce for Tiles {
 /// The pin tile, lit while the item is pinned. It is disabled for an item whose provider the
 /// app cannot name again after a restart.
 fn pin_tile(pin: Pin, cx: &App) -> Tile {
-    let pins = Audify::global(cx).pins.clone();
-    let known = Audify::global(cx)
+    let pins = Newtty Tunes::global(cx).pins.clone();
+    let known = Newtty Tunes::global(cx)
         .session
         .read(cx)
         .slug_for(&pin.id)
@@ -772,9 +772,9 @@ fn track_tiles(
     pin: Option<Pin>,
     cx: &App,
 ) -> Vec<Tile> {
-    let audify = Audify::global(cx);
-    let library = audify.library.clone();
-    let editable = audify.session.read(cx).shape_of(shelf).editable();
+    let newtty = Newtty Tunes::global(cx);
+    let library = newtty.library.clone();
+    let editable = newtty.session.read(cx).shape_of(shelf).editable();
     let state = library.read(cx);
     let actionable = |pending: fn(&Library, &str) -> bool| -> Vec<Track> {
         tracks
@@ -895,8 +895,8 @@ fn download_tile(
 /// left running. Nothing shows for a provider that cannot download, unless something is there
 /// to remove.
 fn track_download_tile(tracks: &[Track], ids: &[String], cx: &App) -> Option<Tile> {
-    let audify = Audify::global(cx);
-    let downloads = audify.downloads.clone();
+    let newtty = Newtty Tunes::global(cx);
+    let downloads = newtty.downloads.clone();
     let state = downloads.read(cx);
     let states: Vec<Option<Progress>> = ids.iter().map(|id| state.track(id)).collect();
     let progress = match () {
@@ -906,7 +906,7 @@ fn track_download_tile(tracks: &[Track], ids: &[String], cx: &App) -> Option<Til
         () if states.contains(&Some(Progress::Failed)) => Some(Progress::Failed),
         () => None,
     };
-    if progress.is_none() && !audify.session.read(cx).capabilities().downloads {
+    if progress.is_none() && !newtty.session.read(cx).capabilities().downloads {
         return None;
     }
     let done = match ids {
@@ -946,10 +946,10 @@ fn set_download_tile(saved: Saved, cx: &App) -> Option<Tile> {
     if music::is_local_id(&id) {
         return None;
     }
-    let audify = Audify::global(cx);
-    let downloads = audify.downloads.clone();
+    let newtty = Newtty Tunes::global(cx);
+    let downloads = newtty.downloads.clone();
     let progress = downloads.read(cx).set(kind, &id);
-    if progress.is_none() && !audify.session.read(cx).capabilities().downloads {
+    if progress.is_none() && !newtty.session.read(cx).capabilities().downloads {
         return None;
     }
     let done = Some(downloads.read(cx).share(kind, &id));
@@ -970,8 +970,8 @@ fn set_download_tile(saved: Saved, cx: &App) -> Option<Tile> {
 /// The tiles of an album menu: the favorite, the library where it is apart from the favorites,
 /// the download and the pin.
 fn album_tiles(album: &Album, cx: &App) -> Vec<Tile> {
-    let audify = Audify::global(cx);
-    let library = audify.library.clone();
+    let newtty = Newtty Tunes::global(cx);
+    let library = newtty.library.clone();
     let state = library.read(cx);
     let saved = state.saved_album(&album.id);
     let heart = heart_tile(saved)
@@ -981,13 +981,13 @@ fn album_tiles(album: &Album, cx: &App) -> Vec<Tile> {
             tile.on_click(move |_, cx| match saved {
                 true => Confirm::albums(vec![album.clone()], cx),
                 false => {
-                    let library = Audify::global(cx).library.clone();
+                    let library = Newtty Tunes::global(cx).library.clone();
                     library.update(cx, |library, cx| library.toggle_album(album.clone(), cx));
                 }
             })
         });
 
-    let editable = audify
+    let editable = newtty
         .session
         .read(cx)
         .shape_of(Shelf::of(&album.id))
@@ -1055,14 +1055,14 @@ pub(crate) fn album_menu(
 /// The tiles of an artist menu: the follow heart where the provider can follow artists, and the
 /// pin.
 fn artist_tiles(artist: &SavedArtist, cx: &App) -> Vec<Tile> {
-    let audify = Audify::global(cx);
-    let follow = audify
+    let newtty = Newtty Tunes::global(cx);
+    let follow = newtty
         .session
         .read(cx)
         .capabilities()
         .follow_artists
         .then(|| {
-            let state = audify.library.read(cx);
+            let state = newtty.library.read(cx);
             let saved = state.saved_artist(&artist.id);
             heart_tile(saved)
                 .closes(saved && !Confirm::unstarring(&artist.id, cx))
@@ -1071,7 +1071,7 @@ fn artist_tiles(artist: &SavedArtist, cx: &App) -> Vec<Tile> {
                     tile.on_click(move |_, cx| match saved {
                         true => Confirm::artists(vec![artist.clone()], cx),
                         false => {
-                            let library = Audify::global(cx).library.clone();
+                            let library = Newtty Tunes::global(cx).library.clone();
                             library.update(cx, |library, cx| {
                                 library.toggle_artist(artist.clone(), cx)
                             });
@@ -1136,7 +1136,7 @@ pub(crate) fn artist_menu(
 /// the download and the pin.
 fn playlist_tiles(playlist: &Playlist, cx: &App) -> Vec<Tile> {
     let kept = (!playlist.owned).then(|| {
-        let saved = Audify::global(cx)
+        let saved = Newtty Tunes::global(cx)
             .library
             .read(cx)
             .playlist(&playlist.id)
@@ -1158,7 +1158,7 @@ fn playlist_tiles(playlist: &Playlist, cx: &App) -> Vec<Tile> {
         .on_click(move |_, cx| match saved {
             true => Confirm::playlists(vec![playlist.id.clone()], cx),
             false => {
-                let library = Audify::global(cx).library.clone();
+                let library = Newtty Tunes::global(cx).library.clone();
                 library.update(cx, |library, cx| {
                     library.add_playlist_to_library(playlist.clone(), cx)
                 });
@@ -1191,7 +1191,7 @@ pub(crate) fn playlist_menu(playlist: Playlist, playback: Entity<Playback>, cx: 
         .on_click({
             let id = id.clone();
             move |_, _, cx| {
-                let library = Audify::global(cx).library.clone();
+                let library = Newtty Tunes::global(cx).library.clone();
                 library.update(cx, |library, cx| {
                     library.set_playlist_public(id.clone(), !public, cx)
                 });
@@ -1252,7 +1252,7 @@ pub(crate) fn item_menu(
     playback: Entity<Playback>,
     cx: &App,
 ) -> Menu {
-    let library = Audify::global(cx).library.clone();
+    let library = Newtty Tunes::global(cx).library.clone();
     let built = match pin.kind {
         PinKind::Album => library
             .read(cx)
@@ -1386,8 +1386,8 @@ fn transport_items(pin: &Pin, playback: Entity<Playback>) -> Vec<MenuItem> {
 /// Pins or unpins anything the app can open. Every context menu carries it, and the provider
 /// that keeps pins of its own is told alongside the local list.
 pub(crate) fn pin_action(pin: &Pin, cx: &App) -> MenuItem {
-    let pins = Audify::global(cx).pins.clone();
-    let session = Audify::global(cx).session.clone();
+    let pins = Newtty Tunes::global(cx).pins.clone();
+    let session = Newtty Tunes::global(cx).session.clone();
     let known = session.read(cx).slug_for(&pin.id).is_some();
     let pinned = pins.read(cx).holds(pin, cx);
     let held = pin.clone();
@@ -1415,7 +1415,7 @@ fn media_kind(kind: PinKind) -> MediaKind {
 }
 
 fn saved_track(id: &str, cx: &App) -> Option<Track> {
-    Audify::global(cx)
+    Newtty Tunes::global(cx)
         .library
         .read(cx)
         .state(Shelf::of(id))
@@ -1444,7 +1444,7 @@ fn share_link(kind: MediaKind, id: Option<&str>, cx: &App) -> Result<String, &'s
         return Err("menu-copy-link-none");
     };
     let local = music::is_local_id(id);
-    let session = Audify::global(cx).session.read(cx);
+    let session = Newtty Tunes::global(cx).session.read(cx);
     let client = match local {
         true => session.local_client(),
         false => session.client(),

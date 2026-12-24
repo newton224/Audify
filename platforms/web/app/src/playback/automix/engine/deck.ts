@@ -1,9 +1,9 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // Adapted from AutoMix's src/lib/engine/deck.ts (https://github.com/heydavidf/automix),
 // Copyright (C) 2026 David Finnegan. AGPL-3.0-only: see ../LICENSE and ../NOTICE.md.
 //
-// Audify: AutoMix's deck is a signalsmith-stretch worklet over a decoded
+// Newtty Tunes: AutoMix's deck is a signalsmith-stretch worklet over a decoded
 // buffer. Here it is one of the player's two <audio> elements (Shaka-fed),
 // routed through Web Audio. The public surface is AutoMix's, so the
 // transition scheduler runs unchanged: a Timeline mirror of every scheduled
@@ -53,7 +53,7 @@ export class Deck {
   readonly gain: GainNode;
   /** The player's plain-crossfade share and nothing else; AutoMix never touches it. */
   readonly fader: GainNode;
-  /** Audify: the filter mix's high- and low-pass, open (inaudible) except during one. */
+  /** Newtty Tunes: the filter mix's high- and low-pass, open (inaudible) except during one. */
   readonly sweep: { highpass: BiquadFilterNode; lowpass: BiquadFilterNode };
   readonly timeline = new Timeline();
   loaded: LoadedTrackMeta | null = null;
@@ -120,7 +120,7 @@ export class Deck {
   }
 
   /**
-   * Audify: anchor() from the median of several readings (the element's
+   * Newtty Tunes: anchor() from the median of several readings (the element's
    * clock moves in audio-callback steps), for a handover that has to land on
    * the element's real position: the loop mix.
    */

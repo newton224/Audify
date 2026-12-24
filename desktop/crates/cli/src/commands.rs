@@ -5,9 +5,9 @@ use serde::{Deserialize, Serialize};
 
 /// Type of possible CLI commands: whether is can be executed right there or needs to be sent as request
 pub enum CommandType {
-    /// Plain `audify` or `audify <paths|links>`: claims the instance or hands the items over.
+    /// Plain `newtty` or `newtty <paths|links>`: claims the instance or hands the items over.
     Launch(Vec<String>),
-    /// Answered by this process alone, whether or not Audify runs.
+    /// Answered by this process alone, whether or not Newtty Tunes runs.
     Local(Local),
     /// Sent to the running instance, which is started first if the request allows it. The
     /// answer is printed in `Format`.
@@ -23,13 +23,13 @@ pub enum Format {
     Json,
 }
 
-/// Local CLI commands that can be executed without `Audify` running or requesting is's socket
+/// Local CLI commands that can be executed without `Newtty Tunes` running or requesting is's socket
 pub enum Local {
-    /// Prints the completion script for a shell. Stands for `audify completions <shell>`
+    /// Prints the completion script for a shell. Stands for `newtty completions <shell>`
     Completions(Shell),
 }
 
-/// CLI commands that need to sent request to the running `Audify` application
+/// CLI commands that need to sent request to the running `Newtty Tunes` application
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Request {
@@ -39,12 +39,12 @@ pub enum Request {
     Queue(QueueCommand),
     /// Commands serving provider manipulation
     Provider(ProviderCommand),
-    /// A search on the current provider. Stands for `audify search <query>`
+    /// A search on the current provider. Stands for `newtty search <query>`
     Search(SearchQuery),
     /// What plays, sent again every time it changes, until the command line hangs up. Stands
-    /// for `audify watch`
+    /// for `newtty watch`
     Watch(Watch),
-    /// Commands serving Audify Session, listening together with other Audify apps
+    /// Commands serving Newtty Tunes Session, listening together with other Newtty Tunes apps
     Session(SessionCommand),
 }
 
@@ -56,7 +56,7 @@ impl Request {
     }
 }
 
-/// How `audify watch` follows what plays.
+/// How `newtty watch` follows what plays.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Watch {
     /// Also a line every second while a track plays, for a clock. Stands for `--position`
@@ -86,28 +86,28 @@ pub enum Kind {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum PlaybackCommand {
-    /// Triggers current playback's Play. Stands for `audify play`
+    /// Triggers current playback's Play. Stands for `newtty play`
     Play,
-    /// Pauses current playback. Stands for `audify pause`
+    /// Pauses current playback. Stands for `newtty pause`
     Pause,
-    /// Pauses what plays, or resumes what is paused. Stands for `audify toggle`
+    /// Pauses what plays, or resumes what is paused. Stands for `newtty toggle`
     Toggle,
-    /// Plays next song in the queue. Stands for `audify next`
+    /// Plays next song in the queue. Stands for `newtty next`
     Next,
-    /// Plays previous song in the queue. Stands for `audify prev`
+    /// Plays previous song in the queue. Stands for `newtty prev`
     Previous,
-    /// Puts current playback's slider on provided procentage (0% is start, 100% is end of the track). Stands for `audify seek N`, where N is in [0, 100]
+    /// Puts current playback's slider on provided procentage (0% is start, 100% is end of the track). Stands for `newtty seek N`, where N is in [0, 100]
     Seek(u8),
     /// Moves the current track to a time or by a step from where it is, in whole seconds and
-    /// held inside the track. Stands for `audify seek 1:30`, `audify seek +10` or `audify seek -10`
+    /// held inside the track. Stands for `newtty seek 1:30`, `newtty seek +10` or `newtty seek -10`
     SeekTime(Time),
-    /// Returns current track's information. Stands for `audify current`
+    /// Returns current track's information. Stands for `newtty current`
     CurrentTrack,
-    /// Returns or sets volume in order to `Switch`. Stands for `audify volume < +/-N|N >`
+    /// Returns or sets volume in order to `Switch`. Stands for `newtty volume < +/-N|N >`
     Volume(Option<Level>),
-    /// Returns or sets playback shuffle in order to `Switch`. Stands for `audify shuffle <on|off|toggle>`
+    /// Returns or sets playback shuffle in order to `Switch`. Stands for `newtty shuffle <on|off|toggle>`
     Shuffle(Option<Switch>),
-    /// Returns or sets playback repeat in order to `Repeat`. Stands for `audify repeat <off|all|one>`
+    /// Returns or sets playback repeat in order to `Repeat`. Stands for `newtty repeat <off|all|one>`
     Repeat(Option<Repeat>),
 }
 
@@ -116,25 +116,25 @@ pub enum PlaybackCommand {
 #[serde(rename_all = "kebab-case")]
 pub enum ProviderCommand {
     /// Lists every provider, whether it has an account and which one is current. Stands for
-    /// `audify providers`
+    /// `newtty providers`
     List,
     /// Returns the current provider's slug, or switches to the one named, which has to have an
-    /// account. Stands for `audify provider [slug]`
+    /// account. Stands for `newtty provider [slug]`
     Current(Option<String>),
 }
 
-/// Commands serving Audify Session
+/// Commands serving Newtty Tunes Session
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum SessionCommand {
-    /// Returns the session Audify is in, if any. Stands for `audify session`
+    /// Returns the session Newtty Tunes is in, if any. Stands for `newtty session`
     Status,
-    /// Starts a session on the current provider. Stands for `audify session start`
+    /// Starts a session on the current provider. Stands for `newtty session start`
     Start,
     /// Joins the session a six-digit code names, or opens the dialog that takes one when none is
-    /// given. Stands for `audify session join [code]`
+    /// given. Stands for `newtty session join [code]`
     Join(Option<String>),
-    /// Leaves the session, ending it when Audify hosts it. Stands for `audify session leave`
+    /// Leaves the session, ending it when Newtty Tunes hosts it. Stands for `newtty session leave`
     Leave,
 }
 
@@ -142,24 +142,24 @@ pub enum SessionCommand {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum QueueCommand {
-    /// Queues items after the ones queued by hand. Stands for `audify add <items>`
+    /// Queues items after the ones queued by hand. Stands for `newtty add <items>`
     Add(Vec<Item>),
-    /// Queues items right after the current track. Stands for `audify play-next <items>`
+    /// Queues items right after the current track. Stands for `newtty play-next <items>`
     PlayNext(Vec<Item>),
     /// Plays items at once, right after the current track so the rest of the queue follows
-    /// them. Stands for `audify play <items>`
+    /// them. Stands for `newtty play <items>`
     Play(Vec<Item>),
 }
 
-/// Something to queue: a link of the current provider, or a file the running Audify reads.
+/// Something to queue: a link of the current provider, or a file the running Newtty Tunes reads.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Item {
     Link(String),
-    /// Always absolute, since the running Audify sits in another folder.
+    /// Always absolute, since the running Newtty Tunes sits in another folder.
     Path(PathBuf),
-    /// The best hit of this kind for a search on the current provider, the one `audify search`
-    /// lists first. It is queued alone. Stands for `audify add -s <query>`
+    /// The best hit of this kind for a search on the current provider, the one `newtty search`
+    /// lists first. It is queued alone. Stands for `newtty add -s <query>`
     Search {
         text: String,
         kind: Kind,

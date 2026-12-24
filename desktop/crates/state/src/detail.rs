@@ -9,7 +9,7 @@ use music::{
 use tokio::task::AbortHandle;
 
 use crate::{
-    Audify, Io, Library, LibraryEvent, Network, Session, SessionEvent, SessionState, join, mosaic,
+    Newtty Tunes, Io, Library, LibraryEvent, Network, Session, SessionEvent, SessionState, join, mosaic,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -693,7 +693,7 @@ fn playlist_header(playlist: &Playlist) -> Header {
 /// The downloaded copy of an album or playlist, which stands in for its page while the provider
 /// is out of reach.
 fn kept(kind: Collection, id: &str, cx: &App) -> Option<Loaded> {
-    let downloads = cx.try_global::<Audify>()?.downloads.read(cx);
+    let downloads = cx.try_global::<Newtty Tunes>()?.downloads.read(cx);
     match kind {
         Collection::Album => downloads
             .album_detail(id)

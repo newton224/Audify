@@ -127,7 +127,7 @@ mod tests {
 
     #[test]
     fn a_ttml_file_beside_the_track_is_decoded() {
-        let path = track("audify-local-ttml-sidecar", &[]);
+        let path = track("newtty-local-ttml-sidecar", &[]);
         fs::write(path.with_extension("ttml"), TIMED).unwrap();
 
         assert_timed(read(&path).unwrap());
@@ -136,14 +136,14 @@ mod tests {
     #[test]
     fn ttml_in_the_lyrics_tag_is_decoded() {
         let comment = format!("LYRICS={TIMED}");
-        let path = track("audify-local-ttml-tag", &[&comment]);
+        let path = track("newtty-local-ttml-tag", &[&comment]);
 
         assert_timed(read(&path).unwrap());
     }
 
     #[test]
     fn a_broken_ttml_file_falls_back_to_the_tags() {
-        let path = track("audify-local-ttml-broken", &["LYRICS=From the tags"]);
+        let path = track("newtty-local-ttml-broken", &["LYRICS=From the tags"]);
         fs::write(path.with_extension("ttml"), "<tt><body><p begin=\"1.0\">").unwrap();
 
         let Some(Lyrics::Plain { text, .. }) = read(&path).unwrap() else {
@@ -154,7 +154,7 @@ mod tests {
 
     #[test]
     fn a_ttml_file_without_lines_gives_nothing() {
-        let path = track("audify-local-ttml-empty", &[]);
+        let path = track("newtty-local-ttml-empty", &[]);
         fs::write(path.with_extension("ttml"), "<tt><body></body></tt>").unwrap();
 
         assert!(read(&path).unwrap().is_none());

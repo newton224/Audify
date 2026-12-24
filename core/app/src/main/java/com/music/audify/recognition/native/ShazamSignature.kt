@@ -1,5 +1,6 @@
 ﻿// Adapted from Audire (https://github.com/alexmercerind/audire), GPL-3.0-only.
 // Original work: Audire contributors; see THIRD_PARTY_NOTICES.md.
+// Package kept: the prebuilt libshazam_signature_jni.so is bound to this name.
 package com.music.audify.recognition.native
 
 // This class provides JNI binding to Shazam's signature algorithm.

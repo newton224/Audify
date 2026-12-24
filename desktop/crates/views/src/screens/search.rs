@@ -16,7 +16,7 @@ use ui::Input;
 use crate::chrome::Chrome;
 use crate::shared::menus::{ItemMenu, album_menu, artist_menu, playlist_menu};
 use state::{
-    AlbumHit, ArtistHit, Audify, Genres, Hit, Kind, Network, Playback, PlaylistHit, Search,
+    AlbumHit, ArtistHit, Newtty Tunes, Genres, Hit, Kind, Network, Playback, PlaylistHit, Search,
 };
 use ui::ActiveTheme as _;
 use ui::{
@@ -196,7 +196,7 @@ impl SearchView {
         .detach();
         let chrome = Chrome::entity(cx);
         cx.observe(&chrome, |_, _, cx| cx.notify()).detach();
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         cx.observe(&library, |_, _, cx| cx.notify()).detach();
         let current_playback = playback_status(&playback, cx);
         cx.observe(&playback, |this, playback, cx| {
@@ -265,7 +265,7 @@ impl SearchView {
     /// once something is typed.
     fn offers(&self, cx: &App) -> Vec<Offer> {
         if self.typed.trim().is_empty() {
-            return Audify::global(cx)
+            return Newtty Tunes::global(cx)
                 .settings
                 .read(cx)
                 .searches()
@@ -371,7 +371,7 @@ impl SearchView {
     }
 
     fn forget(&mut self, query: &str, cx: &mut Context<Self>) {
-        Audify::global(cx)
+        Newtty Tunes::global(cx)
             .settings
             .clone()
             .update(cx, |settings, cx| settings.forget_search(query, cx));
@@ -1297,7 +1297,7 @@ impl SearchView {
 
 /// Files `query` at the top of the search history.
 fn remember(query: &str, cx: &mut App) {
-    Audify::global(cx)
+    Newtty Tunes::global(cx)
         .settings
         .clone()
         .update(cx, |settings, cx| settings.remember_search(query, cx));
@@ -1378,7 +1378,7 @@ fn menu(
 }
 
 fn album_of(hit: &AlbumHit, cx: &App) -> Album {
-    Audify::global(cx)
+    Newtty Tunes::global(cx)
         .library
         .read(cx)
         .album(&hit.id)
@@ -1401,7 +1401,7 @@ fn album_of(hit: &AlbumHit, cx: &App) -> Album {
 }
 
 fn playlist_of(hit: &PlaylistHit, cx: &App) -> Playlist {
-    Audify::global(cx)
+    Newtty Tunes::global(cx)
         .library
         .read(cx)
         .playlist(&hit.id)
@@ -1423,7 +1423,7 @@ fn playlist_of(hit: &PlaylistHit, cx: &App) -> Playlist {
 
 fn artist_of(hit: &ArtistHit, cx: &App) -> SavedArtist {
     let id = hit.id.clone().unwrap_or_default();
-    Audify::global(cx)
+    Newtty Tunes::global(cx)
         .library
         .read(cx)
         .artist(&id)

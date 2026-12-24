@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { useState, type CSSProperties } from 'react';
 import { sizedArtwork } from '@/lib/artwork';
 

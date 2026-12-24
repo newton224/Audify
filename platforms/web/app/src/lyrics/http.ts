@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import { BridgeCallError } from '@audify/shared/bridge';
+// Project: NEWTTY
+import { BridgeCallError } from '@newtty/shared/bridge';
 import { getBridge } from '@/extension/bridge';
 
 /**
@@ -49,7 +49,7 @@ export function onGranted(listener: () => void): () => void {
 
 /**
  * Asks the extension which refused hosts it may reach now. The grant happens
- * on the extension's own page in another tab, so this runs when Audify's
+ * on the extension's own page in another tab, so this runs when Newtty Tunes's
  * tab comes back.
  */
 export async function recheckGrants(): Promise<void> {

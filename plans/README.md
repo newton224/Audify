@@ -1,8 +1,8 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 -->
-# Audify improvement plans
+# Newtty Tunes improvement plans
 
 This folder is the **execution track**: one self-contained plan file per feature, written so an
 executor with zero session context can implement it. Every plan states its goal, the existing
@@ -19,7 +19,7 @@ of blindly applying.
 
 **Repository context review (2026-12-07, HEAD `438a79ea`):** latest published stable release remains `1.9.4` (`v1.9.4`). Source metadata on `main` is `1.9.7` / versionCode `49`; that source and its release notes are committed, but no APK was built and no GitHub release was published for this update. Do not treat source metadata as a public release. Plan status remains whatever each individual plan explicitly records; reconcile every plan against current source and tests before changing its status. Use `docs/PRODUCT.md` and `docs/DESIGN.md` as the current product/design context.
 
-**Feature audit (2026-11-06, baseline `2ac1c21eff38f718ab5127b6e99a42e4656d68ca`):** Plan 075 adds AUDIFY-owned Shared Playlists. The source audit found existing device-local and YouTube Music playlist paths, but no persistent collaborative playlist service. The Listen Together Go service uses an in-memory PartyStore and accepts client-submitted user identity that it does not independently verify; its party token is scoped to a transient party/device membership. Plan 075 therefore blocks implementation on verified AUDIFY identity, durable transactional storage, and portable provider-aware track references. Audit was read-only through GitHub; local uncommitted changes, deployed infrastructure, and runtime/device behavior were not verified.
+**Feature audit (2026-11-06, baseline `2ac1c21eff38f718ab5127b6e99a42e4656d68ca`):** Plan 075 adds NEWTTY-owned Shared Playlists. The source audit found existing device-local and YouTube Music playlist paths, but no persistent collaborative playlist service. The Listen Together Go service uses an in-memory PartyStore and accepts client-submitted user identity that it does not independently verify; its party token is scoped to a transient party/device membership. Plan 075 therefore blocks implementation on verified NEWTTY identity, durable transactional storage, and portable provider-aware track references. Audit was read-only through GitHub; local uncommitted changes, deployed infrastructure, and runtime/device behavior were not verified.
 
 Scope rules that apply to **every** plan (from the repo's AGENTS.md and project rules):
 
@@ -46,7 +46,7 @@ Only plan files currently present in this directory are listed below. Plans remo
 | [03 - Complete playlist importer](03-selected-02-playlist-importer.md) | Playlist import and portability | **In progress - parser/matcher/preview/rollback implementation and unit tests pass; SAF device verification remains** |
 | [04 - Artist release alerts](04-selected-06-artist-release-alerts.md) | Robust followed-artist release alerts | **Planned - unified scope with 01** |
 | [05 - Advanced search filters](05-selected-13-advanced-search-filters.md) | Capability-aware search filters | **Planned - provider audit required** |
-| [06 - AUDIFY Statistics](06-selected-17-statistics-dashboard.md) | Personal music intelligence | **Planned - aggregate-first; schema changes require approval** |
+| [06 - NEWTTY Statistics](06-selected-17-statistics-dashboard.md) | Personal music intelligence | **Planned - aggregate-first; schema changes require approval** |
 | [07 - Explainable listening recommendations](07-explainable-listening-recommendations.md) | Listening-aware recommendations | **Proposal - ranking owner; radio extension in 079** |
 | [08 - Music recognition](08-music-recognition.md) | Foreground recognition and history | **Proposal - provider/privacy/battery review required** |
 | [09 - Player Studio](09-player-studio.md) | Player layouts, backgrounds, gestures, motion | **Proposal - extend existing player components** |
@@ -68,7 +68,7 @@ Only plan files currently present in this directory are listed below. Plans remo
 | [078 - Cross-service Music Migration](078-cross-service-music-migration.md) | Import supported service exports | **Proposal - companion to 03; 03 owns import pipeline** |
 | [079 - Smart Music Radio](079-smart-music-radio.md) | Endless seed-based listening | **Proposal - companion to 07; 07 owns ranking** |
 | [080 - Home Screen Widgets and Quick Settings](080-home-widgets-quick-settings.md) | External playback controls | **Proposal - reuse MediaSession state** |
-| [081 - Library Backup and Restore](081-library-backup-restore.md) | Portable Audify-owned data | **Proposal - data boundary audit required** |
+| [081 - Library Backup and Restore](081-library-backup-restore.md) | Portable Newtty Tunes-owned data | **Proposal - data boundary audit required** |
 | [082 - Listening Challenges](082-listening-challenges.md) | Optional private discovery prompts | **Proposal - verified local signals only** |
 | [083 - Shareable Music Cards](083-shareable-music-cards.md) | Shareable music artwork cards | **Proposal - rights/deep-link audit required** |
 | [084 - Web reduced-motion feedback](084-web-reduced-motion-feedback.md) | Preserve useful feedback while suppressing nonessential motion | **TODO - HIGH; accessibility foundation** |
@@ -78,13 +78,13 @@ Only plan files currently present in this directory are listed below. Plans remo
 | [088 - Desktop popover entrance](088-desktop-popover-entrance.md) | Trigger-origin-aware popover entrance | **TODO - LOW; independent** |
 | [089 - Android micro-interactions](089-android-micro-interactions.md) | Balanced-premium touch, icon, slider and feedback motion | **Implemented locally; device QA pending** |
 | [090 - Personalization Engine and Control Centre](090-personalization-and-control-center.md) | Appearance, Home layout, player presentation, configurable gestures and personalization profiles | **Planned for v1.9.2; reconcile with Plans 09, 11, 080 and 081 before implementation** |
-| [091 - AUDIFY Identity and Lightweight Social Layer](091-audify-identity-and-social-layer.md) | First-party accounts, profiles, username discovery, follow graph and shared identity foundation | **P0 — FIRST PRIORITY; prerequisite for Plan 075 and Issue #23** |
+| [091 - NEWTTY Identity and Lightweight Social Layer](091-newtty-identity-and-social-layer.md) | First-party accounts, profiles, username discovery, follow graph and shared identity foundation | **P0 — FIRST PRIORITY; prerequisite for Plan 075 and Issue #23** |
 | [092 - Differentiated Listening Experience Roadmap](092-differentiated-listening-experience-roadmap.md) | Umbrella roadmap for personal music identity, intelligent discovery, social music, deeper exploration and cross-device continuity | **Roadmap - reuse Plans 06, 07, 075, 079, 082, 083 and 091; Plan 083 is the easiest first slice** |
 | [Micro Improvements](micro-improvements/README.md) | Ten focused proposals for playback reliability, queue, offline use, search, home personalization, audio, accessibility, onboarding, context-aware listening and recovery | **01 Playback Reliability and 02 Queue Experience are in progress; remaining proposals are not started** |
 
 ## Critical execution priority
 
-**Plan 091 — AUDIFY Identity and Lightweight Social Layer is P0 and the first plan to execute before other new feature work.** It establishes first-party AUDIFY identity and durable social storage. Plan 075 (Collaborative Playlists) is blocked until Plan 091's verified identity and storage prerequisites are complete. This priority does not interrupt unrelated bug fixes, release work, or playback stability.
+**Plan 091 — NEWTTY Identity and Lightweight Social Layer is P0 and the first plan to execute before other new feature work.** It establishes first-party NEWTTY identity and durable social storage. Plan 075 (Collaborative Playlists) is blocked until Plan 091's verified identity and storage prerequisites are complete. This priority does not interrupt unrelated bug fixes, release work, or playback stability.
 
 ## Recommended motion execution order
 

@@ -1,30 +1,30 @@
 <!--
 Copyright (c) 2026 Sachit. All rights reserved.
-Project: AUDIFY
+Project: NEWTTY
 (Header copied from the other files in plans/. Confirm with the maintainer that it is the right one for a contributor's document.)
 -->
 
 # Plan 091 — Phase 0: Audit and Backend Decision (DRAFT)
 
 **Status: decisions recorded in sections 9 and 13 (November 2026). Section 14 lists conflicts with the existing Cloudflare setup that must be resolved before Phase 2. Sections 1 to 8 are the original audit; sections 10 and 11 are the findings and proposals the maintainer responded to.**
-**Parent plan:** [091 — AUDIFY Identity and Lightweight Social Layer](091-audify-identity-and-social-layer.md)
+**Parent plan:** [091 — NEWTTY Identity and Lightweight Social Layer](091-newtty-identity-and-social-layer.md)
 **Related issue:** #23 — User Search & Following System
 
 ## 0. Scope and limits of this audit
 
-- **Baseline:** `upstream/main` at commit `4c0828ce` (tag `v1.9.5`), checked 2026-11-22. The repository now keeps the Android app and the backend under `core/`; paths below use that layout. Android source paths without a prefix (such as `auth/AccountSessions.kt`) are relative to `core/app/src/main/java/com/music/audify/`.
+- **Baseline:** `upstream/main` at commit `4c0828ce` (tag `v1.9.5`), checked 2026-11-22. The repository now keeps the Android app and the backend under `core/`; paths below use that layout. Android source paths without a prefix (such as `auth/AccountSessions.kt`) are relative to `core/app/src/main/java/com/newtty/tunes/`.
 - **Read-only.** Nothing was deployed or modified. This is a code and documentation review only.
 - **Not verified:** the live Cloudflare account and its usage dashboards, whether the Render and Oracle deployments are still running, runtime behaviour on a device, and anything in files I did not open. Where something was not examined it says so.
 - Hosting prices and limits in §4 come from public pricing pages and third-party summaries searched in November 2026. **Re-check them on the vendors' own pages before relying on them.**
 
 ## 1. Findings
 
-### F1. No AUDIFY identity exists on the client
+### F1. No NEWTTY identity exists on the client
 
 - `auth/AccountSessions.kt` models a `GoogleAccountSession`: a captured **web cookie**, plus name, email and a list of `YouTubeProfile`s. `sessionId()` derives the account id from `dataSyncId`, or from a SHA-256 of the cookie.
 - `auth/AuthStore.kt` selects the active session and stores it locally (via `EncryptedPrefs.kt` / `androidx.security:security-crypto`; storage internals not examined in detail).
-- **Consequence:** a cookie is a bearer credential for Google/YouTube, not proof of identity that a third-party server can verify. It must never be sent to an AUDIFY server. Any server-verifiable login therefore has to be **new**, which agrees with Plan 091 §1 and §12.
-- **Naming hazard:** "profile" already means a YouTube profile in the code (`YouTubeProfile`, `AccountProfileSelector.kt`) and a local statistics screen (`ProfileScreen.kt`). A social profile needs a distinct name in code and UI (for example `AudifyProfile`) to avoid confusion.
+- **Consequence:** a cookie is a bearer credential for Google/YouTube, not proof of identity that a third-party server can verify. It must never be sent to an NEWTTY server. Any server-verifiable login therefore has to be **new**, which agrees with Plan 091 §1 and §12.
+- **Naming hazard:** "profile" already means a YouTube profile in the code (`YouTubeProfile`, `AccountProfileSelector.kt`) and a local statistics screen (`ProfileScreen.kt`). A social profile needs a distinct name in code and UI (for example `NewttyTunesProfile`) to avoid confusion.
 
 ### F2. The Go backend is transient and trusts client-supplied identity
 
@@ -44,13 +44,13 @@ Project: AUDIFY
 
 - `shared/` is Kotlin Multiplatform (Android + JVM targets) with Ktor 3.6.1 (core, OkHttp, websockets, content-negotiation) and kotlinx-serialization; see `shared/build.gradle.kts`. Wire models for Listen Together already live in `shared/src/commonMain/.../listentogether/PartyModels.kt`.
 - The Android app uses the same Ktor stack in `data/listentogether/ListenTogether.kt`. The Cloudflare README states Android TV compiles the Android app's source tree, so code added there reaches TV too.
-- **Desktop is a separate Rust app** and does not use the AUDIFY party protocol (it uses Spotify Connect for Jam). A desktop social client would be separate work in Rust.
+- **Desktop is a separate Rust app** and does not use the NEWTTY party protocol (it uses Spotify Connect for Jam). A desktop social client would be separate work in Rust.
 - Room is used locally (`core/app/schemas/.../LocalDatabase/1.json`, `2.json`). Plan 091 §12 rejects local-only storage as the social source of truth, and the plans README forbids Room schema changes without approval. Social data should not touch Room beyond non-sensitive caching, and any such cache needs separate approval.
 
 ### F5. Privacy and operations gaps
 
 - A filename search of the repository found `desktop/PRIVACY.md` but **no privacy policy covering the Android app** (to be confirmed in the live repo). Storing usernames, avatars and a follow graph likely needs one, plus the account deletion and export behaviour that Plan 091 §9 already requires.
-- `DiscordSocialPresence.kt` exists (Discord Social SDK integration). It was **not examined**. It is a different system from an AUDIFY social graph, but a maintainer should confirm there is no overlap in user-facing concepts.
+- `DiscordSocialPresence.kt` exists (Discord Social SDK integration). It was **not examined**. It is a different system from an NEWTTY social graph, but a maintainer should confirm there is no overlap in user-facing concepts.
 
 ## 2. Requirements taken from Plan 091
 
@@ -101,7 +101,7 @@ Whichever is chosen, keep the social domain behind a repository interface (Plan 
 
 ## 5. Proposed shape (for discussion, not decided)
 
-- **Shared domain layer** in `shared/commonMain`: `AudifyProfile`, `FollowState`, `SocialRepository` (interface), and request/response models. Ktor implementation behind the interface.
+- **Shared domain layer** in `shared/commonMain`: `NewttyTunesProfile`, `FollowState`, `SocialRepository` (interface), and request/response models. Ktor implementation behind the interface.
 - **Token storage** reuses the encrypted-storage approach already in `auth/`. Sign-out and account switching are handled consistently.
 - **Android UI first** (search, profile, follow, followers/following), then TV, Wear OS and desktop as Plan 091 §8 describes.
 - Phases follow Plan 091 §10: identity and profile, search, follow graph, client integration, release readiness. One focused PR per phase.
@@ -119,7 +119,7 @@ Whichever is chosen, keep the social domain behind a repository interface (Plan 
 ## 7. Open questions for the maintainer
 
 1. Which backend direction (A, B, C or other)? What monthly cost, if any, is acceptable before launch?
-2. Which sign-in methods should AUDIFY offer (§3)? Is a Google account acceptable as one option, given the plan's provider-independence goal?
+2. Which sign-in methods should NEWTTY offer (§3)? Is a Google account acceptable as one option, given the plan's provider-independence goal?
 3. Separate Worker for social, or the existing one? How should free-plan quota be monitored?
 4. Username rules (length, characters, reserved names) and the default discoverability setting for new profiles.
 5. Who owns moderation, reports and abuse response?
@@ -147,7 +147,7 @@ Recorded from the maintainer's direction for Phase 1. Source: the maintainer's d
 - 3 to 20 characters: letters, digits and underscores only.
 - Matching is case-insensitive; the person's capitalization is kept for display.
 - A username can be changed once every 30 days.
-- System names and official AUDIFY names are reserved.
+- System names and official NEWTTY names are reserved.
 
 ### 9.2 Backend and sign-in
 
@@ -165,7 +165,7 @@ One set of examples, `shared/testvectors/social-v1.json`, is run by both the And
 
 Checked against `upstream/main` before proposing any architecture change.
 
-- **One Worker, `audify-listen-together`** (`core/backend/cloudflare/wrangler.toml`), a single `worker.js` of about 770 lines plus `lifecycle.js`. Bindings: one SQLite-backed Durable Object class (`PartyRoom`). **No D1, KV or R2 binding exists.**
+- **One Worker, `newtty-listen-together`** (`core/backend/cloudflare/wrangler.toml`), a single `worker.js` of about 770 lines plus `lifecycle.js`. Bindings: one SQLite-backed Durable Object class (`PartyRoom`). **No D1, KV or R2 binding exists.**
 - **Existing database setup = SQLite inside Durable Objects.** Room state is one row per room. A singleton Durable Object holds the party directory, presence and the rate limiters (create, join, feedback, authentication). There is no user table and no relational data outside room rows.
 - **Reusable pieces:** CORS and origin handling, per-client rate limiting through the singleton Durable Object, bounded key tables, the `wrangler secret` pattern (the feedback endpoint), and the `node --test` test setup (`lifecycle.test.mjs`, `integration.test.mjs`).
 - **Cloudflare plan:** the README states the account is on Workers Free. It lists, as current Free limits, 100,000 Worker requests per day, 100,000 Durable Object requests per day, 100,000 SQL row writes per day and 5 GB of SQLite storage. Re-verify against the account's dashboard.
@@ -183,7 +183,7 @@ Each item has a proposal. The maintainer decides.
 4. **Free-plan quota.** Anonymous browsing and search-as-you-type each cost requests, and the pool is shared with Listen Together, whose clients already ping every 15 seconds. *Proposal:* a minimum search prefix length and client-side debouncing; per-client rate limits using the existing limiter pattern; short caching of public profile reads; and a decision on whether to move to a paid Workers plan before wide release.
 5. **Public browsing and blocks.** A block cannot apply to someone who is not signed in, so a blocked person can sign out and still view a public profile. This is normal for services with public profiles, but it limits what blocking can promise. *Proposal:* document it, say it in the interface, and treat "who can see this" for sensitive items (a pinned playlist, statistics) as an audience setting that defaults to nobody, not as a block.
 6. **Google sign-in setup.** The app needs Google Cloud OAuth clients: a web client id (the audience the Worker checks) and Android clients registered per signing certificate, which means the debug, release and CI keystores each need their SHA-1 registered. The Worker needs only the public client id and Google's public signing keys, not a client secret. It should require a nonce, verify issuer, audience and expiry, then issue its own revocable session. Accounts are stored as an internal id plus rows in an identities table keyed by provider and the provider's stable subject id, so email and other providers can be added without changing the account model. This is a separate standard sign-in flow; it does not use the existing cookie login.
-7. **Username policy gaps.** (a) When someone renames, is the old name held for a while before anyone else can take it? Without a hold, a name can be taken the day it is released to impersonate its former owner, and two accounts can swap names to bypass the cooldown. *Proposal:* hold released names for the same 30 days. (b) Names such as `audify_support` are not covered by exact-match reservation. *Proposal:* decide whether to reserve names that start with `audify`. (c) The first choice at sign-up does not start the cooldown, and a change of capitalization alone counts as a change. These are the simplest readings of "once every 30 days"; confirm them.
+7. **Username policy gaps.** (a) When someone renames, is the old name held for a while before anyone else can take it? Without a hold, a name can be taken the day it is released to impersonate its former owner, and two accounts can swap names to bypass the cooldown. *Proposal:* hold released names for the same 30 days. (b) Names such as `newtty_support` are not covered by exact-match reservation. *Proposal:* decide whether to reserve names that start with `newtty`. (c) The first choice at sign-up does not start the cooldown, and a change of capitalization alone counts as a change. These are the simplest readings of "once every 30 days"; confirm them.
 8. **Rollback.** The Go service has no database, so rolling back to it removes the social features. *Proposal:* accept this and say so in the rollback notes.
 
 ## 12. Updated acceptance criteria
@@ -203,7 +203,7 @@ Every item is a requirement. A backend implementation of the social layer is not
 11. Account deletion removes the profile, follows, blocks, sessions and avatar, and has a test.
 12. Public profiles may be viewed signed out. The limits of blocking for signed-out visitors are documented here and stated in the interface.
 13. Sensitive content, including pinned playlists and statistics, has an explicit audience control and defaults to private (`Audience.NOBODY`).
-14. A released username is held for 30 days before anyone else can take it. Every name that starts with `audify`, and the other reserved names, is unavailable. Registration does not start the change cooldown, and a capitalization-only change is not a change.
+14. A released username is held for 30 days before anyone else can take it. Every name that starts with `newtty`, and the other reserved names, is unavailable. Registration does not start the change cooldown, and a capitalization-only change is not a change.
 15. The server verifies Google's token signature, issuer, audience, expiry and a server-issued nonce. No OAuth secret, signing key or other credential is committed to the repository.
 16. Search requires a prefix of at least 2 characters, is debounced in the app, is rate limited per client **without** routing through a single global object or sharing Listen Together's limiter tables, and public reads may be cached briefly.
 17. Session tokens are stored only as hashes. Tokens, ID tokens and search queries are never written to logs.
@@ -217,7 +217,7 @@ Every item is a requirement. A backend implementation of the social layer is not
 3. **Quota.** Debounced search, a sensible minimum prefix length, per-client rate limits and short-lived caching. No move to a paid plan without reviewing actual usage and cost first.
 4. **Privacy and blocks.** Public profiles stay publicly viewable; document the limits of blocking for signed-out visitors. Sensitive content has explicit audience controls and defaults to private.
 5. **Authentication.** Permanent internal ids independent of username and email. Verify issuer, audience, expiry and nonce on the server. Never commit OAuth secrets or signing credentials.
-6. **Usernames.** Hold released names for 30 days. Reserve the `audify` namespace. Registration does not start the cooldown. Capitalization-only changes do not count.
+6. **Usernames.** Hold released names for 30 days. Reserve the `newtty` namespace. Registration does not start the cooldown. Capitalization-only changes do not count.
 7. **Rollback.** Document that reverting to the Go service makes social features unavailable. Social data is never silently discarded; define how it is preserved and restored.
 8. **Acceptance criteria.** Every item in section 12 is a requirement, especially server-side authorization, database-enforced username uniqueness, privacy enforcement and shared-vector parity.
 
@@ -226,7 +226,7 @@ Every item is a requirement. A backend implementation of the social layer is not
 Found by reading `core/backend/cloudflare/` on `upstream/main`. Each has a proposal; none is implemented yet.
 
 1. **CORS allows only GET, POST and OPTIONS** (`access-control-allow-methods` in `worker.js`, applied to every route). The social API needs PATCH and DELETE for browser clients. *Proposal:* the social router builds its own CORS headers and the Listen Together ones stay untouched.
-2. **All rate limiting runs through one global object.** Create, join, authentication, feedback and presence limits all go to the single Durable Object named `__audify_global__`, and its `rate_limits` table has a shared entry cap (`JAM_RATE_LIMIT_MAX_ENTRIES`, 10,000 by default) for create, join and auth keys. Social traffic through it would both create the single hot object the maintainer wants to avoid and use up Listen Together's cap, which returns "too many source addresses are being tracked". *Proposal:* social rate limiting uses a separate mechanism, such as Cloudflare's Workers rate limiting binding or counters spread over many keys, and never the same object or table. Check availability and limits on the Free plan before choosing.
+2. **All rate limiting runs through one global object.** Create, join, authentication, feedback and presence limits all go to the single Durable Object named `__newtty_global__`, and its `rate_limits` table has a shared entry cap (`JAM_RATE_LIMIT_MAX_ENTRIES`, 10,000 by default) for create, join and auth keys. Social traffic through it would both create the single hot object the maintainer wants to avoid and use up Listen Together's cap, which returns "too many source addresses are being tracked". *Proposal:* social rate limiting uses a separate mechanism, such as Cloudflare's Workers rate limiting binding or counters spread over many keys, and never the same object or table. Check availability and limits on the Free plan before choosing.
 3. **There is no staging environment.** `wrangler.toml` has one configuration, so any social deploy goes straight to the Worker that serves Listen Together in production. *Proposal:* add a staging environment with its own D1 database, and run migrations there first.
 4. **Tooling is not pinned.** `package.json` has no dependencies and there is no lockfile, and the README says to run `npx wrangler deploy`, so the Wrangler version is whatever `npx` fetches. D1 migrations, the declarative `[exports.PartyRoom]` configuration and local D1 development all depend on the Wrangler version. *Proposal:* add Wrangler as a pinned dev dependency with a lockfile, used by CI and by contributors.
 5. **The Worker's integration suite needs a running server.** It expects a local Worker at `127.0.0.1:8787`, and some cases are skipped against a remote one. *Proposal:* a CI job that installs the pinned Wrangler, starts `wrangler dev`, waits for `/healthz`, runs `npm test` and `npm run test:integration`, and also runs the vectors suite, which needs no server. Today none of these run in CI (section 10).

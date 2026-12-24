@@ -258,7 +258,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
 
-        scalable = assets / "linux" / "audify.svg"
+        scalable = assets / "linux" / "newtty.svg"
         scalable.parent.mkdir(parents=True, exist_ok=True)
         scalable.write_text(round_svg(master, 512), encoding="utf-8")
 
@@ -266,9 +266,9 @@ def main():
             readme_svg(master), encoding="utf-8"
         )
         (assets / "macos").mkdir(parents=True, exist_ok=True)
-        (assets / "macos" / "audify.svg").write_text(readme_svg(master), encoding="utf-8")
+        (assets / "macos" / "newtty.svg").write_text(readme_svg(master), encoding="utf-8")
         (assets / "windows").mkdir(parents=True, exist_ok=True)
-        (assets / "windows" / "audify.svg").write_text(
+        (assets / "windows" / "newtty.svg").write_text(
             rounded_svg(master, 512), encoding="utf-8"
         )
 
@@ -281,7 +281,7 @@ def main():
                 / "hicolor"
                 / f"{pixels}x{pixels}"
                 / "apps"
-                / "audify.png"
+                / "newtty.png"
             )
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(blob)
@@ -294,7 +294,7 @@ def main():
                     squircle_svg(master, pixels), pixels, workdir, f"m{pixels}"
                 )
             icns.append((kind, rendered[pixels]))
-        write_icns(icns, assets / "macos" / "audify.icns")
+        write_icns(icns, assets / "macos" / "newtty.icns")
 
         ico = [
             (
@@ -305,14 +305,14 @@ def main():
         ]
         windows = assets / "windows"
         windows.mkdir(parents=True, exist_ok=True)
-        write_ico(ico, windows / "audify.ico")
+        write_ico(ico, windows / "newtty.ico")
 
         tray = assets / "tray"
         tray.mkdir(parents=True, exist_ok=True)
         for pixels in TRAY_SIZES:
             blob = rasterize(template_svg(master), pixels, workdir, f"t{pixels}")
             (tray / f"template-{pixels}.png").write_bytes(blob)
-        (tray / "audify.png").write_bytes(
+        (tray / "newtty.png").write_bytes(
             rasterize(round_svg(master, 32), 32, workdir, "tray")
         )
 

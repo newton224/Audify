@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import type { SpotifyAuthState, SpotifyPage, SpotifyPlaylist, SpotifyTrack } from '@audify/shared/bridge';
+// Project: NEWTTY
+import type { SpotifyAuthState, SpotifyPage, SpotifyPlaylist, SpotifyTrack } from '@newtty/shared/bridge';
 import { installSpotifyFetchRule } from './rules';
 
 /**
@@ -133,7 +133,7 @@ async function readWebPlayer(): Promise<WebPlayer> {
   const secret = secretsIn(bundle)[0];
   const found = Object.fromEntries(OPERATIONS.map((op) => [op, queryHashIn(bundle, op) ?? queryHashIn(searchChunk, op)]));
   const complete = !!secret && !!clientVersion && OPERATIONS.every((op) => found[op]);
-  if (!complete) console.warn('Audify: Spotify web player read partially', { clientVersion: !!clientVersion, secret: secret?.version, found });
+  if (!complete) console.warn('Newtty Tunes: Spotify web player read partially', { clientVersion: !!clientVersion, secret: secret?.version, found });
   return {
     clientVersion: clientVersion || '1.2.77.0',
     secret: secret ?? KNOWN_SECRET,

@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import { create } from 'zustand';
 
 /**
@@ -40,7 +40,7 @@ function push(level: LogLevel, message: string, about: string | null) {
   }));
   const tag = about ? `[${about}] ` : '';
   const out = level === 'error' ? console.error : level === 'warn' ? console.warn : console.debug;
-  out(`Audify ${tag}${message}`);
+  out(`Newtty Tunes ${tag}${message}`);
 }
 
 export const trackLog = {

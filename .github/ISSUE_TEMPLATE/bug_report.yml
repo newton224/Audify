@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Sachit. All rights reserved.
-# Project: AUDIFY
+# Project: NEWTTY
 name: Bug report
-description: Report a reproducible problem in Audify
+description: Report a reproducible problem in Newtty Tunes
 title: "[Bug]: "
 labels:
   - bug
@@ -13,7 +13,7 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: Audify version
+      label: Newtty Tunes version
       description: Include the release version and whether it is stable or a prerelease.
       placeholder: Version shown in Settings → About
     validations:
@@ -56,7 +56,7 @@ body:
       label: Steps to reproduce
       description: List the shortest reliable sequence that triggers the problem.
       placeholder: |
-        1. Open Audify
+        1. Open Newtty Tunes
         2. Open ...
         3. Tap ...
     validations:

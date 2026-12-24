@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 import {
   BRIDGE_CHANNEL,
   errorResponse,
@@ -8,7 +8,7 @@ import {
   type BridgeEvent,
   type BridgeEventMessage,
   type BridgeResponse,
-} from '@audify/shared/bridge';
+} from '@newtty/shared/bridge';
 
 /** How long a dropped event port waits before reconnecting, while the page is visible. */
 const RECONNECT_MS = 2000;

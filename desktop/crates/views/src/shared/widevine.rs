@@ -5,7 +5,7 @@ use gpui::accesskit::Role;
 use gpui::prelude::*;
 use gpui::{Context, Entity, FocusHandle, Render, Window, div};
 use i18n::t;
-use state::{Audify, CdmState, Drm};
+use state::{Newtty Tunes, CdmState, Drm};
 use ui::{ActiveTheme as _, Button, Dismiss, FORM_CONTEXT, Modal, Submit, Text};
 
 pub(crate) struct WidevinePrompt {
@@ -17,7 +17,7 @@ pub(crate) struct WidevinePrompt {
 
 impl WidevinePrompt {
     pub fn new(cx: &mut Context<Self>) -> Self {
-        let drm = Audify::global(cx).drm.clone();
+        let drm = Newtty Tunes::global(cx).drm.clone();
         cx.observe(&drm, |_, _, cx| cx.notify()).detach();
         Self {
             drm,

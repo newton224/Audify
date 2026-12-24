@@ -26,7 +26,7 @@ const COVER_LIMITS: CoverLimits = CoverLimits {
     bytes: 2 * 1024 * 1024,
 };
 
-/// Where a new cover for `playlist_id` goes, in Audify's data folder rather than the cache,
+/// Where a new cover for `playlist_id` goes, in Newtty Tunes's data folder rather than the cache,
 /// since the listener's picture cannot be fetched again.
 fn cover_path(playlist_id: &str) -> PathBuf {
     let stamp = std::time::SystemTime::now()
@@ -42,7 +42,7 @@ fn cover_path(playlist_id: &str) -> PathBuf {
         .collect();
     dirs::data_local_dir()
         .unwrap_or_else(std::env::temp_dir)
-        .join("audify")
+        .join("newtty")
         .join("playlist-covers")
         .join(format!("{name}-{stamp}.jpg"))
 }
@@ -399,7 +399,7 @@ impl MusicApi for LocalClient {
         Err(anyhow!(NOT_SUPPORTED))
     }
 
-    /// Keeps the cover as a JPEG in Audify's data folder, named afresh on every change so an
+    /// Keeps the cover as a JPEG in Newtty Tunes's data folder, named afresh on every change so an
     /// image cache keyed by the path never shows the old one.
     async fn set_playlist_cover(&self, playlist_id: &str, image: Option<&[u8]>) -> Result<()> {
         self.store.one(playlist_id)?;
@@ -805,7 +805,7 @@ mod tests {
 
     #[tokio::test]
     async fn home_feed_quick_picks_mixes_starred_played_and_random() {
-        let dir = std::env::temp_dir().join(format!("audify-test-{}", fastrand::u64(..)));
+        let dir = std::env::temp_dir().join(format!("newtty-test-{}", fastrand::u64(..)));
         std::fs::create_dir_all(&dir).unwrap();
         let db = Database::at(dir.join("state.sqlite"));
         let cache = storage::Cache::at(dir.join("cache.sqlite"));

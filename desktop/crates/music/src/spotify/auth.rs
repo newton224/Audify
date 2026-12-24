@@ -57,7 +57,7 @@ impl Default for AuthConfig {
 impl AuthConfig {
     pub fn from_env() -> Self {
         let mut config = Self::default();
-        if let Ok(redirect_uri) = std::env::var("AUDIFY_REDIRECT_URI") {
+        if let Ok(redirect_uri) = std::env::var("NEWTTY_REDIRECT_URI") {
             config.redirect_uri = redirect_uri;
         }
         config
@@ -162,7 +162,7 @@ fn authorize(client_id: &str, redirect_uri: &str, prompt: PromptSink) -> Result<
     let query = callback
         .query_pairs()
         .collect::<std::collections::HashMap<_, _>>();
-    let response = "You can return to Audify.";
+    let response = "You can return to Newtty Tunes.";
     write!(
         stream,
         "HTTP/1.1 200 OK\r\ncontent-length: {}\r\n\r\n{response}",
@@ -302,7 +302,7 @@ fn clear(cache: &Cache, folder: &Path) {
 }
 
 /// The id this install goes by on Spotify's device list. A new one each launch would leave a
-/// stale Audify behind every time, so the first one is kept next to the credentials.
+/// stale Newtty Tunes behind every time, so the first one is kept next to the credentials.
 fn device_id(dir: &Path) -> String {
     let file = dir.join("device-id");
     let kept = std::fs::read_to_string(&file)

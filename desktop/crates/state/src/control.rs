@@ -16,11 +16,11 @@ use tokio::sync::{mpsc, oneshot};
 
 use crate::search::{self, Catalog};
 use crate::{
-    Audify, Hit, Io, Library, Origin, Playback, PlaybackState, QueuePlacement, Repeat, Session,
+    Newtty Tunes, Hit, Io, Library, Origin, Playback, PlaybackState, QueuePlacement, Repeat, Session,
     SessionState, Shelf, Whence, join, noted,
 };
 
-/// What `audify current` calls the provider of a local file, the slug `audify providers` gives it.
+/// What `newtty current` calls the provider of a local file, the slug `newtty providers` gives it.
 const LOCAL: &str = "local";
 
 /// How often a watch looks again on its own, for the position it reports and for a change made
@@ -34,7 +34,7 @@ type Found = (
     anyhow::Result<Vec<Playlist>>,
 );
 
-/// Carries out what the command line asks of the running Audify. Playback goes through
+/// Carries out what the command line asks of the running Newtty Tunes. Playback goes through
 /// `Playback`, so a device steered over Connect is the one that obeys. A command that fetches
 /// tracks first answers once they are queued, so a failure reaches the terminal.
 pub struct Control {
@@ -46,14 +46,14 @@ pub struct Control {
     issued: u64,
     /// A provider switch waiting for the session to settle before it answers.
     switching: Option<Switching>,
-    /// Command lines following what plays, as `audify watch`.
+    /// Command lines following what plays, as `newtty watch`.
     watchers: Vec<Watcher>,
     /// What keeps the watchers told, held only while there are any.
     watching: Option<(Subscription, Task<()>)>,
     _session: Subscription,
 }
 
-/// A `audify watch` and what it was last told.
+/// A `newtty watch` and what it was last told.
 struct Watcher {
     sink: mpsc::UnboundedSender<Reply>,
     /// Whether a new position alone is worth a line.
@@ -118,7 +118,7 @@ impl Control {
         }
     }
 
-    /// Follows what plays for a `audify watch`: what plays now at once, then again on every
+    /// Follows what plays for a `newtty watch`: what plays now at once, then again on every
     /// change, until the command line hangs up and `sink` closes.
     pub fn watch(
         &mut self,
@@ -508,7 +508,7 @@ impl Control {
         // with nothing playing the tracks start by themselves, so only a queue that already
         // plays is skipped forward into them
         let playing = self.playback.read(cx).steered(cx).is_some()
-            || Audify::global(cx).queue.read(cx).current().is_some();
+            || Newtty Tunes::global(cx).queue.read(cx).current().is_some();
         self.playback.update(cx, |playback, cx| match placement {
             Place::Now => {
                 playback.insert_all(tracks, 0, origin, cx);
@@ -521,10 +521,10 @@ impl Control {
     }
 }
 
-/// Starts, joins or leaves a Audify Session, or says which one Audify is in. A start or join
-/// answers before the server does, so `audify session` tells whether it went through.
+/// Starts, joins or leaves a Newtty Tunes Session, or says which one Newtty Tunes is in. A start or join
+/// answers before the server does, so `newtty session` tells whether it went through.
 fn session(command: SessionCommand, cx: &mut App) -> Reply {
-    let listening = Audify::global(cx).listening.clone();
+    let listening = Newtty Tunes::global(cx).listening.clone();
     match command {
         SessionCommand::Status => {
             let listening = listening.read(cx);
@@ -706,11 +706,11 @@ fn current(playback: &Playback, cx: &App) -> Option<Current> {
             (state, playback.live_position())
         }
     };
-    let audify = Audify::global(cx);
+    let newtty = Newtty Tunes::global(cx);
     let id = track.id.as_deref();
     let provider = match id.is_some_and(|id| Shelf::of(id).local()) {
         true => Some(LOCAL.to_owned()),
-        false => audify.session.read(cx).provider_slug().map(str::to_owned),
+        false => newtty.session.read(cx).provider_slug().map(str::to_owned),
     };
     Some(Current {
         state,
@@ -720,7 +720,7 @@ fn current(playback: &Playback, cx: &App) -> Option<Current> {
         shuffle: playback.shown_shuffle(cx),
         repeat: wire_repeat(playback.shown_repeat(cx)),
         provider,
-        liked: id.is_some_and(|id| audify.library.read(cx).saved(id)),
+        liked: id.is_some_and(|id| newtty.library.read(cx).saved(id)),
         origin: playback.origin(cx).map(wire_origin),
     })
 }

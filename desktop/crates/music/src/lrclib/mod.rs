@@ -10,7 +10,7 @@ use crate::{Lyrics, LyricsHit, LyricsLine, LyricsProvider, LyricsQuery, LyricsWo
 const SOURCE: &str = "LrcLib";
 const ENDPOINT: &str = "https://lrclib.net/api/search";
 const AGENT: &str = concat!(
-    "audify/",
+    "newtty/",
     env!("CARGO_PKG_VERSION"),
     " (https://github.com/sachit1751-art/Audify)"
 );

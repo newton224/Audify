@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 
 /** The page title row (report §1, `.header-nav`). */
 export function PageHeader({ title }: { title: string }) {

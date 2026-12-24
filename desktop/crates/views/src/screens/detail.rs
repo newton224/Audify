@@ -11,7 +11,7 @@ use i18n::t;
 use music::{Album, AlbumDetail, Playlist, ReleaseType, Track};
 use router::{Destination, navigate};
 use state::{
-    AppSettings, Audify, Collection, Detail, DownloadsChanged, LibraryEvent, Origin, Playback,
+    AppSettings, Newtty Tunes, Collection, Detail, DownloadsChanged, LibraryEvent, Origin, Playback,
     Progress,
 };
 use ui::{
@@ -128,7 +128,7 @@ impl DetailView {
         section: &'static str,
         cx: &mut Context<Self>,
     ) -> Self {
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
         let saved = settings.read(cx).table(section);
         let width = MIN_CONTENT;
 
@@ -147,7 +147,7 @@ impl DetailView {
                 cx,
             );
             let source = match show_liked {
-                true => source.with_liked(Audify::global(cx).library.clone()),
+                true => source.with_liked(Newtty Tunes::global(cx).library.clone()),
                 false => source,
             };
             let source = match section == "playlist" {
@@ -200,7 +200,7 @@ impl DetailView {
         })
         .detach();
 
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         cx.observe(&library, move |this, _, cx| {
             if show_liked {
                 this.table.update(cx, |table, cx| table.refresh(cx));
@@ -210,7 +210,7 @@ impl DetailView {
         .detach();
 
         if section == "playlist" {
-            let library = Audify::global(cx).library.clone();
+            let library = Newtty Tunes::global(cx).library.clone();
             cx.subscribe(&library, |_, _, event, cx| {
                 let LibraryEvent::PlaylistGone(id) = event else {
                     return;
@@ -232,7 +232,7 @@ impl DetailView {
 
         // Progress only redraws the download button. A filtered table rebuilds when what it
         // shows may have changed, since a rebuild drops the open menu and the selection.
-        let downloads = Audify::global(cx).downloads.clone();
+        let downloads = Newtty Tunes::global(cx).downloads.clone();
         cx.observe(&downloads, |_, _, cx| cx.notify()).detach();
         cx.subscribe(&downloads, |this, _, _: &DownloadsChanged, cx| {
             if this.table.narrowed(cx) {
@@ -498,7 +498,7 @@ impl DetailView {
 
     fn library_button(&self, cx: &App) -> Option<Button> {
         let theme = *cx.theme();
-        let library = Audify::global(cx).library.clone();
+        let library = Newtty Tunes::global(cx).library.clone();
         let detail = self.detail.read(cx);
         let id = detail.id()?.to_owned();
 
@@ -559,8 +559,8 @@ impl DetailView {
     /// downloaded.
     fn download_button(&self, cx: &App) -> Option<Button> {
         let theme = *cx.theme();
-        let audify = Audify::global(cx);
-        let downloads = audify.downloads.clone();
+        let newtty = Newtty Tunes::global(cx);
+        let downloads = newtty.downloads.clone();
         let detail = self.detail.read(cx);
         let id = detail.id()?.to_owned();
         if music::is_local_id(&id) {
@@ -568,7 +568,7 @@ impl DetailView {
         }
         let kind = detail.header()?.kind;
         let progress = downloads.read(cx).set(kind, &id);
-        if progress.is_none() && !audify.session.read(cx).capabilities().downloads {
+        if progress.is_none() && !newtty.session.read(cx).capabilities().downloads {
             return None;
         }
         let album = detail.album().cloned();
@@ -780,7 +780,7 @@ impl DetailView {
                 album_menu(detail.album()?.clone(), self.playback.clone(), menus, cx)
             }
             Collection::Playlist => {
-                let saved = Audify::global(cx).library.read(cx).playlist(&id).cloned();
+                let saved = Newtty Tunes::global(cx).library.read(cx).playlist(&id).cloned();
                 let playlist = saved.or_else(|| detail.playlist().cloned())?;
                 playlist_menu(playlist, self.playback.clone(), cx)
             }
@@ -862,7 +862,7 @@ impl DetailView {
         let detail = self.detail.read(cx);
         let id = detail.id()?.to_owned();
         let kept = detail.kind().is_some_and(|kind| {
-            Audify::global(cx)
+            Newtty Tunes::global(cx)
                 .downloads
                 .read(cx)
                 .set(kind, &id)

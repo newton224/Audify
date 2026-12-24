@@ -1,6 +1,6 @@
-# Audify navigation performance scenarios
+# Newtty Tunes navigation performance scenarios
 
-Capture each scenario with `powershell -ExecutionPolicy Bypass -File tools/perf/Start-AudifyTrace.ps1 <scenario>` on one connected Android device. Keep the device, refresh rate, battery mode, account, network and content set constant between comparisons. Use the same app build and repeat each scenario at least five times; compare medians, not the best run.
+Capture each scenario with `powershell -ExecutionPolicy Bypass -File tools/perf/Start-NewttyTunesTrace.ps1 <scenario>` on one connected Android device. Keep the device, refresh rate, battery mode, account, network and content set constant between comparisons. Use the same app build and repeat each scenario at least five times; compare medians, not the best run.
 
 | Scenario | Manual actions during the trace | Primary signals |
 | --- | --- | --- |

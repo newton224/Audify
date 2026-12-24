@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 package main
 
 import (
@@ -56,7 +56,7 @@ func main() {
 	handler := newHandler()
 
 	addr := fmt.Sprintf("0.0.0.0:%d", config.Port)
-	log.Printf("Audify Listen Together (Go) starting on %s...", addr)
+	log.Printf("Newtty Tunes Listen Together (Go) starting on %s...", addr)
 	server := &http.Server{
 		Addr:              addr,
 		Handler:           handler,
@@ -218,13 +218,13 @@ func parseBearerToken(r *http.Request) string {
 }
 
 // Browsers cannot set headers on a WebSocket handshake, so the web player
-// offers its token as a subprotocol instead: "audify.v1, audify.token.<hex>".
+// offers its token as a subprotocol instead: "newtty.v1, newtty.token.<hex>".
 // It still stays out of the URL, and so out of access logs, which is the reason
-// the header was chosen; the server answers with "audify.v1" alone and never
+// the header was chosen; the server answers with "newtty.v1" alone and never
 // echoes the token.
 const (
-	socketProtocol    = "audify.v1"
-	socketTokenPrefix = "audify.token."
+	socketProtocol    = "newtty.v1"
+	socketTokenPrefix = "newtty.token."
 )
 
 // parseSocketToken reads the party token from the Authorization header (the
@@ -249,7 +249,7 @@ func handleRoot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	jsonResponse(w, http.StatusOK, map[string]interface{}{
-		"service":  "audify-listen-together",
+		"service":  "newtty-listen-together",
 		"members":  store.MemberCount(),
 		"parties":  store.Len(),
 		"serverMs": clock.NowMs(),
@@ -606,7 +606,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audify Listen Together - Party {{.Code}}</title>
+    <title>Newtty Tunes Listen Together - Party {{.Code}}</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -741,7 +741,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                 <span>Listen Together • {{.MemberCount}} in party</span>
             </div>
             <h1>Join the Music Party</h1>
-            <p class="subtitle">Opening Audify to sync playback in real time.</p>
+            <p class="subtitle">Opening Newtty Tunes to sync playback in real time.</p>
             <div class="code-box">
                 <div class="code-label">Party Code</div>
                 <div class="code-val">{{.Code}}</div>
@@ -749,10 +749,10 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                     <div class="now-playing">🎵 {{.CurrentSongTitle}} - {{.CurrentSongArtist}}</div>
                 {{end}}
             </div>
-            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in Audify</a>
+            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in Newtty Tunes</a>
             <p class="footer-note">
                 Didn’t open automatically? Tap the button above.<br>
-                Don't have Audify yet? <a href="https://github.com/kushagrasinghx/Audify/releases" target="_blank" rel="noopener">Download it here</a>.
+                Don't have Newtty Tunes yet? <a href="https://github.com/kushagrasinghx/Audify/releases" target="_blank" rel="noopener">Download it here</a>.
             </p>
             <script>
                 var intentUri = {{.IntentURI}};
@@ -829,8 +829,8 @@ func handleInviteLanding(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	deepLink := fmt.Sprintf("audify://party/%s?server=%s", url.PathEscape(code), url.QueryEscape(origin))
-	intentURI := fmt.Sprintf("intent://party/%s?server=%s#Intent;scheme=audify;end", url.PathEscape(code), url.QueryEscape(origin))
+	deepLink := fmt.Sprintf("newtty://party/%s?server=%s", url.PathEscape(code), url.QueryEscape(origin))
+	intentURI := fmt.Sprintf("intent://party/%s?server=%s#Intent;scheme=newtty;end", url.PathEscape(code), url.QueryEscape(origin))
 
 	currentSongTitle := ""
 	currentSongArtist := ""

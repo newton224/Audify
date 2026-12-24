@@ -1,6 +1,6 @@
 use gpui::prelude::*;
 use gpui::{Context, Entity, Pixels, Render, StyleRefinement, Window, div, px};
-use state::{AppSettings, Audify, Playback, Queue, SideTab};
+use state::{AppSettings, Newtty Tunes, Playback, Queue, SideTab};
 use ui::{ActiveTheme as _, MIN_CONTENT, Panel, Room, Side};
 
 use crate::chrome::{Aside, Members};
@@ -29,7 +29,7 @@ impl SidebarRight {
         playback: Entity<Playback>,
         cx: &mut Context<Self>,
     ) -> Self {
-        let settings = Audify::global(cx).settings.clone();
+        let settings = Newtty Tunes::global(cx).settings.clone();
         let width = px(settings.read(cx).sidebar_right_width()).clamp(MIN_WIDTH, MAX_WIDTH);
         let open = settings.read(cx).sidebar_right_open();
         let tab = settings.read(cx).sidebar_right_tab();

@@ -98,7 +98,7 @@
           );
 
           alsaPluginDirectory = pkgs.symlinkJoin {
-            name = "audify-alsa-plugins";
+            name = "newtty-alsa-plugins";
             paths = [
               "${pkgs.pipewire}/lib/alsa-lib"
               "${pkgs.alsa-plugins}/lib/alsa-lib"
@@ -124,15 +124,15 @@
             patchelf \
               --set-interpreter "${pkgs.stdenv.cc.bintools.dynamicLinker}" \
               --add-rpath "${lib.makeLibraryPath (runtimeLibraries ++ [ pkgs.stdenv.cc.cc.lib ])}" \
-              "$out/bin/audify"
-            wrapProgram "$out/bin/audify" \
+              "$out/bin/newtty"
+            wrapProgram "$out/bin/newtty" \
               --set ALSA_PLUGIN_DIR ${alsaPluginDirectory} \
               --prefix GIO_EXTRA_MODULES : ${pkgs.glib-networking}/lib/gio/modules \
               --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gstPluginPath}
           '';
 
-          audify-src = rustPlatform.buildRustPackage (final: {
-            pname = "audify";
+          newtty-src = rustPlatform.buildRustPackage (final: {
+            pname = "newtty";
             inherit ((lib.importTOML (final.src + /Cargo.toml)).workspace.package) version;
 
             src = ./.;
@@ -142,7 +142,7 @@
             };
             cargoBuildFlags = [
               "--package"
-              "audify"
+              "newtty"
             ];
             doCheck = false;
 
@@ -199,40 +199,40 @@
             installPhase = ''
               runHook preInstall
 
-              install -Dm755 "target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/audify" "$out/bin/audify"
+              install -Dm755 "target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/newtty" "$out/bin/newtty"
               ${
                 if pkgs.stdenv.hostPlatform.isDarwin then
                   ''
-                    install -Dm755 "target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/audify" "$out/Applications/Audify.app/Contents/MacOS/audify"
-                    install -Dm444 "$src/assets/macos/audify.icns" \
-                      "$out/Applications/Audify.app/Contents/Resources/audify.icns"
+                    install -Dm755 "target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/newtty" "$out/Applications/NewttyTunes.app/Contents/MacOS/newtty"
+                    install -Dm444 "$src/assets/macos/newtty.icns" \
+                      "$out/Applications/NewttyTunes.app/Contents/Resources/newtty.icns"
 
                     sed \
                       "s/@VERSION@/$version/g" \
                       "$src/assets/macos/Info.plist" \
-                      > "$out/Applications/Audify.app/Contents/Info.plist"
+                      > "$out/Applications/NewttyTunes.app/Contents/Info.plist"
 
-                    LICENSE_DIR="$out/Applications/Audify.app/Contents/Resources"
+                    LICENSE_DIR="$out/Applications/NewttyTunes.app/Contents/Resources"
                   ''
                 else
                   ''
-                    install -Dm444 "$src/assets/linux/audify.desktop" \
-                      "$out/share/applications/audify.desktop"
-                    install -Dm444 "$src/assets/linux/audify.svg" \
-                      "$out/share/icons/hicolor/scalable/apps/audify.svg"
-                    for icon in "$src"/assets/linux/icons/hicolor/*/apps/audify.png; do
+                    install -Dm444 "$src/assets/linux/newtty.desktop" \
+                      "$out/share/applications/newtty.desktop"
+                    install -Dm444 "$src/assets/linux/newtty.svg" \
+                      "$out/share/icons/hicolor/scalable/apps/newtty.svg"
+                    for icon in "$src"/assets/linux/icons/hicolor/*/apps/newtty.png; do
                       size="$(basename "$(dirname "$(dirname "$icon")")")"
                       install -Dm444 "$icon" \
-                        "$out/share/icons/hicolor/$size/apps/audify.png"
+                        "$out/share/icons/hicolor/$size/apps/newtty.png"
                     done
 
-                    LICENSE_DIR="$out/share/licenses/audify"
+                    LICENSE_DIR="$out/share/licenses/newtty"
                   ''
               }
               install -Dm444 "$src/COPYING" "$LICENSE_DIR/LICENSE"
               install -Dm444 "$src/THIRD-PARTY.md" "$LICENSE_DIR/THIRD-PARTY.md"
               install -Dm444 "$src/assets/fonts/LICENSE.txt" \
-                "$LICENSE_DIR/audify/LICENSE.Inter"
+                "$LICENSE_DIR/newtty/LICENSE.Inter"
               for licence in "$src/assets/icons"/*/LICENSE; do
                 pack="$(basename "$(dirname "$licence")")"
                 install -Dm444 "$licence" \
@@ -251,7 +251,7 @@
 
           meta = {
             description = "A native, familiar music streaming client";
-            mainProgram = "audify";
+            mainProgram = "newtty";
             license = with lib.licenses; [
               gpl3Plus
               ofl
@@ -261,7 +261,7 @@
           };
 
           # Installs the binaries a GitHub release publishes under `tag`. Every asset is named
-          # `audify-<tag>-<target>`, and `assets` maps a Nix system to its target and hash.
+          # `newtty-<tag>-<target>`, and `assets` maps a Nix system to its target and hash.
           prebuilt =
             {
               pname,
@@ -296,27 +296,27 @@
                 if pkgs.stdenv.hostPlatform.isLinux then
                   ''
                     runHook preInstall
-                    install -Dm755 "$src" "$out/bin/audify"
-                    install -Dm444 ${./assets/linux/audify.desktop} \
-                      "$out/share/applications/audify.desktop"
-                    install -Dm444 ${./assets/linux/audify.svg} \
-                      "$out/share/icons/hicolor/scalable/apps/audify.svg"
-                    for icon in ${./assets/linux/icons}/hicolor/*/apps/audify.png; do
+                    install -Dm755 "$src" "$out/bin/newtty"
+                    install -Dm444 ${./assets/linux/newtty.desktop} \
+                      "$out/share/applications/newtty.desktop"
+                    install -Dm444 ${./assets/linux/newtty.svg} \
+                      "$out/share/icons/hicolor/scalable/apps/newtty.svg"
+                    for icon in ${./assets/linux/icons}/hicolor/*/apps/newtty.png; do
                       size="$(basename "$(dirname "$(dirname "$icon")")")"
                       install -Dm444 "$icon" \
-                        "$out/share/icons/hicolor/$size/apps/audify.png"
+                        "$out/share/icons/hicolor/$size/apps/newtty.png"
                     done
-                    install -Dm444 ${./COPYING} "$out/share/licenses/audify/LICENSE"
-                    install -Dm444 ${./THIRD-PARTY.md} "$out/share/licenses/audify/THIRD-PARTY.md"
+                    install -Dm444 ${./COPYING} "$out/share/licenses/newtty/LICENSE"
+                    install -Dm444 ${./THIRD-PARTY.md} "$out/share/licenses/newtty/THIRD-PARTY.md"
                     install -Dm444 ${./assets/fonts/LICENSE.txt} \
-                      "$out/share/licenses/audify/LICENSE.Inter"
+                      "$out/share/licenses/newtty/LICENSE.Inter"
                     for licence in ${./assets/icons}/*/LICENSE; do
                       pack="$(basename "$(dirname "$licence")")"
                       install -Dm444 "$licence" \
-                        "$out/share/licenses/audify/icons/LICENSE.$pack"
+                        "$out/share/licenses/newtty/icons/LICENSE.$pack"
                     done
                     install -Dm444 ${./assets/icons/LICENSE} \
-                      "$out/share/licenses/audify/icons/LICENSE"
+                      "$out/share/licenses/newtty/icons/LICENSE"
                     runHook postInstall
                   ''
                 else
@@ -325,45 +325,45 @@
                     mnt="$(mktemp -d)"
                     /usr/bin/hdiutil attach -readonly -nobrowse -mountpoint "$mnt" "$src"
                     mkdir -p "$out/Applications" "$out/bin"
-                    cp -R "$mnt/Audify.app" "$out/Applications/Audify.app"
+                    cp -R "$mnt/NewttyTunes.app" "$out/Applications/NewttyTunes.app"
                     /usr/bin/hdiutil detach "$mnt"
                     makeBinaryWrapper \
-                      "$out/Applications/Audify.app/Contents/MacOS/audify" \
-                      "$out/bin/audify"
+                      "$out/Applications/NewttyTunes.app/Contents/MacOS/newtty" \
+                      "$out/bin/newtty"
                     runHook postInstall
                   '';
 
               postFixup = linuxFixup;
             };
 
-          audify-bin = prebuilt {
-            pname = "audify-bin";
+          newtty-bin = prebuilt {
+            pname = "newtty-bin";
             inherit (release) version assets;
             tag = "v${release.version}";
           };
 
-          audify-nightly = prebuilt {
-            pname = "audify-nightly";
+          newtty-nightly = prebuilt {
+            pname = "newtty-nightly";
             inherit (nightly) version tag assets;
           };
         in
-        # `default` and `audify` resolve to the release binary wherever one is published and to
-        # the source build elsewhere. `audify-src` and `audify-bin` always mean one or the other.
+        # `default` and `newtty` resolve to the release binary wherever one is published and to
+        # the source build elsewhere. `newtty-src` and `newtty-bin` always mean one or the other.
         # At the `nightly` tag both resolve to the nightly binary instead.
         {
-          inherit audify-src;
-          audify = audify-src;
-          default = audify-src;
+          inherit newtty-src;
+          newtty = newtty-src;
+          default = newtty-src;
         }
         // lib.optionalAttrs (builtins.hasAttr system release.assets) {
-          inherit audify-bin;
-          audify = audify-bin;
-          default = audify-bin;
+          inherit newtty-bin;
+          newtty = newtty-bin;
+          default = newtty-bin;
         }
         // lib.optionalAttrs (nightly ? assets && builtins.hasAttr system nightly.assets) {
-          inherit audify-nightly;
-          audify = audify-nightly;
-          default = audify-nightly;
+          inherit newtty-nightly;
+          newtty = newtty-nightly;
+          default = newtty-nightly;
         }
       );
 
@@ -469,12 +469,12 @@
       );
 
       overlays.default = final: _prev: {
-        audify = self.packages.${final.stdenv.hostPlatform.system}.default;
+        newtty = self.packages.${final.stdenv.hostPlatform.system}.default;
       };
 
       homeManagerModules = {
         default = import ./nix/modules/hm-module.nix self;
-        audify = import ./nix/modules/hm-module.nix self;
+        newtty = import ./nix/modules/hm-module.nix self;
       };
 
       homeModules = self.homeManagerModules;

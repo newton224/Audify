@@ -1,9 +1,9 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 // From AutoMix (https://github.com/heydavidf/automix), Copyright (C) 2026 David Finnegan.
 // AGPL-3.0-only: see ../LICENSE and ../NOTICE.md in playback/automix.
 
-// Audify: module form, mapped in tsconfig paths (TypeScript 7 resolves the
+// Newtty Tunes: module form, mapped in tsconfig paths (TypeScript 7 resolves the
 // package's .mjs ahead of an ambient declare module).
   export interface ScheduleOptions {
     /** AudioContext time for this change (seconds). Latency-compensated; schedule ahead when possible. */

@@ -1,4 +1,4 @@
-//! Where the Audify Sessions server is: the official one, or one the listener runs, whose address
+//! Where the Newtty Tunes Sessions server is: the official one, or one the listener runs, whose address
 //! is read leniently and checked before it is trusted.
 
 use std::time::Duration;
@@ -7,7 +7,7 @@ use anyhow::{Context as _, Result, bail};
 use reqwest::Url;
 
 /// Points the app at a server explicitly supplied for development or testing.
-pub(crate) const VARIABLE: &str = "AUDIFY_SESSION_SERVER";
+pub(crate) const VARIABLE: &str = "NEWTTY_SESSION_SERVER";
 pub(crate) const OFFICIAL: &str = "https://audify-listen-together.sachit1751.workers.dev";
 /// How long a health check waits for an answer.
 const PATIENCE: Duration = Duration::from_secs(6);
@@ -95,7 +95,7 @@ pub(crate) async fn check(http: reqwest::Client, socket: Url) -> Result<()> {
         .and_then(|value| value.get("ok").and_then(serde_json::Value::as_bool))
         == Some(true);
     if body.trim() != "ok" && !cloudflare {
-        bail!("the server does not answer as a Audify Sessions server");
+        bail!("the server does not answer as a Newtty Tunes Sessions server");
     }
     Ok(())
 }

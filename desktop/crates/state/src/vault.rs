@@ -2,7 +2,7 @@
 //!
 //! The key lives in the OS keychain, so a kept track opens only for this user on this machine.
 //! A desktop with no keychain service, such as a bare Wayland compositor with no Secret Service
-//! running, gets a key file readable by the owner alone instead. That file sits in Audify's data
+//! running, gets a key file readable by the owner alone instead. That file sits in Newtty Tunes's data
 //! folder beside the downloads, so anyone who can read that folder as the owner can open them.
 //!
 //! Every entry's name and contents depend on the key, so it must never change once a download is
@@ -18,8 +18,8 @@ use gpui::{App, AppContext as _, AsyncApp, Task};
 use music::vault::{MASTER, Vault};
 
 /// The keychain entry the master key is stored under.
-const KEYCHAIN_URL: &str = "audify://kept-tracks";
-const KEYCHAIN_USER: &str = "audify";
+const KEYCHAIN_URL: &str = "newtty://kept-tracks";
+const KEYCHAIN_USER: &str = "newtty";
 /// How many gigabytes the cache of played tracks may take until the listener says otherwise.
 pub(crate) const CACHE_GB: u32 = 2;
 /// The bounds of that setting.
@@ -184,5 +184,5 @@ fn write_file(master: &[u8]) -> Result<()> {
 /// The key file sits in the data folder rather than in the cache folder, so clearing or copying
 /// the cache alone never carries the key with it. The downloads share the data folder.
 fn key_file() -> Option<PathBuf> {
-    Some(dirs::data_local_dir()?.join("audify").join("vault.key"))
+    Some(dirs::data_local_dir()?.join("newtty").join("vault.key"))
 }

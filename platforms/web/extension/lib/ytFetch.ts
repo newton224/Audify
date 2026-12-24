@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
-import type { HttpResponse, YtFetchParams } from '@audify/shared/bridge';
+// Project: NEWTTY
+import type { HttpResponse, YtFetchParams } from '@newtty/shared/bridge';
 import { installExtensionFetchRule } from './rules';
 import { activeIdentity, signedFetch, SignedOutError } from './ytAuth';
 

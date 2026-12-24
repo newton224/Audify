@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="Untranslatable">
-    <string name="app_name">Audify</string>
+    <string name="app_name">Newtty Tunes</string>
     <string name="playback_channel_name">Sedang diputar</string>
     
     
@@ -104,10 +104,10 @@
     
     <string name="update_available">Pembaruan tersedia: v%1$s</string>
     <string name="software_update">Pembaruan Perangkat Lunak</string>
-    <string name="update_available_body">Audify %1$s tersedia untuk diunduh.</string>
-    <string name="update_downloading_body">Mengunduh Audify %1$s…</string>
-    <string name="update_ready_body">Audify %1$s siap dipasang.</string>
-    <string name="update_failed_body">Gagal mengunduh Audify %1$s.</string>
+    <string name="update_available_body">Newtty Tunes %1$s tersedia untuk diunduh.</string>
+    <string name="update_downloading_body">Mengunduh Newtty Tunes %1$s…</string>
+    <string name="update_ready_body">Newtty Tunes %1$s siap dipasang.</string>
+    <string name="update_failed_body">Gagal mengunduh Newtty Tunes %1$s.</string>
     <string name="download_now">Unduh Sekarang</string>
     <string name="install_now">Pasang Sekarang</string>
     <string name="later">Nanti</string>
@@ -164,7 +164,7 @@
     <string name="cancel_all">Batalkan semua</string>
     <string name="language">Bahasa</string>
     <string name="app_language">Bahasa aplikasi</string>
-    <string name="app_language_description">Pilih bahasa yang digunakan Audify.</string>
+    <string name="app_language_description">Pilih bahasa yang digunakan Newtty Tunes.</string>
     <string name="english">Inggris</string>
     
     
@@ -279,10 +279,10 @@
     
     <string name="refresh_rate">Kecepatan refresh</string>
     <string name="high_performance_before_enabling">Sebelum mengaktifkan</string>
-    <string name="high_performance_battery_warning">Atur dulu penggunaan baterai Audify ke Tidak Dibatasi. Refresh rate yang lebih tinggi menggunakan lebih banyak baterai, CPU, dan GPU, serta dapat membuat perangkat Anda menjadi hangat.</string>
+    <string name="high_performance_battery_warning">Atur dulu penggunaan baterai Newtty Tunes ke Tidak Dibatasi. Refresh rate yang lebih tinggi menggunakan lebih banyak baterai, CPU, dan GPU, serta dapat membuat perangkat Anda menjadi hangat.</string>
     <string name="open_battery_settings">Buka pengaturan baterai</string>
     <string name="enable_high_performance_title">Aktifkan mode performa tinggi?</string>
-    <string name="enable_high_performance_confirmation">Aktifkan hanya jika penggunaan baterai Audify diatur ke Tidak Dibatasi. Android tetap dapat membatasi refresh rate saat perangkat panas atau baterai lemah.</string>
+    <string name="enable_high_performance_confirmation">Aktifkan hanya jika penggunaan baterai Newtty Tunes diatur ke Tidak Dibatasi. Android tetap dapat membatasi refresh rate saat perangkat panas atau baterai lemah.</string>
     <string name="enable">Aktifkan</string>
     <string name="not_yet">Belum</string>
     
@@ -344,7 +344,7 @@
     <string name="downloads_finished">Unduhan · selesai</string>
     <string name="downloading_progress">Mengunduh · %1$d%%</string>
     <string name="starting">Memulai</string>
-    <string name="saved_to_audify_folder">Disimpan ke Music/Audify</string>
+    <string name="saved_to_newtty_folder">Disimpan ke Music/NewttyTunes</string>
     <string name="nothing_downloading">Tidak ada yang sedang diunduh</string>
     <string name="nothing_to_explore">Belum ada yang bisa dijelajahi saat ini</string>
     
@@ -470,7 +470,7 @@
     <string name="sleep_timer_custom">Kustom</string>
     <string name="start_sleep_timer">Mulai timer</string>
     <string name="sources_no_lossless">Tidak ada sumber aktif yang dapat menyediakan audio lossless. Tambahkan modul kustom untuk memutar file lossless yang tersedia tanpa transcoding.</string>
-    <string name="sources_order_footer">Jika suatu sumber tidak memiliki trek atau tidak dapat dijangkau, Audify mencoba sumber berikutnya. Sumber di atas YouTube dapat menggantikan rekamannya saat menghasilkan versi yang lebih baik.</string>
+    <string name="sources_order_footer">Jika suatu sumber tidak memiliki trek atau tidak dapat dijangkau, Newtty Tunes mencoba sumber berikutnya. Sumber di atas YouTube dapat menggantikan rekamannya saat menghasilkan versi yang lebih baik.</string>
     <string name="sources_order_header">Sumber, dicoba dalam urutan ini</string>
     <string name="sources_quality_capped">Koneksi ini diatur di bawah Kualitas tinggi, sehingga stream ditranskode agar sesuai dengan batas tersebut. Unduhan tidak terpengaruh.</string>
     <string name="jiosaavn_mismatch_warning">Bisa mencocokkan versi lagu yang salah. Aktifkan dengan risiko sendiri.</string>
@@ -510,7 +510,7 @@
     </plurals>
     <string name="biggest_day_note">Hari terbesar Anda adalah %1$s dengan %2$s waktu mendengarkan.</string>
     <string name="close_replay">Tutup Replay</string>
-    <string name="replay_brand">Audify Replay</string>
+    <string name="replay_brand">Newtty Tunes Replay</string>
     <string name="replay_story_intro_a">Tahun Anda\n</string>
     <string name="replay_story_intro_b">dalam musik.</string>
     <string name="replay_story_intro_sub">Setahun penuh musik yang Anda cintai.</string>
@@ -557,7 +557,7 @@
     <string name="replay_stat_night">Larut malam</string>
     <string name="replay_stat_repeat">Putaran/lagu</string>
     <string name="couldnt_draw_picture">Tidak dapat membuat gambar</string>
-    <string name="default_replay_holder">Pendengar Audify</string>
+    <string name="default_replay_holder">Pendengar Newtty Tunes</string>
     <string name="different_albums">Album yang berbeda</string>
     <string name="genres_pending">Genre akan muncul seiring bertambahnya riwayat mendengarkan Anda</string>
     <string name="hour_am">%1$d AM</string>
@@ -580,7 +580,7 @@
     <string name="not_enough_this_month">Putar beberapa lagu lagi bulan ini untuk membuka Replay Anda.</string>
     
     <string name="replay_across"> di seluruh </string>
-    <string name="replay_empty_description">Dengarkan sedikit lebih banyak dan Audify akan mengubah riwayat Anda menjadi Replay.</string>
+    <string name="replay_empty_description">Dengarkan sedikit lebih banyak dan Newtty Tunes akan mengubah riwayat Anda menjadi Replay.</string>
     <string name="replay_habits_middle"> dari </string>
     <string name="replay_habits_start">Anda menjelajahi </string>
     <string name="replay_hours_across">%1$s jam</string>
@@ -625,7 +625,7 @@
     <string name="webdav_subtitle">Musik di server kamu</string>
     <string name="webdav_not_configured">Hubungkan server di Sumber</string>
     <string name="webdav_empty">Tidak ada file audio di server WebDAV. Periksa URL di Setelan.</string>
-    <string name="webdav_description">Arahkan Audify ke folder musik WebDAV — direktori Musik Nextcloud kamu atau server apa pun yang mendukung WebDAV.</string>
+    <string name="webdav_description">Arahkan Newtty Tunes ke folder musik WebDAV — direktori Musik Nextcloud kamu atau server apa pun yang mendukung WebDAV.</string>
     
     <string name="webdav_server_url_hint">https://cloud.example.com/remote.php/dav/files/user/Music</string>
     <string name="webdav_disconnect">Putuskan</string>
@@ -642,7 +642,7 @@
     <string name="smb_subtitle">Musik di folder berbagi</string>
     <string name="smb_not_configured">Hubungkan folder berbagi di Sumber</string>
     <string name="smb_empty">Tidak ada file audio di folder berbagi SMB. Periksa server di Sumber.</string>
-    <string name="smb_description">Arahkan Audify ke folder musik bersama — NAS atau folder berbagi Windows lewat SMB.</string>
+    <string name="smb_description">Arahkan Newtty Tunes ke folder musik bersama — NAS atau folder berbagi Windows lewat SMB.</string>
     <string name="smb_server_hint">nas.local or 192.168.1.10:4445</string>
     <string name="smb_share_hint">Nama share, mis. Music</string>
     <string name="smb_folder_hint">Folder (opsional)</string>
@@ -699,7 +699,7 @@
     </plurals>
     <string name="no_local_albums">Belum ada yang termasuk album atau playlist di sini. Unduh album atau playlist lengkap dan akan muncul di sini.</string>
     <string name="play_your_replay">Putar Replay Anda</string>
-    <string name="counted_on_device_with_audify">Dihitung di perangkat ini dengan Audify</string>
+    <string name="counted_on_device_with_newtty">Dihitung di perangkat ini dengan Newtty Tunes</string>
     <string name="this_month">Bulan ini</string>
     <string name="this_year">Tahun ini</string>
     <string name="all_time">Sepanjang waktu</string>
@@ -750,7 +750,7 @@
     <string name="listen_together_code">Kode pesta</string>
     <string name="listen_together_code_footer">Bacakan atau kirimkan. Huruf O dan I tidak dipakai, jadi “o” selalu berarti nol.</string>
     <string name="copy_code">Salin kode</string>
-    <string name="listen_together_share_text">Dengarkan bareng aku di Audify — kode pesta %1$s</string>
+    <string name="listen_together_share_text">Dengarkan bareng aku di Newtty Tunes — kode pesta %1$s</string>
     <string name="listen_together_now_playing">Sedang diputar</string>
     <string name="listen_together_nothing_playing">Belum ada yang diputar</string>
     <string name="listen_together_listening">Mendengarkan · %1$d dari %2$d</string>
@@ -787,7 +787,7 @@
     <string name="listen_together_custom_server_dialog_message">Pesta ini di-host di server eksternal:\n\n%1$s\n\nMau mengganti server pesta dan ikut pesta %2$s?</string>
     <string name="listen_together_custom_server_switch_and_join">Ganti &amp; Ikut</string>
     <string name="listen_together_official_server_dialog_title">Beralih ke server resmi?</string>
-    <string name="listen_together_official_server_dialog_message">Pesta ini di-host di server resmi Audify.\n\nMau kembali ke server resmi dan ikut pesta %1$s?</string>
+    <string name="listen_together_official_server_dialog_message">Pesta ini di-host di server resmi Newtty Tunes.\n\nMau kembali ke server resmi dan ikut pesta %1$s?</string>
     
     
     <string name="listen_together_ping">%1$d ms</string>
@@ -823,7 +823,7 @@
 
     <string name="add_addon">Tambah addon</string>
 
-    <string name="add_addon_detail">Arahkan Audify ke server addon yang Anda miliki atau bagikan tautan</string>
+    <string name="add_addon_detail">Arahkan Newtty Tunes ke server addon yang Anda miliki atau bagikan tautan</string>
 
     <string name="addon_url_description">Tempel URL addon — direktori utama atau manifest.json.</string>
 
@@ -1055,7 +1055,7 @@
 
     <string name="source_skipped_by_quality">Tidak digunakan pada %1$s · kualitas diatur ke %2$s</string>
 
-    <string name="source_unrecognised">Audify tidak mengenali tautan tersebut</string>
+    <string name="source_unrecognised">Newtty Tunes tidak mengenali tautan tersebut</string>
 
     <string name="start_radio">Mulai radio</string>
 
@@ -1090,7 +1090,7 @@
 
     <string name="auto_login_title">Masuk ke YouTube di ponsel Anda</string>
 
-    <string name="auto_login_subtitle">Buka Audify di ponsel untuk masuk</string>
+    <string name="auto_login_subtitle">Buka Newtty Tunes di ponsel untuk masuk</string>
 
     <string name="auto_empty_recents_title">Tidak ada lagu terbaru</string>
 
@@ -1150,7 +1150,7 @@
     <string name="square_video_covers">Sampul video persegi</string>
     <string name="square_video_covers_subtitle">Menampilkan semua music video berbentuk persegi, di daftar, kartu, dan pemutar</string>
 
-    <string name="equalizer_footer">Membentuk suara di dalam Audify, sebelum sampai ke sistem.</string>
+    <string name="equalizer_footer">Membentuk suara di dalam Newtty Tunes, sebelum sampai ke sistem.</string>
 
     <string name="equalizer_dynamic">Dinamis</string>
 
@@ -1198,7 +1198,7 @@
 
     <string name="system_equalizer_subtitle">Panel bawaan perangkat Anda</string>
 
-    <string name="system_equalizer_footer">Berjalan setelah Audify, pada seluruh sesi audio. Jika keduanya dipakai, keduanya diterapkan.</string>
+    <string name="system_equalizer_footer">Berjalan setelah Newtty Tunes, pada seluruh sesi audio. Jika keduanya dipakai, keduanya diterapkan.</string>
 
     <string name="eq_preset_flat">Datar</string>
 
@@ -1397,7 +1397,6 @@
     <string name="search_source_addons">Addon</string>
     <string name="search_addons_none">Tidak ada addon yang aktif. Tambahkan satu di Pengaturan → Sumber.</string>
     <string name="app_icon">Ikon aplikasi</string>
-    <string name="app_icon_default">Default</string>
     <string name="show_queue_history">Tampilkan riwayat antrean</string>
     <string name="show_queue_history_subtitle">Menampilkan hingga 25 lagu yang sudah diputar di atas “Sedang diputar” di antrean</string>
     <string name="not_enough_this_week">Putar beberapa lagu lagi minggu ini untuk membuka Replay Anda.</string>
@@ -1406,7 +1405,7 @@
     <string name="replay_period_monthly">Bulanan</string>
     <string name="replay_period_yearly">Tahunan</string>
     <string name="replay_period_lifetime">Sepanjang masa</string>
-    <string name="onboarding_title">Jutaan lagu, streaming di Audify</string>
+    <string name="onboarding_title">Jutaan lagu, streaming di Newtty Tunes</string>
     <string name="onboarding_name_prompt">Anda ingin dipanggil apa?</string>
     <string name="onboarding_name_hint">Nama Anda</string>
     <string name="onboarding_name_footer">Teman akan melihatnya saat Anda memakai Dengarkan Bersama. Anda bisa mengubahnya nanti di Pengaturan.</string>
@@ -1418,7 +1417,7 @@
     <string name="onboarding_back">Kembali</string>
     <string name="footer_github">GitHub</string>
     <string name="footer_developer">Pengembang</string>
-    <string name="wear_os_section">Audify untuk Wear OS</string>
+    <string name="wear_os_section">Newtty Tunes untuk Wear OS</string>
     <string name="wear_os_page_title">Wear OS</string>
     <string name="wear_os_your_watches">Jam tangan Anda</string>
     <string name="wear_os_value_none">Tidak ada jam tangan</string>
@@ -1428,7 +1427,7 @@
     <string name="wear_os_no_watch">Tidak ada jam tangan yang terhubung</string>
     <string name="wear_os_no_watch_subtitle">Pasangkan dulu jam tangan Wear OS dengan ponsel ini lewat aplikasi pendampingnya.</string>
     <string name="wear_os_checking">Memeriksa…</string>
-    <string name="wear_os_not_installed">Audify tidak ada di jam tangan ini</string>
+    <string name="wear_os_not_installed">Newtty Tunes tidak ada di jam tangan ini</string>
     <string name="wear_os_up_to_date">Terbaru · %1$s</string>
     <string name="wear_os_update_available">Pembaruan tersedia</string>
     <string name="wear_os_unknown">Terpasang · versi tidak dapat diperiksa</string>
@@ -1445,7 +1444,7 @@
     <string name="wear_os_searching">Mencari jam tangan Anda di Wi-Fi…</string>
     <string name="wear_os_found">Jam tangan ditemukan</string>
     <string name="wear_os_pairing">Memasangkan…</string>
-    <string name="wear_os_installing">Memasang Audify di jam tangan Anda…</string>
+    <string name="wear_os_installing">Memasang Newtty Tunes di jam tangan Anda…</string>
     <string name="wear_os_installed">Terpasang. Anda dapat mematikan Debugging nirkabel lagi.</string>
     <string name="wear_os_failed">Gagal (%1$s). Periksa kodenya dan coba lagi.</string>
     <string name="wear_os_unsupported">Memasang di jam tangan memerlukan Android 11 atau lebih baru di ponsel ini.</string>
@@ -1492,7 +1491,7 @@
     <string name="glass_section_ready_presets">Preset siap pakai</string>
     <string name="glass_footer_ready_presets">Menerapkan beberapa nilai sekaligus. Slider di bawah tetap bisa menyempurnakannya.</string>
     <string name="glass_preset_default">Bawaan</string>
-    <string name="glass_preset_default_subtitle">Tampilan kaca bawaan Audify</string>
+    <string name="glass_preset_default_subtitle">Tampilan kaca bawaan Newtty Tunes</string>
     
     
     
@@ -1568,8 +1567,8 @@
     <string name="font_footer">Lama mengembalikan huruf yang lebih tebal dan rapat yang dipakai aplikasi sebelum disamakan dengan Apple Music.</string>
     <string name="bit_perfect_output">Output bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">Output bit-perfect sudah siap, jadi pengaturan yang redup dilewati dan versi Dolby Atmos tidak diminta. Semuanya berfungsi lagi saat DAC dilepas atau mode dimatikan.</string>
-    <string name="bit_perfect_sheet_warning">Mengirim trek ke DAC tanpa perubahan. Equalizer, normalisasi kenyaringan, crossfade, Automix, kecepatan putar, dan volume Audify dilewati.</string>
-    <string name="bit_perfect_mode_off_subtitle">Audio melewati mixer Android dan efek Audify.</string>
+    <string name="bit_perfect_sheet_warning">Mengirim trek ke DAC tanpa perubahan. Equalizer, normalisasi kenyaringan, crossfade, Automix, kecepatan putar, dan volume Newtty Tunes dilewati.</string>
+    <string name="bit_perfect_mode_off_subtitle">Audio melewati mixer Android dan efek Newtty Tunes.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 membuka DAC pada rate dan kedalaman bit masing-masing trek, tanpa mixing atau resampling.</string>
     <string name="bit_perfect_requires_android_14">Memerlukan Android 14 atau lebih baru</string>
@@ -1577,13 +1576,13 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">Untuk pemutar musik dengan DAC sendiri. Membuka output headphone atau line secara eksklusif pada rate masing-masing trek. Tidak semua perangkat memberikan mode eksklusif.</string>
     <string name="bit_perfect_requires_android_8_1">Memerlukan Android 8.1 atau lebih baru</string>
     <string name="bit_perfect_mode_usb_direct">DAC USB (driver langsung)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Audify mengendalikan DAC sendiri, di versi Android apa pun, dan mengatur volumenya di DAC. Meminta izin USB. Bisa jauh lebih keras daripada output normal.</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">Newtty Tunes mengendalikan DAC sendiri, di versi Android apa pun, dan mengatur volumenya di DAC. Meminta izin USB. Bisa jauh lebih keras daripada output normal.</string>
     <string name="dac_volume">Volume DAC</string>
     <string name="dac_volume_subtitle">Diatur di DAC itu sendiri; musik tidak diskalakan</string>
     <string name="usb_allow_fixed_volume">Izinkan DAC tanpa kontrol volume</string>
     <string name="usb_allow_fixed_volume_subtitle">Jika tidak, DAC seperti itu memutar lewat output normal</string>
     <string name="usb_allow_fixed_volume_confirm_title">Putar pada skala penuh?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Audify tidak bisa mengatur volume DAC jenis ini, jadi DAC memutar pada skala penuh dan hanya kenopnya sendiri, jika ada, yang mengatur kenyaringan. Ini bisa sangat keras dan berbahaya dengan headphone sensitif.</string>
+    <string name="usb_allow_fixed_volume_confirm_message">Newtty Tunes tidak bisa mengatur volume DAC jenis ini, jadi DAC memutar pada skala penuh dan hanya kenopnya sendiri, jika ada, yang mengatur kenyaringan. Ini bisa sangat keras dan berbahaya dengan headphone sensitif.</string>
     <string name="convert_for_limited_dac">Konversi untuk DAC spesifikasi rendah</string>
     <string name="convert_for_limited_dac_subtitle">Mengonversi trek di atas batas DAC Anda ke format tertingginya. Trek mungkin lebih lama dimulai dan tidak akan bit-perfect terhadap aslinya.</string>
     <string name="bit_perfect_confirm_title">Aktifkan output bit-perfect?</string>
@@ -1608,7 +1607,7 @@
     <string name="pipeline_pcm_data_rate">Laju data PCM</string>
     <string name="spotify_import_language_preference">Preferensi bahasa</string>
     <string name="spotify_import_language_hint">mis. Punjabi, Marathi, Korea…</string>
-<string name="smart_playlists">Smart Playlists</string><string name="restore_preview_body">Favorites: %1$d\nListening history: %2$d\nPlaylists: %3$d\nListening-stat months: %4$d\nSettings: %5$d\n\nBackup version: %6$s\nCreated: %7$s\n\nRestoring replaces this deviceâ€™s backed-up data.</string><string name="backup">Backup</string><string name="updates">Updates</string><string name="audify_selected">Dipilih</string><string name="search_source_youtube">YouTube</string><string name="app_icon_liquid_glass">Liquid Glass</string>
+<string name="smart_playlists">Smart Playlists</string><string name="restore_preview_body">Favorites: %1$d\nListening history: %2$d\nPlaylists: %3$d\nListening-stat months: %4$d\nSettings: %5$d\n\nBackup version: %6$s\nCreated: %7$s\n\nRestoring replaces this deviceâ€™s backed-up data.</string><string name="backup">Backup</string><string name="updates">Updates</string><string name="newtty_selected">Dipilih</string><string name="search_source_youtube">YouTube</string>
 
 
 
@@ -1708,12 +1707,12 @@
     <string name="karaoke_mode">Mode karaoke</string>
     <string name="karaoke_mode_subtitle">Mengurangi vokal yang berada di tengah pada PCM stereo. Instrumen tengah juga dapat berkurang; mono, surround, dan pemutaran bit-perfect melewati fitur ini. Ini bukan pemisahan vokal.</string>
     <string name="data_usage">Penggunaan data</string>
-    <string name="data_usage_subtitle">Jumlah byte jaringan terukur untuk semua proses Audify sejak perangkat dinyalakan</string>
+    <string name="data_usage_subtitle">Jumlah byte jaringan terukur untuk semua proses Newtty Tunes sejak perangkat dinyalakan</string>
     <string name="data_usage_since_boot">Sejak perangkat terakhir dimulai ulang</string>
     <string name="data_usage_received">Diterima</string>
     <string name="data_usage_sent">Dikirim</string>
     <string name="data_usage_total">Total: %1$s</string>
-    <string name="data_usage_limits">Menghitung seluruh lalu lintas aplikasi Audify, termasuk pemutaran, artwork, metadata, dan sinkronisasi. Tidak memisahkan Wi-Fi/data seluler atau penggunaan per penyedia. Penghitung diatur ulang saat perangkat dimulai ulang; pemutaran offline tidak menambah byte jaringan.</string>
+    <string name="data_usage_limits">Menghitung seluruh lalu lintas aplikasi Newtty Tunes, termasuk pemutaran, artwork, metadata, dan sinkronisasi. Tidak memisahkan Wi-Fi/data seluler atau penggunaan per penyedia. Penghitung diatur ulang saat perangkat dimulai ulang; pemutaran offline tidak menambah byte jaringan.</string>
     <string name="data_usage_unsupported">Versi Android ini tidak menyediakan penghitung lalu lintas per aplikasi.</string>
     <string name="data_usage_last_updated">Diperbarui %1$s</string>
     <string name="refresh_data">Perbarui data</string>

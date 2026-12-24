@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sachit. All rights reserved.
-// Project: AUDIFY
+// Project: NEWTTY
 /*
  * Ported from Orchard (https://github.com/SFG5453/Orchard).
  *
@@ -8,7 +8,7 @@
  *
  * Orchard's original source is licensed under the GNU Affero General Public
  * License, version 3 or later. Per AGPLv3 section 13, this file is combined
- * here into Audify -- a work licensed under the GNU General Public
+ * here into Newtty Tunes -- a work licensed under the GNU General Public
  * License, version 3 or later -- and remains itself governed by the AGPLv3
  * as part of that combination.
  *
@@ -41,7 +41,7 @@
 #include <cstddef>
 #include <vector>
 
-namespace audify::smart {
+namespace newtty::smart {
 
 // Zero crossings kept either side of each output sample. Higher is a better
 // stopband at linear cost; 32 puts the aliasing well below the noise floor of
@@ -62,4 +62,4 @@ std::vector<float> Resample(
   double output_rate
 );
 
-}  // namespace audify::smart
+}  // namespace newtty::smart

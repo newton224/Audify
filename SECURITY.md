@@ -16,4 +16,4 @@ Security fixes are made against the current development branch. Users should upd
 
 ## Scope
 
-Reports may cover the Android, Android TV, Wear OS, desktop, web, and backend components maintained in this repository. Third-party services and libraries should be reported to their respective maintainers when the issue is outside Audify's control.
+Reports may cover the Android, Android TV, Wear OS, desktop, web, and backend components maintained in this repository. Third-party services and libraries should be reported to their respective maintainers when the issue is outside Newtty Tunes's control.
