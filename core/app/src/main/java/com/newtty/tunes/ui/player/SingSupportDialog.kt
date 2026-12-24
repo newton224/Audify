@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 
-private const val AUDIFY_GITHUB_URL = "https://github.com/sachit1751-art/Audify"
+private const val NEWTTY_GITHUB_URL = "https://github.com/sachit1751-art/Audify"
 private const val SUPPORT_PREFS = "sing_support_prompt"
 private val SupportAccent = Color(0xFFE93453)
 

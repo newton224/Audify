@@ -5834,7 +5834,7 @@ private fun NewttyTunesApp(
                                 val url = if (id.startsWith(SPOTIFY_PAGE_PREFIX)) {
                                     "https://open.spotify.com/playlist/${id.removePrefix(SPOTIFY_PAGE_PREFIX)}"
                                 } else if (id.startsWith(com.newtty.tunes.data.spotify.SPOTIFY_ALBUM_PREFIX)) {
-                                    "https://open.spotify.com/album/${id.removePrefix(com.music.audify.data.spotify.SPOTIFY_ALBUM_PREFIX)}"
+                                    "https://open.spotify.com/album/${id.removePrefix(com.newtty.tunes.data.spotify.SPOTIFY_ALBUM_PREFIX)}"
                                 } else if (target.type == BrowseType.PLAYLIST) {
                                     "https://music.youtube.com/playlist?list=${id.removePrefix("VL")}"
                                 } else {
