@@ -2,7 +2,7 @@ name: Build Newtty Tunes APK
 
 on:
   push:
-    branches: [newtty, main]
+    branches: [newtty-tunes]
   workflow_dispatch:
 
 permissions:
