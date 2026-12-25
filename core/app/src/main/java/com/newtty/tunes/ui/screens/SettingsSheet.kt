@@ -2898,10 +2898,10 @@ fun SettingsScreen(
 
         if (shows(SettingsCategory.ABOUT)) {
             SearchableSettingsGroup(search, header = stringResource(R.string.about)) {
-                row("Report a problem", "bug", "feedback", "issue") { SettingsRow(icon = SfIcons.Info, title = "Report a problem", subtitle = "Tell us what went wrong", onClick = { feedbackKind = "bug"; showFeedbackDialog = true }) }
-                row("Request a feature", "feature", "feedback", "idea") { SettingsRow(icon = SfIcons.AutoAwesome, title = "Request a feature", subtitle = "Suggest something you’d like to see", onClick = { feedbackKind = "feature"; showFeedbackDialog = true }) }
-                row("Newtty Tunes $version", "version", "app information") { SettingsRow(icon = SfIcons.Info, title = "Newtty Tunes $version", subtitle = "YouTube Music & Listen Together Backend") }
-                row("GitHub", "source code", "repository") { SettingsRow(icon = SfIcons.Info, title = "GitHub", subtitle = "View the Audify source code", onClick = { context.openLink("https://github.com/sachit1751-art/Audify") }) }
+                row("Report a problem", "bug", "feedback", "issue") { SettingsRow(icon = SfIcons.Info, title = "Report a problem", subtitle = "Tell us what went wrong", onClick = { context.openLink("mailto:hamaxdelalozi@gmail.com?subject=Newtty%20Tunes%20problem") }) }
+                row("Request a feature", "feature", "feedback", "idea") { SettingsRow(icon = SfIcons.AutoAwesome, title = "Request a feature", subtitle = "Suggest something you’d like to see", onClick = { context.openLink("mailto:hamaxdelalozi@gmail.com?subject=Newtty%20Tunes%20idea") }) }
+                row("Newtty Tunes $version", "version", "app information") { SettingsRow(icon = SfIcons.Info, title = "Newtty Tunes $version", subtitle = "Every Music Has A Story") }
+                row("GitHub", "source code", "repository") { SettingsRow(icon = SfIcons.Info, title = "GitHub", subtitle = "View the Newtty Tunes source code", onClick = { context.openLink("https://github.com/newton224/Audify") }) }
             }
         }
 
@@ -3082,34 +3082,28 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.labelSmall,
                         color = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color.Black else Color.White,
                         textDecoration = TextDecoration.Underline,
-                        modifier = Modifier.clickable {
-                            context.openLink("https://github.com/sachit1751-art/Audify")
-                        },
+                        modifier = Modifier.clickable { context.openLink("https://github.com/newton224/Audify") },
                     )
                     Text(
-                        text = stringResource(R.string.footer_developer),
+                        text = "Contact",
                         style = MaterialTheme.typography.labelSmall,
                         color = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color.Black else Color.White,
                         textDecoration = TextDecoration.Underline,
-                        modifier = Modifier.clickable {
-                            context.openLink("https://github.com/sachit1751-art")
-                        },
-                    )
-                    Text(
-                        text = "Website",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color.Black else Color.White,
-                        textDecoration = TextDecoration.Underline,
-                        modifier = Modifier.clickable {
-                            context.openLink("https://audify-music.vercel.app")
-                        },
+                        modifier = Modifier.clickable { context.openLink("mailto:hamaxdelalozi@gmail.com") },
                     )
                 }
                 Text(
-                    text = "Made by Sachit",
+                    text = "Every Music Has A Story",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 1.dp),
+                )
+                // GPL-3.0 asks that the original work stays credited.
+                Text(
+                    text = "Based on Audify by sachit1751-art · GPL-3.0",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.clickable { context.openLink("https://github.com/sachit1751-art/Audify") },
                 )
             }
         }
@@ -3537,7 +3531,6 @@ private fun AboutSettingsContent(
     contentPadding: PaddingValues,
 ) {
     val context = LocalContext.current
-    val discordIcon = ImageVector.vectorResource(R.drawable.ic_discord)
     var feedbackKind by rememberSaveable { mutableStateOf("bug") }
     var showFeedbackDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -3579,7 +3572,7 @@ private fun AboutSettingsContent(
                 }
             }
             Text(
-                "Built late at night with care. Free, ad-free music for listeners who respect craft.",
+                "Every Music Has A Story. Free, ad-free music.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -3599,10 +3592,10 @@ private fun AboutSettingsContent(
                     Box(Modifier.size(34.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface).padding(7.dp), contentAlignment = Alignment.Center) {
                     Icon(SfIcons.HeartFill, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
                     }
-                    Text("Built late at night, shaped by you", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)
+                    Text("Our story", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)
                 }
                 Text(
-                    "Newtty Tunes is 100% independent. No tracking, no ads, no funding—just one person coding late at night for listeners who care about music.",
+                    "Every Music Has A Story. Newtty Tunes is built for listeners who care about music, with no ads.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     lineHeight = 20.sp,
@@ -3617,28 +3610,20 @@ private fun AboutSettingsContent(
             color = MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
             Column {
-                AboutActionRow(discordIcon, "Join our Discord", "Meet other Newtty Tunes listeners and talk with the dev.", MaterialTheme.colorScheme.primary) {
-                    context.openLink("https://discord.gg/PUQ7BFryK")
-                }
-                AboutActionDivider()
                 AboutActionRow(SfIcons.AutoAwesome, "Suggest a feature", "Have an idea for audio control or UI?", MaterialTheme.colorScheme.primary) {
-                    feedbackKind = "feature"; showFeedbackDialog = true
+                    context.openLink("mailto:hamaxdelalozi@gmail.com?subject=Newtty%20Tunes%20idea")
                 }
                 AboutActionDivider()
                 AboutActionRow(SfIcons.Bug, "Report a bug", "Something not working right? We fix it fast.", MaterialTheme.colorScheme.error) {
-                    feedbackKind = "bug"; showFeedbackDialog = true
+                    context.openLink("mailto:hamaxdelalozi@gmail.com?subject=Newtty%20Tunes%20bug")
                 }
                 AboutActionDivider()
-                AboutActionRow(SfIcons.Star, "Star on GitHub", "sachit1751-art/Audify · Keeps project alive", Color(0xFFFFB74D), trailingIcon = SfIcons.Open) {
-                    context.openLink("https://github.com/sachit1751-art/Audify")
+                AboutActionRow(SfIcons.Star, "Star on GitHub", "newton224 · Newtty Tunes", Color(0xFFFFB74D), trailingIcon = SfIcons.Open) {
+                    context.openLink("https://github.com/newton224/Audify")
                 }
                 AboutActionDivider()
-                AboutActionRow(SfIcons.Person, "Contact Core Developer", "sachit1771@gmail.com", MaterialTheme.colorScheme.onSurfaceVariant, trailingIcon = SfIcons.Person) {
-                    context.openLink("mailto:sachit1771@gmail.com")
-                }
-                AboutActionDivider()
-                AboutActionRow(SfIcons.Person, "Contact Lead Developer", "ziadshaker56@gmail.com", MaterialTheme.colorScheme.onSurfaceVariant, trailingIcon = SfIcons.Person) {
-                    context.openLink("mailto:ziadshaker56@gmail.com")
+                AboutActionRow(SfIcons.Person, "Contact developer", "hamaxdelalozi@gmail.com", MaterialTheme.colorScheme.onSurfaceVariant, trailingIcon = SfIcons.Person) {
+                    context.openLink("mailto:hamaxdelalozi@gmail.com")
                 }
             }
         }

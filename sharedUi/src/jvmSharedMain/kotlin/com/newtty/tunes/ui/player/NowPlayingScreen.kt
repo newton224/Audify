@@ -1069,7 +1069,7 @@ fun NowPlayingScreen(
     // The sleeve's own colour, lifted pale, read off the decode the scrim above
     // already made. Plain white until it is known, and for a sleeve with no
     // colour to give.
-    val artworkTint = rememberPlayerTint(remoteArt, ART_PX) ?: Color.White
+    val artworkTint = Color(0xFFF4EDE4)
     // The player backdrop is deliberately darkened/blurred from the artwork.
     // Its foreground must therefore stay pale even when the extracted tint is
     // bright; inverting a pale tint to near-black made controls and unsung lyric
@@ -2986,6 +2986,19 @@ fun NowPlayingScreen(
                 fullArtworkBlurContent(
                     Modifier.graphicsLayer { alpha = fullArtworkBackdropAlpha },
                 )
+                // Brand wash over whatever the sleeve painted, so the player is
+                // always slate and teal rather than the colours of the cover.
+                if (!canvasRendered) {
+                    Box(
+                        Modifier.matchParentSize().background(
+                            Brush.verticalGradient(
+                                0f to Color(0xD92A9D8F),
+                                0.45f to Color(0xE6264653),
+                                1f to Color(0xF2132A30),
+                            ),
+                        ),
+                    )
+                }
 
                 // Mount once, behind the controls. A known portrait aspect changes the
                 // invisible view to full-player bounds before its first frame is shown.

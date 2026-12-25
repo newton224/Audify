@@ -8,7 +8,9 @@ import android.media.AudioManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -79,4 +81,36 @@ fun LockScreenSettingRow() {
             },
         )
     }
+}
+
+/** Offers the lock screen once, so it does not sit unnoticed in Settings. */
+@Composable
+fun LockScreenPrompt() {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("newtty_lock_screen", Context.MODE_PRIVATE) }
+    var show by remember { mutableStateOf(!prefs.getBoolean("asked", false) && !LockScreen.isEnabled(context)) }
+    if (!show) return
+    fun close() {
+        prefs.edit().putBoolean("asked", true).apply()
+        show = false
+    }
+    AlertDialog(
+        onDismissRequest = { close() },
+        title = { Text("Turn on the music lock screen?") },
+        text = { Text("Album art and controls when your phone locks during a song. Android will ask you to allow \"Display over other apps\".") },
+        confirmButton = {
+            TextButton(onClick = {
+                close()
+                LockScreen.setEnabled(context, true)
+                if (!Settings.canDrawOverlays(context)) {
+                    runCatching {
+                        context.startActivity(
+                            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName)),
+                        )
+                    }
+                }
+            }) { Text("Turn on") }
+        },
+        dismissButton = { TextButton(onClick = { close() }) { Text("Not now") } },
+    )
 }

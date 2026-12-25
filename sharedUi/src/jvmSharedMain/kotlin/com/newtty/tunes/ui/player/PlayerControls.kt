@@ -539,8 +539,8 @@ internal fun TransportRow(
             if (compact) 78.dp else 88.dp,
             if (compact) 92.dp else 112.dp,
         )
-        val sideIconSize = sideButtonSize * 1.35f
-        val playIconSize = playButtonSize * 0.88f
+        val sideIconSize = sideButtonSize * 0.56f
+        val playIconSize = playButtonSize * 0.62f
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
@@ -552,6 +552,8 @@ internal fun TransportRow(
                 size = sideIconSize,
                 touchSize = sideButtonSize,
                 onClick = onPrevious,
+                fill = BRAND_SIDE_FILL,
+                ring = BRAND_TEAL,
                 enabled = previousEnabled,
                 haptic = Haptic.SkipPrevious,
                 direction = -1,
@@ -564,6 +566,7 @@ internal fun TransportRow(
                 size = playIconSize,
                 touchSize = playButtonSize,
                 onClick = onPlayPause,
+                fill = BRAND_CORAL,
                 haptic = if (isPlaying) Haptic.Pause else Haptic.Resume,
             )
             TransportGlyph(
@@ -572,6 +575,8 @@ internal fun TransportRow(
                 size = sideIconSize,
                 touchSize = sideButtonSize,
                 onClick = onNext,
+                fill = BRAND_SIDE_FILL,
+                ring = BRAND_TEAL,
                 enabled = nextEnabled,
                 haptic = Haptic.SkipNext,
                 direction = 1,
@@ -870,6 +875,8 @@ private fun TransportGlyph(
     heightScale: Float = 1f,
     /** -1 kicks the glyph left, 1 kicks it right on tap; 0 means no kick. */
     direction: Int = 0,
+    fill: Color? = null,
+    ring: Color? = null,
 ) {
     val haptics = rememberHaptics()
     // Faded rather than hidden: the row keeps its shape at the ends of a queue.
@@ -900,6 +907,12 @@ private fun TransportGlyph(
         modifier = Modifier
             .size(touchSize)
             .drawBehind {
+                val radius = this.size.minDimension / 2f
+                if (fill != null) drawCircle(color = fill.copy(alpha = fill.alpha * alpha), radius = radius)
+                if (ring != null) {
+                    val width = 2.dp.toPx()
+                    drawCircle(color = ring.copy(alpha = alpha), radius = radius - width / 2f, style = Stroke(width))
+                }
                 if (pressDisc > 0f) {
                     drawCircle(
                         color = Color.White.copy(alpha = pressDisc),
@@ -946,7 +959,7 @@ private fun TransportGlyph(
             Icon(
                 painter = painterResource(glyph),
                 contentDescription = contentDescription,
-                tint = Color.White.copy(alpha = alpha),
+                tint = BRAND_CREAM.copy(alpha = alpha),
                 modifier = Modifier
                     .then(
                         if (direction != 0) {
@@ -966,6 +979,11 @@ private fun TransportGlyph(
         }
     }
 }
+
+private val BRAND_CORAL = Color(0xFFE76F51)
+private val BRAND_TEAL = Color(0xFF2A9D8F)
+private val BRAND_CREAM = Color(0xFFF4EDE4)
+private val BRAND_SIDE_FILL = Color(0x66264653)
 
 /** The skip glyphs' width, and their touch box, beside the larger play button. */
 private val PLAYER_SKIP_ICON_SIZE = 53.dp

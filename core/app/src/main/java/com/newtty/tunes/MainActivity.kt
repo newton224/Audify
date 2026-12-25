@@ -951,6 +951,7 @@ class MainActivity : AppCompatActivity() {
                         if (showIntro && !pipMode) {
                             com.newtty.tunes.ui.intro.NewttyTunesIntro(onDone = { showIntro = false })
                         }
+                        if (!showIntro && !showOnboarding && !pipMode) com.newtty.tunes.ui.lockscreen.LockScreenPrompt()
                     }
                 }
             }
@@ -1256,11 +1257,19 @@ private fun NewttyTunesApp(
     var reorderTarget by remember { mutableStateOf<UserPlaylist?>(null) }
     var reorderEntries by remember { mutableStateOf<UiState<List<Song>>>(UiState.Loading) }
     var reorderSaving by remember { mutableStateOf(false) }
+    // Albums picked for one combined download. While this is non-empty, a long
+    // press on another album adds or removes it instead of opening its menu.
+    var albumPicks by remember { mutableStateOf<Map<String, BrowseTarget>>(emptyMap()) }
     val openBrowseMenu: (BrowseTarget) -> Unit = { target ->
         browseMenuOrigin = LongPressOrigin.consume()
         browseMenuAnchor = MenuAnchor.consume()
         browseRenameInSheet = false
-        browseActions = target
+        val id = target.browseId
+        if (albumPicks.isNotEmpty() && target.type == BrowseType.ALBUM && id != null) {
+            albumPicks = if (id in albumPicks) albumPicks - id else albumPicks + (id to target)
+        } else {
+            browseActions = target
+        }
     }
     val autoplay by AppSettings.autoplay.collectAsStateWithLifecycle()
     val partyState by ListenTogether.state.collectAsStateWithLifecycle()
@@ -5827,6 +5836,14 @@ private fun NewttyTunesApp(
                                 },
                         )
                     }.takeIf { downloadable },
+                    onSelectMultiple = target.browseId
+                        ?.takeIf { downloadable && target.type == BrowseType.ALBUM }
+                        ?.let { id ->
+                            {
+                                albumPicks = albumPicks + (id to target)
+                                browseActions = null
+                            }
+                        },
                     onShare = target.browseId
                         ?.takeIf { remote && (target.type == BrowseType.ALBUM || target.type == BrowseType.PLAYLIST) }
                         ?.let { id ->
@@ -6038,6 +6055,63 @@ private fun NewttyTunesApp(
                         browseMenuOrigin = null
                         browseMenuAnchor = null
                         browseRenameInSheet = false
+                    }
+                }
+            }
+
+            if (albumPicks.isNotEmpty()) {
+                BackHandler { albumPicks = emptyMap() }
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                    Surface(
+                        modifier = Modifier.statusBarsPadding().padding(12.dp).fillMaxWidth(),
+                        shape = RoundedCornerShape(20.dp),
+                        color = Color(0xFF264653),
+                        shadowElevation = 8.dp,
+                    ) {
+                        Row(
+                            Modifier.padding(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    "${albumPicks.size} selected",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = Color(0xFFF4EDE4),
+                                )
+                                Text(
+                                    "Long press more albums",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color(0xFFF4EDE4),
+                                )
+                            }
+                            TextButton(onClick = { albumPicks = emptyMap() }) {
+                                Text("Cancel", color = Color(0xFFF4EDE4))
+                            }
+                            TextButton(
+                                onClick = {
+                                    val picked = albumPicks.values.toList()
+                                    albumPicks = emptyMap()
+                                    picked.forEach { album ->
+                                        withBrowseSongs(album) { songs ->
+                                            startDownload(
+                                                songs,
+                                                album.browseId?.let { id ->
+                                                    DownloadTarget(
+                                                        id = id,
+                                                        title = album.title,
+                                                        subtitle = album.subtitle,
+                                                        thumbnailUrl = album.thumbnailUrl,
+                                                        playlist = false,
+                                                    )
+                                                },
+                                            )
+                                        }
+                                    }
+                                },
+                            ) {
+                                Text("Download", color = Color(0xFFE76F51), fontWeight = FontWeight.Bold)
+                            }
+                        }
                     }
                 }
             }

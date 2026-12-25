@@ -1060,7 +1060,7 @@ object AppSettings {
      * way — see the hero notes in
      * [NowPlayingScreen][com.newtty.tunes.ui.player.NowPlayingScreen].
      */
-    val fullBleedArtwork = MutableStateFlow(true)
+    val fullBleedArtwork = MutableStateFlow(false)
 
     /**
      * Puts v1.5's backdrop back on the player: four quantised blobs drifting
@@ -1678,7 +1678,7 @@ object AppSettings {
             KEY_ANIMATED_CANVAS to true,
             KEY_SHOW_CACHE_FOLDER to false,
             KEY_PRIORITIZE_SYLLABLE_SYNC to false,
-            KEY_FULL_BLEED_ARTWORK to true,
+            KEY_FULL_BLEED_ARTWORK to false,
             KEY_COVER_SLIDE_ANIMATION to true,
             KEY_COVER_FLUID_ANIMATION to false,
             KEY_COVER_MIX_ONLY_EFFECTS to false,
@@ -1804,7 +1804,7 @@ object AppSettings {
                 .putBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
                 .putBoolean(KEY_DISCORD_RPC_ENABLED, true)
                 .putBoolean(KEY_LIQUID_GLASS, false)
-                .putBoolean(KEY_FULL_BLEED_ARTWORK, true)
+                .putBoolean(KEY_FULL_BLEED_ARTWORK, false)
                 .putBoolean(KEY_COVER_SLIDE_ANIMATION, true)
                 .putBoolean(KEY_COVER_FLUID_ANIMATION, false)
                 .putBoolean(KEY_COVER_MIX_ONLY_EFFECTS, false)
@@ -2079,7 +2079,7 @@ object AppSettings {
         spotifyCanvasAutoHide.value = prefs.getBoolean(KEY_SPOTIFY_CANVAS_AUTO_HIDE, true)
         signatureApiEnabled.value = prefs.getBoolean(KEY_SIGNATURE_API_ENABLED, false)
         signatureApiUrl.value = normalizeSignatureApiUrl(prefs.getString(KEY_SIGNATURE_API_URL, "").orEmpty())
-        fullBleedArtwork.value = prefs.getBoolean(KEY_FULL_BLEED_ARTWORK, true)
+        fullBleedArtwork.value = prefs.getBoolean(KEY_FULL_BLEED_ARTWORK, false)
         legacyMeshGradient.value = prefs.getBoolean(KEY_LEGACY_MESH_GRADIENT, false)
         lastPlayerScreen.value = runCatching {
             LastPlayerScreen.valueOf(

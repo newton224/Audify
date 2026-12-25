@@ -218,6 +218,7 @@ const val ACTION_TOGGLE_FAVORITE = "com.newtty.tunes.action.TOGGLE_FAVORITE"
 
 /** Session command used by the media notification's and the 4×1 widget's Shuffle button. */
 const val ACTION_TOGGLE_SHUFFLE = "com.newtty.tunes.action.TOGGLE_SHUFFLE"
+const val ACTION_DOWNLOAD_CURRENT = "com.newtty.tunes.action.DOWNLOAD_CURRENT"
 
 /** Session actions exposed to Android Auto for the track that is playing. */
 const val ACTION_START_STATION = "com.newtty.tunes.action.START_STATION"
@@ -873,6 +874,7 @@ class PlaybackService : MediaLibraryService() {
     private val favoriteCommand = SessionCommand(ACTION_TOGGLE_FAVORITE, Bundle.EMPTY)
     private val autoplayCommand = SessionCommand(ACTION_TOGGLE_AUTOPLAY, Bundle.EMPTY)
     private val shuffleCommand = SessionCommand(ACTION_TOGGLE_SHUFFLE, Bundle.EMPTY)
+    private val downloadCommand = SessionCommand(ACTION_DOWNLOAD_CURRENT, Bundle.EMPTY)
     private val startStationCommand = SessionCommand(ACTION_START_STATION, Bundle.EMPTY)
     private val revertToOriginalCommand = SessionCommand(ACTION_REVERT_TO_ORIGINAL, Bundle.EMPTY)
     private val swapToVersionCommand = SessionCommand(ACTION_SWAP_TO_VERSION, Bundle.EMPTY)
@@ -1191,6 +1193,7 @@ class PlaybackService : MediaLibraryService() {
             // The player this fired on, which is by definition the one the
             // session is currently pointed at.
             val exoPlayer = player ?: return
+            reportPlaybackError(error)
             recoverFrom(error, exoPlayer)
         }
 
@@ -2209,7 +2212,20 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    /** Favorite and Shuffle: the only actions shown on the phone notification. */
+    private fun downloadCurrentFromSession() {
+        val song = player?.currentMediaItem?.toSong() ?: return
+        if (song.localUri != null) {
+            Toast.makeText(applicationContext, "Already on your phone", Toast.LENGTH_SHORT).show()
+            return
+        }
+        Downloads.enqueue(applicationContext, song)
+        Toast.makeText(applicationContext, "Downloading ${song.title}", Toast.LENGTH_SHORT).show()
+    }
+
+    /**
+     * Favorite and Download for a streamed track, Favorite and Shuffle for a
+     * file already on the phone. Android only leaves room for two.
+     */
     private fun notificationButtons(): List<CommandButton> {
         val liked = isLiked(player?.currentMediaItem)
         // The icon constant tells controllers like Android Auto what the button
@@ -2233,7 +2249,14 @@ class PlaybackService : MediaLibraryService() {
             .setSessionCommand(shuffleCommand)
             .setDisplayName(if (shuffleEnabled) "Shuffle off" else "Shuffle on")
             .build()
-        return listOfNotNull(favorite, shuffle)
+        val current = player?.currentMediaItem?.toSong()
+        if (current == null || current.localUri != null) return listOfNotNull(favorite, shuffle)
+        val download = CommandButton.Builder(CommandButton.ICON_UNDEFINED)
+            .setCustomIconResId(R.drawable.ic_notification_download)
+            .setSessionCommand(downloadCommand)
+            .setDisplayName("Download")
+            .build()
+        return listOfNotNull(favorite, download)
     }
 
     /** Adds Radio/Revert for controllers with room for them, e.g. Android Auto. */
@@ -2259,7 +2282,15 @@ class PlaybackService : MediaLibraryService() {
                     .setDisplayName(getString(R.string.revert_to_original))
                     .build()
             }
-        return notificationButtons() + listOfNotNull(station, revert)
+        val buttons = notificationButtons()
+        val shuffle = CommandButton.Builder(
+            if (QueueShuffle.enabled.value) CommandButton.ICON_SHUFFLE_ON else CommandButton.ICON_SHUFFLE_OFF,
+        )
+            .setSessionCommand(shuffleCommand)
+            .setDisplayName(if (QueueShuffle.enabled.value) "Shuffle off" else "Shuffle on")
+            .build()
+        val withShuffle = if (buttons.any { it.sessionCommand == shuffleCommand }) buttons else buttons + shuffle
+        return withShuffle + listOfNotNull(station, revert)
     }
 
     /** Android Auto / Automotive controllers currently connected to the session. */
@@ -4190,6 +4221,18 @@ class PlaybackService : MediaLibraryService() {
      * The position is kept: this should look like a hiccup, not like the song
      * starting over.
      */
+    private var lastErrorReportMs = 0L
+
+    /** Shows the real cause of a failed track, at most once every ten seconds. */
+    private fun reportPlaybackError(error: PlaybackException) {
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastErrorReportMs < 10_000L) return
+        lastErrorReportMs = now
+        val root = generateSequence<Throwable>(error) { it.cause }.last()
+        val detail = "${error.errorCodeName}: ${root.javaClass.simpleName} ${root.message.orEmpty()}".take(160)
+        Toast.makeText(applicationContext, "Playback failed. $detail", Toast.LENGTH_LONG).show()
+    }
+
     private fun recoverFrom(error: PlaybackException, player: ExoPlayer) {
         val item = player.currentMediaItem ?: return
         val mediaId = item.mediaId
@@ -9131,6 +9174,7 @@ class PlaybackService : MediaLibraryService() {
                 .add(clearBoundedContextCommand)
                 .add(autoplayCommand)
                 .add(shuffleCommand)
+                .add(downloadCommand)
                 .add(startStationCommand)
                 .add(revertToOriginalCommand)
                 .add(swapToVersionCommand)
@@ -9168,6 +9212,7 @@ class PlaybackService : MediaLibraryService() {
                 ACTION_CLEAR_BOUNDED_CONTEXT -> clearBoundedContext()
                 ACTION_TOGGLE_AUTOPLAY -> toggleAutoplayFromNotification()
                 ACTION_TOGGLE_SHUFFLE -> toggleShuffleFromSession()
+                ACTION_DOWNLOAD_CURRENT -> downloadCurrentFromSession()
                 ACTION_START_STATION -> startStationFromSession()
                 ACTION_REVERT_TO_ORIGINAL -> revertCurrentToOriginal()
                 ACTION_SWAP_TO_VERSION -> swapCurrentToVersion(args)
